@@ -15,23 +15,24 @@ vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair
     int new_node_index = 0;
     map<int, int> old_to_new_index;
 
-    int starting_node = dis(gen); // Choosing random node as starting node
+    int current_node = dis(gen); // Choosing random node as starting node
     queue<int> q;
-    q.push(starting_node);
-
+    q.push(current_node);
+    set<int> visited;
+    visited.insert(current_node);
     
     while(q.size() > 0) {
-        
-        int node = q.front();
+        current_node = q.front();
         q.pop();
-        old_to_new_index[starting_node] = new_node_index;
+        old_to_new_index[current_node] = new_node_index;
         new_node_index++;
         vector<int> neighbours;
 
-        for (int i=0; i<graph[node].size(); i++) {
-            int next_node = graph[node][i].first;
-            if (old_to_new_index.find(next_node) == old_to_new_index.end()) {
+        for (int i=0; i<graph[current_node].size(); i++) {
+            int next_node = graph[current_node][i].first;
+            if (visited.find(next_node) == visited.end()) {
                 neighbours.push_back(next_node);
+                visited.insert(next_node);
             }
         }
 
@@ -43,6 +44,25 @@ vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair
             neighbours.pop_back();
         }
     }
+
+    // cout<<"old_to_new_index.size(): "<<old_to_new_index.size()<<endl;
+    // cout << "Contents of old_to_new_index:" << endl;
+    // // for (const auto& [key, value] : old_to_new_index) {
+    // //     cout << key << " -> " << value << endl;
+    // // }
+
+    // set<int> keys;
+    // for (const auto& [key, value] : old_to_new_index) {
+    //     keys.insert(key);
+    // }
+
+    // // Print results
+    // cout << "Size of set: " << keys.size() << endl;
+
+    // if (!keys.empty()) {
+    //     cout << "Min element: " << *keys.begin() << endl;
+    //     cout << "Max element: " << *keys.rbegin() << endl;
+    // }
 
     // Now map of old to new index is ready.
     vector<vector<pair<int, double>>> sequenceable_graph(V, vector<pair<int, double>>());

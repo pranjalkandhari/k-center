@@ -2,8 +2,7 @@
 #include "algorithms_for_static_graphs/alpha_approximate_gonzalez.h"
 #include "utils/json.hpp"
 #include "utils/graph_preprocessing.h"
-namespace fs = std::filesystem;
-#define ll long long
+#include "utils/input_output.h"
 
 using namespace std;
 using json = nlohmann::json;
@@ -12,39 +11,40 @@ string INCREMENTAL_SETTING = "incremental_setting";
 string DECREMENTAL_SETTING = "decremental_setting";
 string DYNAMIC_SETTING = INCREMENTAL_SETTING;
 
-string OUTPUT_DATA = "output_data.json";
-json output_json;
+string INPUT_DATA_BASE_PATH = "data/road_networks/";
+string OUTPUT_DATA_FILE = "output_data.json";
 
 int main() {
-    string path = "data/road_networks/";
-    vector<string> graph_files;
+    vector<string> graph_files = get_list_of_txt_files(INPUT_DATA_BASE_PATH);
 
-    ifstream cin_json(OUTPUT_DATA);
+    json output_json = initialize_json(OUTPUT_DATA_FILE);
 
-    if (cin_json.good()) {
-        try {
-            // Valid file exsits.
-            cin_json>>output_json;
-        } catch (...) {
-            // Problem in parsing: Start fresh.
-            output_json = json::object();
-        }
-    } else {
-        // File doesn’t exist
-        output_json = json::object();
+    // output_json["OK"] = "OKAY";
+    // output_json.erase("v2");
+    
+    // save_json(output_json, OUTPUT_DATA_FILE);
+
+    // Inputing graphs:
+    for (string file: graph_files) {
+        cout<<"File: "<<file<<endl;
+        string file_path = INPUT_DATA_BASE_PATH + file;
+        // if (file.find("test") != string::npos) {
+        //     cout<<"File is NOT a test file"<<endl;
+        //     continue;
+        // }
+        map<int, pair<double, double> > vertex_coordinate_map;
+        set<pair<int, int> > edge_list;
+        // The input_graph() inputs the graph and returns it. It also populates the vertex_coordinate_map and edge_list.
+        vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map, edge_list);
+        int V = vertex_coordinate_map.size();
+        int E = edge_list.size();
+        cout<<"V,E: "<<V<<" "<<E<<endl;
+        // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 all the intermediate graphs remain connected.
+        full_graph = generate_sequenceable_graph(full_graph); 
+
+        
+
+        cout<<"============="<<endl;
+        break;
     }
-
-    // modify
-    // output_json["C"] = "Cat";
-    // output_json["D"] = "Dog";
-    // output_json["M"] = "Mat";
-    vector<int> vec;
-    output_json["v1"] = vec;
-    vec.push_back(10);
-    vec.push_back(100);
-    output_json["v2"] = vec;
-
-    // Save output json:
-    ofstream cout_json(OUTPUT_DATA);
-    cout_json << output_json.dump(4);
 }
