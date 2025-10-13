@@ -3,6 +3,7 @@
 #include "utils/json.hpp"
 #include "utils/graph_preprocessing.h"
 #include "utils/input_output.h"
+#include "utils/graph_dynamics.h"
 
 using namespace std;
 using json = nlohmann::json;
@@ -38,14 +39,16 @@ int main() {
         // vector<vector<pair<int, double>>> full_graph = return_test_graph();
         vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map, edge_list);
 
+        vector<vector<pair<int, double>>> graph;
+        for (int update_number=1; update_number<=full_graph.size(); update_number++) {
+            incremental_update(graph, full_graph);
+            cout<<"graph.size(): "<<graph.size()<<endl;
+        }
 
-        int V = vertex_coordinate_map.size();
-        int E = edge_list.size();
-        cout<<"V,E: "<<V<<" "<<E<<endl;
         // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 (in order) all the intermediate graphs remain connected.
         full_graph = generate_sequenceable_graph(full_graph);
-        // The sequenceablevgraph is formed. It is a random graph that satifies the "sequenceable" property mentioned above.
-        
+        // The sequenceable graph is formed. It is a random graph that satifies the "sequenceable" property mentioned above.
+        // print_graph(full_graph);
         
         cout<<"============="<<endl;
         break;
