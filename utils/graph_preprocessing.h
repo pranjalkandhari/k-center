@@ -77,3 +77,43 @@ vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair
     }
     return sequenceable_graph;
 }
+
+
+bool are_graphs_equal(const vector<vector<pair<int, double>>>& g1,
+                      const vector<vector<pair<int, double>>>& g2) {
+    if (g1.size() != g2.size()) return false;
+
+    int n = g1.size();
+    for (int u = 0; u < n; ++u) {
+        // Copy adjacency lists so we can sort
+        auto adj1 = g1[u];
+        auto adj2 = g2[u];
+
+        // Sort by (neighbor, weight)
+        sort(adj1.begin(), adj1.end());
+        sort(adj2.begin(), adj2.end());
+
+        if (adj1.size() != adj2.size()) return false;
+
+        for (size_t i = 0; i < adj1.size(); ++i) {
+            // Compare neighbor
+            if (adj1[i].first != adj2[i].first) return false;
+            // Compare weight (with small floating-point tolerance)
+            if (fabs(adj1[i].second - adj2[i].second) > 1e-9) return false;
+        }
+    }
+
+    return true;
+}
+
+
+bool is_graph_valid(const vector<vector<pair<int, double>>>& graph) {
+    for (int i=0; i<graph.size(); i++) {
+        for (int j=0; j<graph[i].size(); j++) {
+            if (graph[i][j].first >= graph.size()) {
+                return false;
+            }
+        }
+    }
+    return true;
+}

@@ -40,10 +40,29 @@ int main() {
         vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map, edge_list);
 
         vector<vector<pair<int, double>>> graph;
+        
+        // Incremenatal setting updates: We add edges to the empty graph till it becomes full
         for (int update_number=1; update_number<=full_graph.size(); update_number++) {
             incremental_update(graph, full_graph);
-            cout<<"graph.size(): "<<graph.size()<<endl;
+            if (!is_graph_valid(graph)) {
+                cout<<"graph is NOT VALID"<<endl;
+            }
         }
+        if (are_graphs_equal(graph, full_graph)) {
+            cout<<"graph is equal to the full_graph"<<endl;
+        }
+
+        // Decremental setting updates: Now we can reduce the graph from full to empty by removing edges:
+        for (int update_number=1; update_number<=full_graph.size(); update_number++) {
+            decremental_update(graph, full_graph);
+            if (!is_graph_valid(graph)) {
+                cout<<"graph is NOT VALID"<<endl;
+            }
+        }
+        if (graph.size() == 0) {
+            cout<<"graph is empty"<<endl;
+        }
+        
 
         // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 (in order) all the intermediate graphs remain connected.
         full_graph = generate_sequenceable_graph(full_graph);

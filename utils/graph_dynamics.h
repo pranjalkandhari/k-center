@@ -34,9 +34,22 @@ void incremental_update(vector<vector<pair<int, double>>> &graph, vector<vector<
 
 void decremental_update(vector<vector<pair<int, double>>> &graph, vector<vector<pair<int, double>>> &full_graph, int number_of_updates = 1) {
     for (int update_number = 1; update_number<=number_of_updates; update_number++) {
-        if (graph.size() <= 1) {
-            cout<<"Returning decremental_update | Graph has only 1 node"<<endl;
+        if (graph.size() == 0) {
+            cout<<"Returning decremental_update | Graph is already empty"<<endl;
             return;
         }
+
+        int node_to_remove = graph.size()-1; // Last node
+        // Remove all it's edges from it's neighbours:
+        for (int i=0; i<graph[node_to_remove].size(); i++) {
+            int a = graph[node_to_remove][i].first;
+            auto it = find(graph[a].begin(), graph[a].end(), make_pair(node_to_remove, graph[node_to_remove][i].second));
+            if (it != graph[a].end()) {
+                graph[a].erase(it);
+            }
+        }
+
+        // Removing node_to_remove:
+        graph.pop_back();
     }
 }
