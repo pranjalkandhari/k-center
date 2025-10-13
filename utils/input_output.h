@@ -107,3 +107,39 @@ void print_graph(const vector<vector<pair<int, double>>>& graph, int n = 10) {
         cout << "... (" << graph.size() - n << " more nodes not shown)\n";
     }
 }
+
+
+
+vector<vector<pair<int, double>>> return_test_graph() {
+    // Hardcoded graph data
+    string graph_data1 = R"(
+        8
+        9
+        0 2 10
+        2 4 20
+        2 6 30
+        4 6 40
+        6 7 50
+        3 7 60
+        3 5 70
+        5 7 80
+        1 5 90
+    )";
+
+    stringstream ss(graph_data1);
+    
+    int V, E;
+    ss >> V >> E;
+
+    vector<vector<pair<int, double>>> graph(V);
+
+    for (int i = 0; i < E; ++i) {
+        int u, v;
+        double w;
+        ss >> u >> v >> w;
+        graph[u].push_back({v, w});
+        graph[v].push_back({u, w}); // undirected
+    }
+
+    return graph;
+}

@@ -35,15 +35,18 @@ int main() {
         map<int, pair<double, double> > vertex_coordinate_map;
         set<pair<int, int> > edge_list;
         // The input_graph() inputs the graph and returns it. It also populates the vertex_coordinate_map and edge_list.
+        // vector<vector<pair<int, double>>> full_graph = return_test_graph();
         vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map, edge_list);
+
+
         int V = vertex_coordinate_map.size();
         int E = edge_list.size();
         cout<<"V,E: "<<V<<" "<<E<<endl;
-        // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 all the intermediate graphs remain connected.
-        full_graph = generate_sequenceable_graph(full_graph); 
-
+        // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 (in order) all the intermediate graphs remain connected.
+        full_graph = generate_sequenceable_graph(full_graph);
+        // The sequenceablevgraph is formed. It is a random graph that satifies the "sequenceable" property mentioned above.
         
-
+        
         cout<<"============="<<endl;
         break;
     }
