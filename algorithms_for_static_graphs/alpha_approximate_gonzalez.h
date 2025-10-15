@@ -118,7 +118,7 @@ public:
 vector<pair<int, int>> Bucket::node_bucket_register;
 
 
-set<int> alpha_approximate_gonzalez_algorithm(vector<vector<pair<int, double>>> &graph, int k, int s)
+set<int> alpha_approximate_gonzalez_algorithm(vector<vector<pair<int, double>>> &graph, int k, int s=1)
 {
     double alpha = 1.01;
 

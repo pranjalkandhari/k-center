@@ -51,7 +51,7 @@ set<int> find_maximal_distance_r_independent_set(vector<vector<pair<int, double>
 }
 
 
-set<int> k_centers_using_mdri(vector<vector<pair<int, double> > > &graph, int k, int s) {
+set<int> k_centers_using_mdri(vector<vector<pair<int, double> > > &graph, int k, int s = 1) {
     // Finding k centers using maximal distance-r independent set.
     // Our aim is to find the maximum r such that the size of the r-independent set is <= k.
     // Using binary search:

@@ -1,0 +1,39 @@
+#pragma once
+#include <bits/stdc++.h>
+
+using namespace std;
+
+string set_to_string(const set<int>& s) {
+    ostringstream oss;
+    bool first = true;
+    for (int val : s) {
+        if (!first) oss << " ";
+        oss << val;
+        first = false;
+    }
+    return oss.str();
+}
+
+
+void write_csv_row(ofstream& file,
+                   const string& filename,
+                   const string& algorithm,
+                   const string& k_string,
+                   const string& incremental_setting,
+                   const string& step_string,
+                   const set<int>& k_centers)
+{
+    // CSV-escape strings if needed (optional if your values have commas)
+    auto csv_escape = [](const string& s) {
+        if (s.find(',') != string::npos)
+            return "\"" + s + "\"";
+        return s;
+    };
+
+    file << csv_escape(filename) << ","
+         << csv_escape(algorithm) << ","
+         << csv_escape(k_string) << ","
+         << csv_escape(incremental_setting) << ","
+         << csv_escape(step_string) << ","
+         << csv_escape(set_to_string(k_centers)) << "\n";
+}
