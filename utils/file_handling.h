@@ -20,7 +20,7 @@ void write_csv_row(ofstream& file,
                    const string& algorithm,
                    const string& k_string,
                    const string& incremental_setting,
-                   const string& step_string,
+                   const string& size_string,
                    const set<int>& k_centers)
 {
     // CSV-escape strings if needed (optional if your values have commas)
@@ -34,7 +34,7 @@ void write_csv_row(ofstream& file,
          << csv_escape(algorithm) << ","
          << csv_escape(k_string) << ","
          << csv_escape(incremental_setting) << ","
-         << csv_escape(step_string) << ","
+         << csv_escape(size_string) << ","
          << csv_escape(set_to_string(k_centers)) << "\n";
 }
 

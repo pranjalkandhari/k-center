@@ -1,9 +1,7 @@
 #include <bits/stdc++.h>
-#include "json.hpp"
 #include "distance_functions.h"
 
 namespace fs = std::filesystem;
-using json = nlohmann::json;
 using namespace std;
 
 vector<string> get_list_of_txt_files(string path) {
@@ -27,27 +25,6 @@ vector<string> get_list_of_txt_files(string path) {
     return graph_files;
 }
 
-
-json initialize_json(string OUTPUT_DATA) {
-    json output_json;
-    ifstream cin_json(OUTPUT_DATA);
-    if (cin_json.good()) {
-        try {
-            cin_json>>output_json; // Valid file exsits.
-        } catch (...) {
-            output_json = json::object(); // Problem in parsing: Start fresh.
-        }
-    } else {
-        output_json = json::object(); // File doesn’t exist
-    }
-    return output_json;
-}
-
-
-void save_json(json output_json, string OUTPUT_DATA_FILE) {
-    ofstream cout_json(OUTPUT_DATA_FILE);
-    cout_json << output_json.dump(4);
-}
 
 vector<vector<pair<int, double>>> input_graph(string file_path, map<int, pair<double, double> > &vertex_coordinate_map, set<pair<int, int> > &edge_list) {
     freopen(file_path.c_str(), "r", stdin);

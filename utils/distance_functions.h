@@ -1,5 +1,4 @@
 #include <bits/stdc++.h>
-#include "json.hpp"
 
 double haversine(double lat1, double lon1, double lat2, double lon2) {
     // This function is taken from GFG: https://www.geeksforgeeks.org/haversine-formula-to-find-distance-between-two-points-on-a-sphere/
