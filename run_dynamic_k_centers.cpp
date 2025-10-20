@@ -12,10 +12,11 @@ using json = nlohmann::json;
 
 string INCREMENTAL_SETTING = "incremental_setting";
 string DECREMENTAL_SETTING = "decremental_setting";
-string DYNAMIC_SETTING = INCREMENTAL_SETTING;
+string DYNAMIC_SETTING;
 
 string INPUT_DATA_BASE_PATH = "data/road_networks/";
 string OUTPUT_DATA_FILE = "output_data.json";
+string OUTPUT_CSV_FILE = "output.csv";
 
 vector<string> ALGORITHM_LIST = {
     "alpha_approximate_gonzalez_algorithm",
@@ -26,13 +27,11 @@ int main() {
     vector<string> graph_files = get_list_of_txt_files(INPUT_DATA_BASE_PATH);
 
     json output_json = initialize_json(OUTPUT_DATA_FILE);
+    set<string> set_of_completed_instances = create_set_of_completed_instances(OUTPUT_CSV_FILE); // Format: file_name + algorithm + k_string + dynamic_setting_type + step_string
 
-    ofstream csv("output.csv");
+    ofstream csv(OUTPUT_CSV_FILE, ios::app);
     csv << "file,algorithm,k_string,incremental_setting,step_string,k_centers\n";
 
-
-
-    // Inputing graphs:
     for (string file: graph_files) {
         cout<<"File: "<<file<<endl;
         string file_path = INPUT_DATA_BASE_PATH + file;
@@ -52,9 +51,27 @@ int main() {
 
         for (string algorithm: ALGORITHM_LIST) {
             for (int k: K_VALUE_LIST) {
+                string k_string = "k_" + to_string(k);
                 vector<vector<pair<int, double>>> graph;
+                
                 // Incremenatal setting updates: We add edges to the empty graph till it becomes full
+                DYNAMIC_SETTING = INCREMENTAL_SETTING;
                 for (int update_number=1; update_number<=full_graph.size(); update_number++) {
+                    
+                    string step_string = "step_" + to_string(update_number);
+
+                    string instance = file + algorithm + k_string + DYNAMIC_SETTING + step_string;
+                    if (set_of_completed_instances.find(instance) != set_of_completed_instances.end()) {
+                        continue;
+                    } else {
+                        cout<<"New instance: "<<endl<<instance<<endl;
+                        for (string completed_instance: set_of_completed_instances) {
+                            cout<<"Completed instance:"<<endl;
+                            cout<<completed_instance<<endl;
+                            break;
+                        }
+                    }
+
                     incremental_update(graph, full_graph);
                     // We need to find k centers here
                     if (!is_graph_valid(graph)) {
@@ -67,10 +84,8 @@ int main() {
                     }
                     set<int> k_centers = alpha_approximate_gonzalez_algorithm(graph, 10);
                     
-                    string k_string = "k_" + to_string(k);
-                    string step_string = "step_" + to_string(update_number);
                     output_json[file][algorithm][k_string][INCREMENTAL_SETTING][step_string] = k_centers;
-
+                    csv<<file<<" "<<
                     write_csv_row(csv, file, algorithm, k_string, INCREMENTAL_SETTING, step_string, k_centers);
                     
                     // k_centers = k_centers_using_mdri(graph, 10);
@@ -85,16 +100,19 @@ int main() {
                 }
 
                 // Decremental setting updates: Now we can reduce the graph from full to empty by removing edges:
-                for (int update_number=1; update_number<=full_graph.size(); update_number++) {
-                    decremental_update(graph, full_graph);
-                    if (!is_graph_valid(graph)) {
-                        cout<<"graph is NOT VALID"<<endl;
-                        continue;
-                    }
-                }
-                if (graph.size() == 0) {
-                    cout<<"graph is empty"<<endl;
-                }
+                // DYNAMIC_SETTING = DECREMENTAL_SETTING;
+                // for (int update_number=1; update_number<=full_graph.size(); update_number++) {
+                //     string step_string = "step_" + to_string(update_number);
+                    
+                //     decremental_update(graph, full_graph);
+                //     if (!is_graph_valid(graph)) {
+                //         cout<<"graph is NOT VALID"<<endl;
+                //         continue;
+                //     }
+                // }
+                // if (graph.size() == 0) {
+                //     cout<<"graph is empty"<<endl;
+                // }
             }
         }        
         cout<<"============="<<endl;

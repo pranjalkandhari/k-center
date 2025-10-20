@@ -37,3 +37,35 @@ void write_csv_row(ofstream& file,
          << csv_escape(step_string) << ","
          << csv_escape(set_to_string(k_centers)) << "\n";
 }
+
+
+set<string> create_set_of_completed_instances (const string& csv_file_path) {
+    ifstream file(csv_file_path);
+    vector<vector<string>> data;
+    string line;
+
+    set<string> set_of_completed_instances;
+
+    while (getline(file, line)) {
+        stringstream ss(line);
+        string cell;
+        vector<string> row;
+
+        while (getline(ss, cell, ',')) {
+
+            row.push_back(cell);
+        }
+
+        if (data.size() >= 1) { // Skipping first row as they are column names.
+            string ci;
+            
+            for (int i=0; i<5; i++) {
+                ci += row[i];
+            }
+            set_of_completed_instances.insert(ci);
+        }
+
+        data.push_back(row);
+    }
+    return set_of_completed_instances;
+}
