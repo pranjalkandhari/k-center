@@ -15,6 +15,7 @@ string OUTPUT_CSV_FILE = "output.csv";
 
 vector<string> ALGORITHM_LIST = {
     "alpha_approximate_gonzalez_algorithm",
+    "mdri",
 };
 vector<int> K_VALUE_LIST = {5, 10, 100, 200};
 
@@ -48,12 +49,12 @@ int main() {
         // print_graph(full_graph);
 
         vector<vector<pair<int, double>>> graph;
-        for (string DYNAMIC_SETTING: DYNAMIC_SETTING_LIST) {
+        for (string dynamic_setting: DYNAMIC_SETTING_LIST) {
             for (int update_number=1; update_number<=full_graph.size(); update_number++) {
 
-                if (DYNAMIC_SETTING == "incremental_setting") {
+                if (dynamic_setting == "incremental_setting") {
                     incremental_update(graph, full_graph);
-                } else if (DYNAMIC_SETTING == "decremental_setting") {
+                } else if (dynamic_setting == "decremental_setting") {
                     decremental_update(graph, full_graph);
                 }
                 string size_string = to_string(graph.size());
@@ -61,7 +62,7 @@ int main() {
                 for (int k: K_VALUE_LIST) {
                     string k_string = to_string(k);
                     for (string algorithm: ALGORITHM_LIST) {
-                        string instance = file + algorithm + k_string + DYNAMIC_SETTING + size_string;
+                        string instance = file + algorithm + k_string + dynamic_setting + size_string;
 
                         // Continue if: instance is already done, graph is invalid, or size of graph < k:
                         if (set_of_completed_instances.find(instance) != set_of_completed_instances.end() || 
@@ -70,10 +71,16 @@ int main() {
                             continue;
                         }
 
-                        set<int> k_centers = alpha_approximate_gonzalez_algorithm(graph, k);
-                        write_csv_row(csv, file, algorithm, k_string, DYNAMIC_SETTING, size_string, k_centers);
-                        
-                        // k_centers = k_centers_using_mdri(graph, 10);
+                        set<int> k_centers;
+
+                        if (algorithm == "alpha_approximate_gonzalez_algorithm") {
+                            k_centers = alpha_approximate_gonzalez_algorithm(graph, k);
+                        } else if (algorithm == "mdri") {
+                            k_centers = k_centers_using_mdri(graph, k);
+                        }
+
+                        write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
+
                         cout<<"k centers size: "<<k_centers.size()<<endl;
                         for (int center: k_centers) {
                             cout<<center<<" ";
