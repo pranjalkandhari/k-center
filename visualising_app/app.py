@@ -113,6 +113,7 @@ def parse_file(filename):
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
+    print("")
     file_list = get_file_list()
     selected_file = None
     vertices = []
@@ -157,7 +158,8 @@ def index():
     if not selected_file and file_list:
         selected_file = file_list[0] + "_a1_s1_e1_k1.txt"
         try:
-            k,V,E,execution_time_ms,max_distance_from_centers,max_distance_center, average_distance, median_distance, vertices, edges = parse_file(selected_file)
+            k,V,E,execution_time_ms,max_distance_from_centers, max_distance_center, average_distance, median_distance, vertices, edges = parse_file(selected_file)
+            k,V,E,execution_time_ms,max_distance_from_centers, max_distance_center, average_distance, median_distance, vertices, edges
         except Exception as e:
             print(f"Error: {e}")
             k = V = E = execution_time_ms = max_distance_from_centers = max_distance_center = average_distance = median_distance = 0
@@ -174,7 +176,7 @@ def index():
             "median_distance":median_distance,
             "vertices": vertices,
             "edges": edges}
-
+    
     return render_template('index.html', 
                             file_list=file_list,
                             selected_file=trim_file_name(selected_file),
@@ -183,6 +185,15 @@ def index():
                             s_value=s_value,
                             e_value=e_value,
                             k_value=int(k_value) if k_value else None)
+
+    # return render_template('index.html', 
+    #                         file_list=file_list,
+    #                         selected_file=trim_file_name(selected_file),
+    #                         data=data,
+    #                         algorithm=algorithm,
+    #                         s_value=s_value,
+    #                         e_value=e_value,
+    #                         k_value=int(k_value) if k_value else None)
 
 if __name__ == '__main__':
     app.run(debug=True)

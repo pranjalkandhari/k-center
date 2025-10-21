@@ -8,7 +8,7 @@
 
 using namespace std;
 
-vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", "decremental_setting"};
+vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", "decremental_setting"}; // DO NOT change the order in the list as decremental graph need full grpah to start with.
 
 string INPUT_DATA_BASE_PATH = "data/road_networks/";
 string OUTPUT_CSV_FILE = "output.csv";
@@ -32,7 +32,7 @@ int main() {
     }
 
     for (string file: graph_files) {
-        cout<<"File: "<<file<<endl;
+        // cout<<"File: "<<file<<endl;
         string file_path = INPUT_DATA_BASE_PATH + file;
         // if (file.find("test") != string::npos) {
         //     cout<<"File is NOT a test file"<<endl;
@@ -81,11 +81,11 @@ int main() {
 
                         write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
 
-                        cout<<"k centers size: "<<k_centers.size()<<endl;
-                        for (int center: k_centers) {
-                            cout<<center<<" ";
-                        }
-                        cout<<endl;
+                        // cout<<"k centers size: "<<k_centers.size()<<endl;
+                        // for (int center: k_centers) {
+                        //     cout<<center<<" ";
+                        // }
+                        // cout<<endl;
                     }
                 }
             }
