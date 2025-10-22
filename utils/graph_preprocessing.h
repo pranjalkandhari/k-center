@@ -117,3 +117,47 @@ bool is_graph_valid(const vector<vector<pair<int, double>>>& graph) {
     }
     return true;
 }
+
+
+bool is_graph_connected(const std::vector<std::vector<std::pair<int, double>>>& graph) {
+    int n = graph.size();
+    if (n == 0) return true; // empty graph considered connected
+
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
+
+    // Find first vertex with at least one edge to start BFS
+    int start = -1;
+    for (int i = 0; i < n; ++i) {
+        if (!graph[i].empty()) {
+            start = i;
+            break;
+        }
+    }
+
+    if (start == -1)
+        return true; // no edges at all (isolated vertices), considered connected if n <= 1
+
+    q.push(start);
+    visited[start] = true;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        for (const auto& [v, w] : graph[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+
+    // Check if all vertices that have edges are visited
+    for (int i = 0; i < n; ++i) {
+        if (!graph[i].empty() && !visited[i])
+            return false;
+    }
+
+    return true;
+}

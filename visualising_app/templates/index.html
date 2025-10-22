@@ -88,6 +88,11 @@
                         <option value="{{ k }}" {% if k == k_value %}selected{% endif %}>{{ k }}</option>
                     {% endfor %}
                 </select>
+
+                <br>
+                <!-- Graph size slider -->
+                <label for="graph_size">Graph size:</label>
+                <input type="range" id="graph_size" name="graph_size" min="0" max="100" value="50" step="1" oninput="updateGraphSizeValue(this.value)">
                 
                 <br>
                 <button type="submit">Update</button>

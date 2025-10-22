@@ -48,7 +48,19 @@ int main() {
             if (!are_graphs_equal(graph_incremental, graph_decremental)) {
                 cout<<"Graphs are NOT equal"<<endl;
             } else {
-                cout<<"Graphs ARE equal"<<endl;
+                cout<<"Graphs are equal"<<endl;
+                
+                if (!is_graph_valid(graph_incremental)) {
+                    cout<<"Graph is NOT valid"<<endl;
+                } else {
+                    cout<<"Graph is valid"<<endl;
+                }
+
+                if (!is_graph_connected(graph_incremental)) {
+                    cout<<"Graph is NOT connected"<<endl;
+                } else {
+                    cout<<"Graph is connected"<<endl;
+                }
             }
 
             cout<<"---------------"<<endl;
