@@ -1,2 +1,4 @@
 # Ignore all CSV output files
 *.csv
+*.png
+*.mp4
