@@ -1,10 +1,11 @@
 import asyncio
 from pathlib import Path
 from pyppeteer import launch
-import pandas as pd
+import csv
+import os
 
-df = pd.read_csv('../output.csv')
-print(df.head())
+BASE_FOLDER = os.path.join("frames_and_videos")
+CSV_FILE_PATH = os.path.join("..", "output.csv")
 
 MOCK_DATA = {
     "vertices": [
@@ -68,3 +69,35 @@ def make_frames(initial_data, setting):
     asyncio.get_event_loop().run_until_complete(make_frames_async(initial_data, setting))
 
 make_frames(MOCK_DATA, "increamental")
+
+# Making frames for the video
+with open(CSV_FILE_PATH, mode='r', newline='', encoding='utf-8') as csvfile:
+    reader = csv.DictReader(csvfile)  # Automatically uses the first row as headers
+
+    for row in reader:
+        file_name = row['file']
+        algorithm = row['algorithm']
+        k = row['k']
+        dynamic_setting = row['dynamic_setting']
+        size = row['size']
+        k_centers = row['k_centers']
+
+        file_name_without_extension, _ = os.path.splitext(file_name)
+
+        target_folder = os.path.join(
+            BASE_FOLDER,
+            file_name_without_extension,
+            str(algorithm),
+            str(k),
+            str(dynamic_setting)
+        )
+        os.makedirs(target_folder, exist_ok=True)
+        output_file = os.path.join(target_folder, f"size_{size}.png")
+
+        if os.path.exists(output_file):
+            print(f"File already exists: {output_file}")
+            continue
+
+        k = int(k)
+        size = int(size)
+        k_centers = [int(x) for x in k_centers.split()]
