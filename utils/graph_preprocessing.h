@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair<int, double>>> &graph) {
+vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair<int, double>>> &graph, map<int, int> &old_to_new_index) {
     int V = graph.size();
     if (V == 0) {
         // Empty graph:
@@ -13,7 +13,7 @@ vector<vector<pair<int, double>>> generate_sequenceable_graph(vector<vector<pair
     uniform_int_distribution<> dis(0, V - 1);
 
     int new_node_index = 0;
-    map<int, int> old_to_new_index;
+    
 
     int current_node = dis(gen); // Choosing random node as starting node
     queue<int> q;
@@ -160,4 +160,13 @@ bool is_graph_connected(const std::vector<std::vector<std::pair<int, double>>>& 
     }
 
     return true;
+}
+
+
+void remap_vertex_coordinate_map(map<int, pair<double, double> > &vertex_coordinate_map, map<int, int> &old_to_new_index) {
+    map<int, pair<double, double> > new_vertex_coordinate_map;
+    for (pair<int, pair<double, double>> p: vertex_coordinate_map) {
+        new_vertex_coordinate_map[old_to_new_index[p.first]] = p.second;
+    }
+    vertex_coordinate_map = new_vertex_coordinate_map;
 }

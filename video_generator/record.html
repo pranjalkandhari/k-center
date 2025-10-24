@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaflet Map Viewer with Optional Edges</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { display: flex; flex-direction: column; }
+    #map { flex: 1; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    // --- Setup map & base layer first ---
+    const map = L.map('map');
+
+    
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Custom pane for highlighted markers
+    map.createPane('highlightedPane');
+    map.getPane('highlightedPane').style.zIndex = 650;
+
+    // Layer groups for easy clear/update
+    const markerLayer = L.layerGroup().addTo(map);
+    const edgeLayer   = L.layerGroup().addTo(map);
+
+    // --- Renderer that can be reused on new data ---
+    function renderGraph(data) {
+      markerLayer.clearLayers();
+      edgeLayer.clearLayers();
+
+      const latlngs = [];
+      const nodeCoordinates = {};
+
+      // Vertices
+      (data.vertices || []).forEach(v => {
+        const latlng = [v.lat, v.lon];
+        latlngs.push(latlng);
+        nodeCoordinates[v.node_id] = latlng;
+
+        const markerOptions = v.highlighted
+          ? { color: 'red', radius: 6, fillOpacity: 0.9, pane: 'highlightedPane' }
+          : { color: 'blue', radius: 4, fillOpacity: 0.7 };
+
+        L.circleMarker(latlng, markerOptions)
+          .bindPopup("Node ID: " + v.node_id)
+          .addTo(markerLayer);
+      });
+
+      // Edges
+      (data.edges || []).forEach(e => {
+        const s = nodeCoordinates[e.source];
+        const t = nodeCoordinates[e.target];
+        if (s && t) {
+          L.polyline([s, t], { color: 'green', weight: 2 }).addTo(edgeLayer);
+        }
+      });
+
+      // Fit bounds
+      if (latlngs.length > 0) {
+        const bounds = L.latLngBounds(latlngs);
+        map.fitBounds(bounds, { padding: [20, 20] });
+      } else {
+        map.setView([0, 0], 2);
+      }
+    }
+
+    // --- Mock data (works even without Python) ---
+    const MOCK_DATA = {
+      vertices: [
+        { node_id: 0, lat: 47.660, lon: 9.175, highlighted: true  },
+        { node_id: 1, lat: 47.661, lon: 9.176, highlighted: false },
+        { node_id: 2, lat: 47.662, lon: 9.178, highlighted: false },
+        { node_id: 3, lat: 47.659, lon: 9.179, highlighted: true  },
+        { node_id: 4, lat: 47.660, lon: 9.180, highlighted: false }
+      ],
+      edges: [
+        { source: 0, target: 1 },
+        { source: 1, target: 2 },
+        { source: 2, target: 3 },
+        { source: 3, target: 4 },
+        { source: 0, target: 4 }
+      ]
+    };
+
+    // Initial render with mock data
+    renderGraph(MOCK_DATA);
+
+    // Expose a function for Python to push new data at runtime
+    window.receiveData = function(newData) {
+      console.log('Received data from Python:', newData);
+      renderGraph(newData);
+      window.appReady = true; // optional: a flag pyppeteer can wait for
+    };
+
+    function changeNodeColor(nodeId, color = 'yellow') {
+        let found = false;
+
+        markerLayer.eachLayer(marker => {
+        const popupContent = marker.getPopup()?.getContent();
+        // extract Node ID from popup text "Node ID: X"
+        if (popupContent && popupContent.includes("Node ID: " + nodeId)) {
+            marker.setStyle({ color: color, fillColor: color, fillOpacity: 0.9 });
+            marker.bringToFront();
+            found = true;
+        }
+        });
+
+        if (found) {
+        console.log(`✅ Changed color of node ${nodeId} to ${color}`);
+        } else {
+        console.warn(`⚠️ Node ${nodeId} not found`);
+        }
+    }
+
+    function changeEdgeColor(source, target, color = 'orange') {
+        let found = false;
+
+        edgeLayer.eachLayer(edge => {
+        // Each edge is a polyline with 2 LatLng points
+        const latlngs = edge.getLatLngs();
+        if (latlngs.length === 2) {
+            // Compare coordinates (approx equal) to find the right edge
+            const s = latlngs[0];
+            const t = latlngs[1];
+
+            // Retrieve node coordinates from nodeCoordinates if available
+            // But since it's scoped inside renderGraph, we can match by coordinates
+            const match =
+            (isSamePoint(s, MOCK_DATA.vertices.find(v => v.node_id === source)) &&
+            isSamePoint(t, MOCK_DATA.vertices.find(v => v.node_id === target))) ||
+            (isSamePoint(s, MOCK_DATA.vertices.find(v => v.node_id === target)) &&
+            isSamePoint(t, MOCK_DATA.vertices.find(v => v.node_id === source)));
+
+            if (match) {
+            edge.setStyle({ color: color});
+            edge.bringToFront();
+            found = true;
+            }
+        }
+        });
+
+        if (found) {
+        console.log(`✅ Edge (${source}, ${target}) colored ${color}`);
+        } else {
+        console.warn(`⚠️ Edge (${source}, ${target}) not found`);
+        }
+    }
+
+    // Helper function to compare LatLng to vertex
+    function isSamePoint(latlng, vertex) {
+        if (!latlng || !vertex) return false;
+        const tol = 1e-5;
+        return (
+        Math.abs(latlng.lat - vertex.lat) < tol &&
+        Math.abs(latlng.lng - vertex.lon) < tol
+        );
+    }
+
+    changeNodeColor(1, "pink");
+    changeEdgeColor(0, 1, "black");
+
+    // expose for external use (e.g. from Pyppeteer):
+    window.changeNodeColor = changeNodeColor;
+    window.changeEdgeColor = changeEdgeColor;
+  </script>
+</body>
+</html>

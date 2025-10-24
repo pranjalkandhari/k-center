@@ -26,7 +26,7 @@ vector<string> get_list_of_txt_files(string path) {
 }
 
 
-vector<vector<pair<int, double>>> input_graph(string file_path, map<int, pair<double, double> > &vertex_coordinate_map, set<pair<int, int> > &edge_list) {
+vector<vector<pair<int, double>>> input_graph(string file_path, map<int, pair<double, double> > &vertex_coordinate_map) {
     freopen(file_path.c_str(), "r", stdin);
     int V,E;
     cin>>V>>E;
@@ -63,7 +63,6 @@ vector<vector<pair<int, double>>> input_graph(string file_path, map<int, pair<do
             a = b;
             b = temp;
         }
-        edge_list.insert(make_pair(a,b));
     }
     return graph;
 }
@@ -119,4 +118,49 @@ vector<vector<pair<int, double>>> return_test_graph() {
     }
 
     return graph;
+}
+
+
+void save_graph_with_coordinates_in_file (vector<vector<pair<int, double>>> graph, string output_file_path, map<int, pair<double, double> > vertex_coordinate_map) {
+    const int V = static_cast<int>(graph.size());
+
+    // Collect unique undirected edges (write only when u < v)
+    struct Edge { int u, v; double w; };
+    vector<Edge> edges;
+    edges.reserve(V * 2);
+
+    for (int u = 0; u < V; ++u) {
+        for (const auto& e : graph[u]) {
+            int v = e.first;
+            double w = e.second;
+            if (v < 0 || v >= V) {
+                throw std::runtime_error("Invalid edge endpoint: " + to_string(u) + " -> " + to_string(v));
+            }
+            if (u < v) {                 // write each undirected edge once
+                edges.push_back({u, v, w});
+            }
+        }
+    }
+
+    ofstream out(output_file_path);
+    if (!out) throw runtime_error("Failed to open output file: " + output_file_path);
+
+    // Header
+    out << V << "\n";
+    out << edges.size() << "\n";
+
+    // Edges: u v w
+    out << setprecision(17); // preserve double precision
+    for (const auto& e : edges) {
+        out << e.u << " " << e.v << " " << e.w << "\n";
+    }
+
+    // Now our graph is saved, we need to save the coordinates
+    for (int v=0; v<graph.size(); v++) {
+        if (vertex_coordinate_map.find(v) == vertex_coordinate_map.end()) {
+            cout<<"Vertex "<<v<<" does not exist in the vertex_coordinate_map"<<endl;
+        } else {
+            out<<v<<" "<<vertex_coordinate_map[v].first<<" "<<vertex_coordinate_map[v].second<<"\n";
+        }
+    }
 }

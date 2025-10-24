@@ -13,6 +13,8 @@ vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", "decremental_setti
 string INPUT_DATA_BASE_PATH = "data/road_networks/";
 string OUTPUT_CSV_FILE = "output.csv";
 
+string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
+
 vector<string> ALGORITHM_LIST = {
     "alpha_approximate_gonzalez_algorithm",
     "mdri",
@@ -38,13 +40,22 @@ int main() {
         //     cout<<"File is NOT a test file"<<endl;
         //     continue;
         // }
-        map<int, pair<double, double> > vertex_coordinate_map;
-        set<pair<int, int> > edge_list;
-        // The input_graph() inputs the graph and returns it. It also populates the vertex_coordinate_map and edge_list.
+        
+        // The input_graph() inputs the graph and returns it. It also populates the vertex_coordinate_map.
         // vector<vector<pair<int, double>>> full_graph = return_test_graph();
-        vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map, edge_list);
+        map<int, pair<double, double> > vertex_coordinate_map;
+        vector<vector<pair<int, double>>> full_graph = input_graph(file_path, vertex_coordinate_map);
+
         // Making the graph "sequenceable" below. That is adding nodes from 0 to V-1 (in order) all the intermediate graphs remain connected.
-        full_graph = generate_sequenceable_graph(full_graph);
+        // Also, the function generate_sequenceable_graph populates old_to_new_index map. The is a maping of old to new node indices.
+        map<int, int> old_to_new_index;
+        full_graph = generate_sequenceable_graph(full_graph, old_to_new_index);
+        
+        // We also need to update the vertex_coordinate_map for our new map.
+        remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
+
+        save_graph_with_coordinates_in_file(full_graph, SEQUENCEABLE_GRAPH_FOLDER+file, vertex_coordinate_map);
+
         // The sequenceable graph is formed. It is a random graph that satifies the "sequenceable" property mentioned above.
         // print_graph(full_graph);
 
