@@ -4,8 +4,9 @@ import asyncio
 from pyppeteer import launch
 from pathlib import Path
 import math
-
+import copy
 import sys
+
 # Get absolute path to ../utils
 current_dir = os.path.dirname(__file__)
 utils_path = os.path.abspath(os.path.join(current_dir, "../utils"))
@@ -140,8 +141,8 @@ def increment_data(data, full_graph, vertex_coordinate_list, vertices_set):
 
     # Now add edges to the data whoes both ends are included in the graph
     for node2, weight in full_graph[new_node]:
-        print("node2, weight")
-        print(node2, weight)
+        # print("node2, weight")
+        # print(node2, weight)
         if (node2 in vertices_set):
             # Now we add this edge:
             edges_added.append(add_edge_in_data(data, node2, new_node))
@@ -154,6 +155,13 @@ def remove_node_in_data(data, size_of_graph):
     while (len(data["edges"]) > 0 and data["edges"][-1]["target"] >= size_of_graph):
         removed_edges.append(data["edges"].pop())
     return removed_edges
+
+
+async def on_console(msg):
+    try:
+        print(f"[JS] {msg.text()}")
+    except Exception as e:
+        print(f"[Console Log Error]: {e}")
 
 
 # async function to make frames
@@ -169,7 +177,11 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     await page.goto(url, waitUntil='load')
 
     # push your data (optional)
-    await page.evaluate("(data)=>window.receiveData && window.receiveData(data)", data)
+    data_copy = copy.deepcopy(data)
+    for _ in range(0, len(full_graph)):
+        increment_data(data_copy, full_graph, vertex_coordinate_list, vertices_set)
+    await page.evaluate("(data)=>window.receiveData && window.receiveData(data)", data_copy)
+    # print(data_copy)
 
     await page.evaluate(f"() => map.setZoom({compute_zoom_level(vertex_coordinate_list)})")
 
@@ -181,27 +193,43 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
 
     await asyncio.sleep(2) # Wait for leaflet to render completely
 
+    
+    page.on("console", on_console)
+    # Color all nodes and edges transparent:
+    for node in range(0, len(full_graph)):
+        await page.evaluate(f"changeNodeColor({node})")
+    for edge in data_copy["edges"]:
+        source = edge["source"]
+        target = edge["target"]
+        print("source, target: ", source, target)
+        await page.evaluate(f"changeEdgeColor({source}, {target})")
+        print("Changed color of edge")
+
     # screenshot only the map
     size = len(data["vertices"])
     print("Before loop")
+    incremental_node = 0
+    decremental_node = len(full_graph)-1
     while ((setting == "incremental_setting" and size<max_size) or (setting == "decremental_setting" and size >= 1)):
-        el = await page.querySelector('#map')
-        print("Taking screenshot")
-        await el.screenshot({'path': f"test/frame_{size}.png"})
-
         if (setting == "incremental_setting"):
             edges_added = increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
             print(edges_added)
             # Now add these edges on Javascript:
-            print("data:")
-            print(len(data["vertices"])-1)
-            page.evaluate(f"changeNodeColor({len(data["vertices"])-1}, 'blue')")
+            # print("data:")
+            # print(len(data["vertices"])-1)
+            await page.evaluate(f"changeNodeColor({incremental_node}, 'blue')")
+            incremental_node += 1
             for edge in edges_added:
-                page.evaluate(f"changeEdgeColor({edge["source"]}, {edge["target"]}, 'green')")
+                print("EDGE: ", edge)
+                await page.evaluate(f"changeEdgeColor({edge["source"]}, {edge["target"]}, 'green')")
             pass
         else:
             pass
         size = len(data["vertices"])
+
+        el = await page.querySelector('#map')
+        print("Taking screenshot")
+        await el.screenshot({'path': f"test/frame_{size}.png"})
 
     await browser.close()
 
