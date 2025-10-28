@@ -3,6 +3,7 @@ import os
 import asyncio
 from pyppeteer import launch
 from pathlib import Path
+import math
 
 import sys
 # Get absolute path to ../utils
@@ -15,6 +16,9 @@ from input_output import input_graph_and_node_coordinates
 BASE_OUTPUT_FOLDER = os.path.join("frames_and_videos")
 CSV_FILE_PATH = os.path.join("..", "output.csv")
 BASE_INPUT_FOLDER = os.path.join("..", "data", "road_networks", "sequenceable_graphs")
+
+MAP_WIDTH = 1280
+MAP_HEIGHT = 960
 
 
 MOCK_DATA = {
@@ -34,19 +38,6 @@ MOCK_DATA = {
     ],
 }
 
-MOCK_DATA = {
-    "vertices": [
-        {"node_id": 100, "lat": 47.665, "lon": 9.170, "highlighted": True},
-        # {"node_id": 11, "lat": 47.666, "lon": 9.172, "highlighted": False},
-        # {"node_id": 12, "lat": 47.667, "lon": 9.174, "highlighted": False},
-        # {"node_id": 13, "lat": 47.668, "lon": 9.176, "highlighted": True},
-        # {"node_id": 14, "lat": 47.669, "lon": 9.178, "highlighted": False},
-    ],
-    "edges": [
-
-    ]
-}
-
 # Making frames for the video
 df = pd.read_csv(CSV_FILE_PATH)
 
@@ -63,6 +54,57 @@ def get_row(df, file, algorithm, k, dynamic_setting, size):
     return row.iloc[0].to_dict() if not row.empty else None
 
 
+def compute_zoom_level(coords):
+    """
+    Estimate a Leaflet-like zoom level that fits all points inside a map view.
+
+    Args:
+        coords (list[tuple[float, float]]): List of (lat, lon)
+        map_width (int): Map width in pixels
+        map_height (int): Map height in pixels
+
+    Returns:
+        float: Estimated zoom level
+    """
+    map_width = MAP_WIDTH
+    map_height = MAP_HEIGHT
+    if not coords:
+        raise ValueError("Coordinate list is empty.")
+
+    # Extract min/max lat/lon
+    lats = [lat for lat, _ in coords]
+    lons = [lon for _, lon in coords]
+    min_lat, max_lat = min(lats), max(lats)
+    min_lon, max_lon = min(lons), max(lons)
+
+    # Handle single point case
+    if min_lat == max_lat and min_lon == max_lon:
+        return 16  # arbitrary "nice" zoom for single point
+
+    # Compute world coordinates (Web Mercator projection)
+    def lat_to_y(lat):
+        lat_rad = math.radians(lat)
+        return math.log(math.tan(lat_rad / 2 + math.pi / 4))
+
+    y_min = lat_to_y(min_lat)
+    y_max = lat_to_y(max_lat)
+
+    world_width = max_lon - min_lon
+    world_height = y_max - y_min
+
+    # Constants based on tile size (256 px)
+    TILE_SIZE = 256
+
+    # Calculate zoom required to fit width/height
+    zoom_x = math.log2((360 * map_width) / (TILE_SIZE * world_width)) if world_width != 0 else 20
+    zoom_y = math.log2((2 * math.pi * map_height) / (TILE_SIZE * world_height)) if world_height != 0 else 20
+
+    zoom = min(zoom_x, zoom_y)
+    zoom = max(0, min(zoom, 20))  # clamp to reasonable range
+
+    return round(zoom, 2)
+
+
 def make_empty_data():
     empty_data = {
         "vertices" : [
@@ -75,20 +117,39 @@ def make_empty_data():
     return empty_data
 
 
-def add_node_in_data(data, node_id, lat, lon):
-    data["vertices"].append({"node_id": node_id, "lat": lat, "lon": lon})
-
-
 def add_edge_in_data(data, source, target):
     if (target < source):
         temp = target
         target = source
         source = temp
-    data["edges"].append({"source": source, "target": target})
+    new_edge = {"source": source, "target": target}
+    data["edges"].append(new_edge)
+    return new_edge
+
+
+def increment_data(data, full_graph, vertex_coordinate_list, vertices_set):
+    new_node = len(data["vertices"])
+    if (new_node >= len(full_graph)):
+        print("DATA IS ALREADY FULL")
+        return list([])
+    edges_added = []
+    lat = vertex_coordinate_list[new_node][0]
+    lon = vertex_coordinate_list[new_node][1]
+    data["vertices"].append({"node_id": new_node, "lat": lat, "lon": lon})
+    vertices_set.add(new_node)
+
+    # Now add edges to the data whoes both ends are included in the graph
+    for node2, weight in full_graph[new_node]:
+        print("node2, weight")
+        print(node2, weight)
+        if (node2 in vertices_set):
+            # Now we add this edge:
+            edges_added.append(add_edge_in_data(data, node2, new_node))
+    return edges_added
 
 
 # Removes edges that have node ids >= size of the graph and returns the list of removed edges
-def remove_invalid_edges(data, size_of_graph):
+def remove_node_in_data(data, size_of_graph):
     removed_edges = []
     while (len(data["edges"]) > 0 and data["edges"][-1]["target"] >= size_of_graph):
         removed_edges.append(data["edges"].pop())
@@ -96,19 +157,21 @@ def remove_invalid_edges(data, size_of_graph):
 
 
 # async function to make frames
-async def make_frames_async(data, setting, max_size, ):
+async def make_frames_async(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list):
     browser = await launch(
         headless=True,
         args=['--no-sandbox', '--disable-setuid-sandbox']
     )
     page = await browser.newPage()
-    await page.setViewport({'width': 1280, 'height': 960, 'deviceScaleFactor': 2})
+    await page.setViewport({'width': MAP_WIDTH, 'height': MAP_HEIGHT, 'deviceScaleFactor': 2})
 
     url = Path('record.html').absolute().as_uri()
     await page.goto(url, waitUntil='load')
 
     # push your data (optional)
     await page.evaluate("(data)=>window.receiveData && window.receiveData(data)", data)
+
+    await page.evaluate(f"() => map.setZoom({compute_zoom_level(vertex_coordinate_list)})")
 
     # # wait until the page says all tiles are done compositing
     # await page.waitForFunction("() => window.appReady === true", timeout=30000)
@@ -124,20 +187,27 @@ async def make_frames_async(data, setting, max_size, ):
     while ((setting == "incremental_setting" and size<max_size) or (setting == "decremental_setting" and size >= 1)):
         el = await page.querySelector('#map')
         print("Taking screenshot")
-        await el.screenshot({'path': 'map_output.png'})
+        await el.screenshot({'path': f"test/frame_{size}.png"})
 
         if (setting == "incremental_setting"):
-            # Add a node:
-            add_node_in_data(data, size, 0, 0)
+            edges_added = increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
+            print(edges_added)
+            # Now add these edges on Javascript:
+            print("data:")
+            print(len(data["vertices"])-1)
+            page.evaluate(f"changeNodeColor({len(data["vertices"])-1}, 'blue')")
+            for edge in edges_added:
+                page.evaluate(f"changeEdgeColor({edge["source"]}, {edge["target"]}, 'green')")
+            pass
         else:
-            size -= 1
+            pass
         size = len(data["vertices"])
 
     await browser.close()
 
 # Function to make frames
-def make_frames(data, setting, max_size):
-    asyncio.get_event_loop().run_until_complete(make_frames_async(data, setting, max_size))
+def make_frames(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list):
+    asyncio.get_event_loop().run_until_complete(make_frames_async(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list))
 
 # Calling make frames to 
 # make_frames(MOCK_DATA, "incremental_setting", )
@@ -168,9 +238,12 @@ for file_name in os.listdir(BASE_INPUT_FOLDER):
             for algorithm in unique_algorithms:
                 for k in unique_k:
                     print(dynamic_setting)
-                    make_frames(make_empty_data(), dynamic_setting, 10)
+                    data = make_empty_data()
+                    vertices_set = set()
+                    vertices_set.add(0)
+                    increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
+                    make_frames(data, dynamic_setting, len(full_graph), full_graph, vertices_set, vertex_coordinate_list)
                     break
                 break
             break
         break
-
