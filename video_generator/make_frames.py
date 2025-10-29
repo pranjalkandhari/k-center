@@ -30,6 +30,8 @@ TRANSPARENT_COLOR = "\"transparent\""
 INCREMENTAL_SETTING = "incremental_setting"
 DECREMENTAL_SETTING = "decremental_setting"
 
+RENDER_INCREMENTAL_SETTING_FIRST = True
+
 MOCK_DATA = {
     "vertices": [
         {"node_id": 0, "lat": 47.665, "lon": 9.170, "highlighted": True},
@@ -325,7 +327,7 @@ df['k'] = df['k'].astype(int)
 unique_k = sorted(map(int, df['k'].unique().tolist()))
 print(unique_k)
 
-unique_dynamic_settings = sorted(df['dynamic_setting'].unique(), reverse=False)
+unique_dynamic_settings = sorted(df['dynamic_setting'].unique(), reverse=RENDER_INCREMENTAL_SETTING_FIRST)
 print(unique_dynamic_settings)
 
 unique_algorithms = sorted(df['algorithm'].unique())
