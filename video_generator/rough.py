@@ -45,7 +45,7 @@ df = pd.read_csv(CSV_FILE_PATH)
 
 
 # Function to get a row from the dataframe:
-def get_row(df, file, algorithm, k, dynamic_setting, size):
+def get_row(file, algorithm, k, dynamic_setting, size):
     row = df[
         (df['file'] == file) &
         (df['algorithm'] == algorithm) &
@@ -104,7 +104,7 @@ def compute_zoom_level(coords):
     zoom = min(zoom_x, zoom_y)
     zoom = max(0, min(zoom, 20))  # clamp to reasonable range
 
-    return round(zoom, 2)
+    return round(zoom, 2)-1
 
 
 def make_empty_data():
@@ -165,8 +165,8 @@ async def on_console(msg):
 
 
 # async function to make frames
-async def make_frames_async(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list):
-    print(full_graph)
+async def make_frames_async(data, setting, max_size, full_graph, vertex_coordinate_list, file_name, algorithm, k):
+    print("algorithm,k:", algorithm, k)
     folder = "test"
 
     # Delete and recreate the folder
@@ -188,18 +188,12 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     
     # push your data (optional)
     data_copy = copy.deepcopy(data)
+    vertices_set = set()
     for new_node in range(0, len(full_graph)):
         increment_data(data_copy, new_node, full_graph, vertex_coordinate_list, vertices_set)
     await page.evaluate("(data)=>window.receiveData && window.receiveData(data)", data_copy)
-    # print(data_copy)
 
     await page.evaluate(f"() => map.setZoom({compute_zoom_level(vertex_coordinate_list)})")
-
-    # # wait until the page says all tiles are done compositing
-    # await page.waitForFunction("() => window.appReady === true", timeout=30000)
-
-    # # safety: ensure Leaflet reports zero tiles to load
-    # await page.waitForFunction("() => window.map && window.map._tilesToLoad === 0", timeout=30000)
 
     await asyncio.sleep(2) # Wait for leaflet to render completely
 
@@ -224,13 +218,27 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     decremental_node = len(full_graph)-1
     vertices_set = set()
     while ((setting == "incremental_setting" and size<max_size) or (setting == "decremental_setting" and size >= 1)):
+        k_centers = set()
         if (setting == "incremental_setting"):
-            edges_added = increment_data(data,incremental_node, full_graph, vertex_coordinate_list, vertices_set)
+            new_node = len(data["vertices"])
+            edges_added = increment_data(data, new_node, full_graph, vertex_coordinate_list, vertices_set)
+            size = len(data["vertices"])
+
+            row = get_row(file_name,algorithm, k, dynamic_setting, size)
+            print("row:", row)
+            if (row):
+                k_centers_str = row["k_centers"]
+                k_centers = set(map(int, k_centers_str.split()))
+            print("k_centers:", k_centers)
+            
             print(edges_added)
-            await page.evaluate(f"changeNodeColor({incremental_node}, 'blue')")
-            print("vertex_set:", vertices_set)
-            print("Node: ", incremental_node)
-            incremental_node += 1
+            await page.evaluate(f"changeNodeColor({new_node}, 'blue')")
+            # Make all k centers red:
+            for k_center in k_centers:
+                await page.evaluate(f"changeNodeColor({k_center}, 'red')")
+
+            print("Node: ", new_node)
+            
             for edge in edges_added:
                 print("EDGE: ", edge)
                 source = edge["source"]
@@ -241,18 +249,22 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
             print("===================")
         else:
             pass
-        size = len(data["vertices"])
+        
 
         el = await page.querySelector('#map')
         print("Taking screenshot")
         await el.screenshot({'path': f"{folder}/frame_{frame_ctr}.png"})
         frame_ctr += 1
 
+        # Make all k centers back to blue:
+        for k_center in k_centers:
+            await page.evaluate(f"changeNodeColor({k_center}, 'blue')")
+
     await browser.close()
 
 # Function to make frames
-def make_frames(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list):
-    asyncio.get_event_loop().run_until_complete(make_frames_async(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list))
+def make_frames(data, setting, max_size, full_graph, vertex_coordinate_list,file_name, algorithm, k):
+    asyncio.get_event_loop().run_until_complete(make_frames_async(data, setting, max_size, full_graph, vertex_coordinate_list, file_name, algorithm, k))
 
 # Calling make frames to 
 # make_frames(MOCK_DATA, "incremental_setting", )
@@ -269,7 +281,7 @@ unique_algorithms = sorted(df['algorithm'].unique())
 print(unique_algorithms)
 
 
-for file_name in os.listdir(BASE_INPUT_FOLDER):
+for file_name in sorted(os.listdir(BASE_INPUT_FOLDER), reverse=True):
     if file_name.endswith(".txt"):
         file_path = os.path.join(BASE_INPUT_FOLDER, file_name)
         print("FILE:")
@@ -284,8 +296,7 @@ for file_name in os.listdir(BASE_INPUT_FOLDER):
                 for k in unique_k:
                     print(dynamic_setting)
                     data = make_empty_data()
-                    vertices_set = set()
-                    make_frames(data, dynamic_setting, len(full_graph), full_graph, vertices_set, vertex_coordinate_list)
+                    make_frames(data, dynamic_setting, len(full_graph), full_graph, vertex_coordinate_list, file_name ,algorithm, k)
                     break
                 break
             break
