@@ -6,6 +6,7 @@ from pathlib import Path
 import math
 import copy
 import sys
+import shutil
 
 # Get absolute path to ../utils
 current_dir = os.path.dirname(__file__)
@@ -128,8 +129,7 @@ def add_edge_in_data(data, source, target):
     return new_edge
 
 
-def increment_data(data, full_graph, vertex_coordinate_list, vertices_set):
-    new_node = len(data["vertices"])
+def increment_data(data, new_node, full_graph, vertex_coordinate_list, vertices_set):
     if (new_node >= len(full_graph)):
         print("DATA IS ALREADY FULL")
         return list([])
@@ -143,7 +143,7 @@ def increment_data(data, full_graph, vertex_coordinate_list, vertices_set):
     for node2, weight in full_graph[new_node]:
         # print("node2, weight")
         # print(node2, weight)
-        if (node2 in vertices_set):
+        if (node2 in vertices_set and new_node in vertices_set):
             # Now we add this edge:
             edges_added.append(add_edge_in_data(data, node2, new_node))
     return edges_added
@@ -166,6 +166,13 @@ async def on_console(msg):
 
 # async function to make frames
 async def make_frames_async(data, setting, max_size, full_graph, vertices_set, vertex_coordinate_list):
+    print(full_graph)
+    folder = "test"
+
+    # Delete and recreate the folder
+    shutil.rmtree(folder)
+    os.makedirs(folder)
+
     browser = await launch(
         headless=True,
         args=['--no-sandbox', '--disable-setuid-sandbox']
@@ -178,11 +185,11 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     url = Path('record.html').absolute().as_uri()
     
     await page.goto(url, waitUntil='load')
-
+    
     # push your data (optional)
     data_copy = copy.deepcopy(data)
-    for _ in range(0, len(full_graph)):
-        increment_data(data_copy, full_graph, vertex_coordinate_list, vertices_set)
+    for new_node in range(0, len(full_graph)):
+        increment_data(data_copy, new_node, full_graph, vertex_coordinate_list, vertices_set)
     await page.evaluate("(data)=>window.receiveData && window.receiveData(data)", data_copy)
     # print(data_copy)
 
@@ -213,23 +220,16 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     size = len(data["vertices"])
     print("Before loop")
     frame_ctr = 0 
-    incremental_node = 1
+    incremental_node = 0
     decremental_node = len(full_graph)-1
+    vertices_set = set()
     while ((setting == "incremental_setting" and size<max_size) or (setting == "decremental_setting" and size >= 1)):
         if (setting == "incremental_setting"):
-            before = len(data["vertices"])
-            edges_added = increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
-            after = len(data["vertices"])
-            added = after - before
-
-            if added != 1:
-                print(f"[WARN] Expected to add 1 vertex, but added {added}.")
-
+            edges_added = increment_data(data,incremental_node, full_graph, vertex_coordinate_list, vertices_set)
             print(edges_added)
-            # Now add these edges on Javascript:
-            # print("data:")
-            # print(len(data["vertices"])-1)
             await page.evaluate(f"changeNodeColor({incremental_node}, 'blue')")
+            print("vertex_set:", vertices_set)
+            print("Node: ", incremental_node)
             incremental_node += 1
             for edge in edges_added:
                 print("EDGE: ", edge)
@@ -238,13 +238,14 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
                 print(source, target)
                 # page.on("console", lambda msg: print(f"[JS] {msg.text()}"))
                 await page.evaluate("(s, t, c) => window.changeEdgeColor(s, t, c)", source, target, "green")
+            print("===================")
         else:
             pass
         size = len(data["vertices"])
 
         el = await page.querySelector('#map')
         print("Taking screenshot")
-        await el.screenshot({'path': f"test/frame_{frame_ctr}.png"})
+        await el.screenshot({'path': f"{folder}/frame_{frame_ctr}.png"})
         frame_ctr += 1
 
     await browser.close()
@@ -284,8 +285,6 @@ for file_name in os.listdir(BASE_INPUT_FOLDER):
                     print(dynamic_setting)
                     data = make_empty_data()
                     vertices_set = set()
-                    vertices_set.add(0)
-                    increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
                     make_frames(data, dynamic_setting, len(full_graph), full_graph, vertices_set, vertex_coordinate_list)
                     break
                 break
