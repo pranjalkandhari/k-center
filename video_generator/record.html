@@ -42,15 +42,19 @@
     const markerLayer = L.layerGroup().addTo(map);
     const edgeLayer   = L.layerGroup().addTo(map);
 
-    // --- Renderer that can be reused on new data ---
     function renderGraph(data) {
+      // clear existing layers
       markerLayer.clearLayers();
       edgeLayer.clearLayers();
 
       const latlngs = [];
       const nodeCoordinates = {};
 
-      // Vertices
+      // --- GLOBAL CACHES for O(1) lookup ---
+      window.nodeMarkers = {};
+      window.edgeMap = {};
+
+      // === 1️⃣ Vertices ===
       (data.vertices || []).forEach(v => {
         const latlng = [v.lat, v.lon];
         latlngs.push(latlng);
@@ -60,28 +64,38 @@
           ? { color: 'red', radius: 6, fillOpacity: 0.9, pane: 'highlightedPane' }
           : { color: 'pink', radius: 4, fillOpacity: 0.7 };
 
-        L.circleMarker(latlng, markerOptions)
+        const marker = L.circleMarker(latlng, markerOptions)
           .bindPopup("Node ID: " + v.node_id)
           .addTo(markerLayer);
+
+        // ✅ Cache the marker by node id
+        window.nodeMarkers[v.node_id] = marker;
       });
 
-      // Edges
+      // === 2️⃣ Edges ===
       (data.edges || []).forEach(e => {
         const s = nodeCoordinates[e.source];
         const t = nodeCoordinates[e.target];
         if (s && t) {
-          L.polyline([s, t], { color: 'transparent', weight: 2 }).addTo(edgeLayer);
+          const poly = L.polyline([s, t], { color: 'transparent', weight: 2 }).addTo(edgeLayer);
+          // ✅ Cache edge by normalized id pair (undirected)
+          const key = `${Math.min(e.source, e.target)}-${Math.max(e.source, e.target)}`;
+          window.edgeMap[key] = poly;
         }
       });
 
-      // Fit bounds
+      // === 3️⃣ Fit map bounds ===
       if (latlngs.length > 0) {
         const bounds = L.latLngBounds(latlngs);
         map.fitBounds(bounds, { padding: [20, 20] });
       } else {
         map.setView([0, 0], 2);
       }
+
+      console.log(`✅ Rendered graph with ${latlngs.length} nodes and ${Object.keys(window.edgeMap).length} edges`);
     }
+
+
 
     // --- Mock data (works even without Python) ---
     const MOCK_DATA = {
@@ -111,59 +125,31 @@
       window.appReady = true; // optional: a flag pyppeteer can wait for
     };
 
-    function changeNodeColor(nodeId, color = 'transparent') {
-        let found = false;
-
-        markerLayer.eachLayer(marker => {
-        const popupContent = marker.getPopup()?.getContent();
-        // extract Node ID from popup text "Node ID: X"
-        if (popupContent && popupContent.includes("Node ID: " + nodeId)) {
-            marker.setStyle({ color: color, fillColor: color, fillOpacity: 0.9 });
-            marker.bringToFront();
-            found = true;
-        }
-        });
-
-        if (found) {
-        console.log(`✅ Changed color of node ${nodeId} to ${color}`);
-        } else {
-        console.warn(`⚠️ Node ${nodeId} not found`);
-        }
+  function changeNodeColor(nodeId, color = 'transparent') {
+    const marker = window.nodeMarkers?.[nodeId];
+    if (!marker) {
+      console.warn(`⚠️ Node ${nodeId} not found`);
+      return;
     }
+    marker.setStyle?.({ color, fillColor: color, fillOpacity: 0.9 });
+    marker.bringToFront?.();
+    console.log(`✅ Changed color of node ${nodeId} to ${color}`);
+  }
 
-    function changeEdgeColor(source, target, color = 'transparent') {
-        let found = false;
 
-        edgeLayer.eachLayer(edge => {
-        // Each edge is a polyline with 2 LatLng points
-        const latlngs = edge.getLatLngs();
-        if (latlngs.length === 2) {
-            // Compare coordinates (approx equal) to find the right edge
-            const s = latlngs[0];
-            const t = latlngs[1];
 
-            // Retrieve node coordinates from nodeCoordinates if available
-            // But since it's scoped inside renderGraph, we can match by coordinates
-            const match =
-            (isSamePoint(s, MOCK_DATA.vertices.find(v => v.node_id === source)) &&
-            isSamePoint(t, MOCK_DATA.vertices.find(v => v.node_id === target))) ||
-            (isSamePoint(s, MOCK_DATA.vertices.find(v => v.node_id === target)) &&
-            isSamePoint(t, MOCK_DATA.vertices.find(v => v.node_id === source)));
-
-            if (match) {
-            edge.setStyle({ color: color});
-            edge.bringToFront();
-            found = true;
-            }
-        }
-        });
-
-        if (found) {
-        console.log(`✅ Edge (${source}, ${target}) colored ${color}`);
-        } else {
-        console.warn(`⚠️ Edge (${source}, ${target}) not found`);
-        }
+  function changeEdgeColor(source, target, color = 'pink') {
+    const key = `${Math.min(source, target)}-${Math.max(source, target)}`;
+    const edge = window.edgeMap?.[key];
+    if (!edge) {
+      console.warn(`⚠️ Edge (${source}, ${target}) not found`);
+      return;
     }
+    edge.setStyle({ color });
+    edge.bringToFront?.();
+    console.log(`✅ Edge (${source}, ${target}) colored ${color}`);
+  }
+
 
     // Helper function to compare LatLng to vertex
     function isSamePoint(latlng, vertex) {

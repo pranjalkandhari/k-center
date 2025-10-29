@@ -171,9 +171,12 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
         args=['--no-sandbox', '--disable-setuid-sandbox']
     )
     page = await browser.newPage()
+    
+
     await page.setViewport({'width': MAP_WIDTH, 'height': MAP_HEIGHT, 'deviceScaleFactor': 2})
 
     url = Path('record.html').absolute().as_uri()
+    
     await page.goto(url, waitUntil='load')
 
     # push your data (optional)
@@ -196,23 +199,32 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
     
     page.on("console", on_console)
     # Color all nodes and edges transparent:
-    for node in range(0, len(full_graph)):
-        await page.evaluate(f"changeNodeColor({node})")
     for edge in data_copy["edges"]:
         source = edge["source"]
         target = edge["target"]
-        print("source, target: ", source, target)
+        # print("source, target: ", source, target)
         await page.evaluate(f"changeEdgeColor({source}, {target})")
-        print("Changed color of edge")
+    for node in range(0, len(full_graph)):
+        await page.evaluate(f"changeNodeColor({node})")
+    
+        # print("Changed color of edge")
 
     # screenshot only the map
     size = len(data["vertices"])
     print("Before loop")
-    incremental_node = 0
+    frame_ctr = 0 
+    incremental_node = 1
     decremental_node = len(full_graph)-1
     while ((setting == "incremental_setting" and size<max_size) or (setting == "decremental_setting" and size >= 1)):
         if (setting == "incremental_setting"):
+            before = len(data["vertices"])
             edges_added = increment_data(data, full_graph, vertex_coordinate_list, vertices_set)
+            after = len(data["vertices"])
+            added = after - before
+
+            if added != 1:
+                print(f"[WARN] Expected to add 1 vertex, but added {added}.")
+
             print(edges_added)
             # Now add these edges on Javascript:
             # print("data:")
@@ -221,15 +233,19 @@ async def make_frames_async(data, setting, max_size, full_graph, vertices_set, v
             incremental_node += 1
             for edge in edges_added:
                 print("EDGE: ", edge)
-                await page.evaluate(f"changeEdgeColor({edge["source"]}, {edge["target"]}, 'green')")
-            pass
+                source = edge["source"]
+                target = edge["target"]
+                print(source, target)
+                # page.on("console", lambda msg: print(f"[JS] {msg.text()}"))
+                await page.evaluate("(s, t, c) => window.changeEdgeColor(s, t, c)", source, target, "green")
         else:
             pass
         size = len(data["vertices"])
 
         el = await page.querySelector('#map')
         print("Taking screenshot")
-        await el.screenshot({'path': f"test/frame_{size}.png"})
+        await el.screenshot({'path': f"test/frame_{frame_ctr}.png"})
+        frame_ctr += 1
 
     await browser.close()
 
