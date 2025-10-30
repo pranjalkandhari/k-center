@@ -208,9 +208,13 @@ async def make_frames_async(data, dynamic_setting, max_size, full_graph, vertex_
     target_folder = make_target_folder_name(file_name, algorithm, k, dynamic_setting)
 
     # Delete and recreate the folder
+    # if os.path.exists(target_folder):
+    #     print("DELETING OLD FILES")
+    #     delete_all_file_in_folder(target_folder)
     if os.path.exists(target_folder):
-        print("DELETING OLD FILES")
-        delete_all_file_in_folder(target_folder)
+        num_files = len(os.listdir(target_folder))
+        if (num_files >= (len(full_graph)-3)):
+            return
     os.makedirs(target_folder, exist_ok=True)
 
     browser = await launch(
@@ -350,7 +354,3 @@ for file_name in sorted(os.listdir(BASE_INPUT_FOLDER), reverse=True):
                     print(dynamic_setting)
                     data = make_empty_data()
                     make_frames(data, dynamic_setting, len(full_graph), full_graph, vertex_coordinate_list, file_name ,algorithm, k)
-                    break
-                break
-            break
-        break
