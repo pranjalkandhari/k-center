@@ -5,6 +5,7 @@
 #include "utils/input_output.h"
 #include "utils/graph_dynamics.h"
 #include "utils/file_handling.h"
+#include "algorithms_for_dynamic_graphs/k_bounded_2_2_ruling.h"
 
 using namespace std;
 
@@ -18,6 +19,7 @@ string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 vector<string> ALGORITHM_LIST = {
     "alpha_approximate_gonzalez_algorithm",
     "mdri",
+    "k_bounded_2_2_ruling"
 };
 vector<int> K_VALUE_LIST = {5, 10, 100, 200};
 
@@ -88,6 +90,8 @@ int main() {
                             k_centers = alpha_approximate_gonzalez_algorithm(graph, k);
                         } else if (algorithm == "mdri") {
                             k_centers = k_centers_using_mdri(graph, k);
+                        } else if (dynamic_setting == "incremental_setting" && algorithm == "k_bounded_2_2_ruling") {
+                            
                         }
 
                         write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);

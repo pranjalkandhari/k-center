@@ -12,6 +12,10 @@ int find_good_starting_node (vector<vector<pair<int, double> > > &graph);
 
 
 void dijkstra(vector<vector<pair<int, double> > > &graph, int src, vector<double> &distances) {
+
+    if (src >= graph.size()) {
+        return; // Invalid node
+    }
     
     set<int> set_A; // Set of nodes whos shortest distance has been found.
 
