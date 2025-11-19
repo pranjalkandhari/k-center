@@ -9,7 +9,9 @@
 
 using namespace std;
 
-vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", "decremental_setting"}; // DO NOT change the order in the list as decremental graph need full grpah to start with.
+vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", 
+    // "decremental_setting"
+    }; // DO NOT change the order in the list as decremental graph need full grpah to start with.
 
 string INPUT_DATA_BASE_PATH = "data/road_networks/";
 string OUTPUT_CSV_FILE = "output.csv";
@@ -17,8 +19,8 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    "alpha_approximate_gonzalez_algorithm",
-    "mdri",
+    // "alpha_approximate_gonzalez_algorithm",
+    // "mdri",
     "k_bounded_2_2_ruling"
 };
 vector<int> K_VALUE_LIST = {5, 10, 100, 200};
@@ -52,6 +54,8 @@ int main() {
         // Also, the function generate_sequenceable_graph populates old_to_new_index map. The is a maping of old to new node indices.
         map<int, int> old_to_new_index;
         full_graph = generate_sequenceable_graph(full_graph, old_to_new_index);
+
+        K_BOUNDED_2_2_DATA k_bounded_2_2_data(full_graph.size());
         
         // We also need to update the vertex_coordinate_map for our new map.
         remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
@@ -72,17 +76,24 @@ int main() {
                 }
                 string size_string = to_string(graph.size());
 
+                cout<<"graph: "<<graph.size()<<endl;
+                
                 for (int k: K_VALUE_LIST) {
                     string k_string = to_string(k);
                     for (string algorithm: ALGORITHM_LIST) {
                         string instance = file + algorithm + k_string + dynamic_setting + size_string;
 
+                        cout<<is_graph_valid(graph) <<endl;
+                        
                         // Continue if: instance is already done, graph is invalid, or size of graph < k:
                         if (set_of_completed_instances.find(instance) != set_of_completed_instances.end() || 
                             !is_graph_valid(graph) || 
                             graph.size() <= k) {
                             continue;
                         }
+
+                        cout<<"algorithm: "<<algorithm<<endl;
+                        cout<<"dynamic setting:"<<dynamic_setting<<endl;
 
                         set<int> k_centers;
 
@@ -91,7 +102,7 @@ int main() {
                         } else if (algorithm == "mdri") {
                             k_centers = k_centers_using_mdri(graph, k);
                         } else if (dynamic_setting == "incremental_setting" && algorithm == "k_bounded_2_2_ruling") {
-                            
+                            cout<<"Call graph: "<<graph.size();
                         }
 
                         write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);

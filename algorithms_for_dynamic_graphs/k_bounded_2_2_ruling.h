@@ -22,6 +22,7 @@ struct K_BOUNDED_2_2_DATA {
     set<int> MIS; // MIS to save last computed MIS
 
     K_BOUNDED_2_2_DATA(int V) {
+        cout<<"Constructor"<<endl;
         i = 0;
         n = V;
 
@@ -39,7 +40,36 @@ struct K_BOUNDED_2_2_DATA {
 //set<int> find_k_bounded_2_2_ruling(vector<vector<pair<int, double>>> &graph, int k, int u, int v, int i, )
 
 set<int> find_MIS_initial(vector<vector<pair<int, double>>> &graph, set<pair<int, int>> &valid_edges) {
+    int max_node = 0;
+    for (pair<int, int> edge: valid_edges) {
+        if (edge.first > max_node) {
+            max_node = edge.first;
+        }
+    }
+    vector<int> order(max_node + 1);
 
+    // Fill with 0,1,2,...,max_node
+    std::iota(order.begin(), order.end(), 0);
+
+    // Shuffle
+    static std::random_device rd;
+    static std::mt19937 rng(rd());
+    std::shuffle(order.begin(), order.end(), rng);
+
+    set<int> MIS;
+    for (int node: order) {
+        bool to_add = true;
+        for (int i=0; i<graph[node].size(); i++) {
+            if (MIS.find(graph[node][i].first) != MIS.end()) {
+                to_add = false;
+                break;
+            }
+        }
+        if (to_add) {
+            MIS.insert(node);
+        }
+    }
+    return MIS;
 }
 
 void update_MIS_single_edge(vector<vector<pair<int, double>>> &graph, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, int u, int v) {
@@ -107,11 +137,12 @@ set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, in
                 }
             }
 
-            k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data, r_approx); // Line 12
+            return k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data, r_approx); // Line 12
 
         } else { // Line 13
 
             cout<<"There exists an IS in Gr of size at least k+1"<<endl; // Line 14
+            return set<int>();
         }
     } else { // Line 15: second phase
 
@@ -176,4 +207,16 @@ set<int> insert(vector<vector<pair<int, double>>> &full_graph, vector<vector<pai
     graph[u].push_back(make_pair(v, w)); // Line 31
     graph[v].push_back(make_pair(u, w));
 
+    vector<double> distances;
+    for (int s: k_bounded_2_2_data.S) {
+        dijkstra(graph, s, distances);
+    }
+
+    for (int x: k_bounded_2_2_data.L) {
+        if (distances[x] <= r_approx) {
+            k_bounded_2_2_data.L.erase(x);
+        }
+    }
+
+    return k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data, r_approx);
 }
