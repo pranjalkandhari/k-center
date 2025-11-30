@@ -66,9 +66,14 @@ int main() {
         // print_graph(full_graph);
 
         vector<vector<pair<int, double>>> graph;
+
+        // graph_for_2_2_ruling is a seperate graph for 2,2 ruling set algorithm: has all the nodes in the start but no edges
+        vector<vector<pair<int, double>>> graph_for_2_2_ruling(full_graph.size(), vector<pair<int, double>>());
+        set<int> valid_nodes_for_k_bounded_2_2;
+        
+        
         for (string dynamic_setting: DYNAMIC_SETTING_LIST) {
             for (int update_number=1; update_number<=full_graph.size(); update_number++) {
-
                 if (dynamic_setting == "incremental_setting") {
                     incremental_update(graph, full_graph);
                 } else if (dynamic_setting == "decremental_setting") {
@@ -76,19 +81,22 @@ int main() {
                 }
                 string size_string = to_string(graph.size());
 
-                cout<<"graph: "<<graph.size()<<endl;
+                // cout<<"graph: "<<graph.size()<<endl;
                 
                 for (int k: K_VALUE_LIST) {
                     string k_string = to_string(k);
                     for (string algorithm: ALGORITHM_LIST) {
                         string instance = file + algorithm + k_string + dynamic_setting + size_string;
 
+                        cout<<"--"<<endl;
+                        cout<<(set_of_completed_instances.find(instance) != set_of_completed_instances.end())<<endl;
                         cout<<is_graph_valid(graph) <<endl;
+                        cout<<"--"<<endl;
                         
                         // Continue if: instance is already done, graph is invalid, or size of graph < k:
+                        cout<<"instance: "<<instance<<endl;
                         if (set_of_completed_instances.find(instance) != set_of_completed_instances.end() || 
-                            !is_graph_valid(graph) || 
-                            graph.size() <= k) {
+                            !is_graph_valid(graph)) {
                             continue;
                         }
 
@@ -97,12 +105,17 @@ int main() {
 
                         set<int> k_centers;
 
-                        if (algorithm == "alpha_approximate_gonzalez_algorithm") {
+                        if (algorithm == "alpha_approximate_gonzalez_algorithm" && graph.size() <= k) {
                             k_centers = alpha_approximate_gonzalez_algorithm(graph, k);
-                        } else if (algorithm == "mdri") {
+                        } else if (algorithm == "mdri" && graph.size() <= k) {
                             k_centers = k_centers_using_mdri(graph, k);
                         } else if (dynamic_setting == "incremental_setting" && algorithm == "k_bounded_2_2_ruling") {
-                            cout<<"Call graph: "<<graph.size();
+                            size_string = to_string(valid_nodes_for_k_bounded_2_2.size());
+                            cout<<"Call graph for k_bounded_2_2_ruling: "<<endl;
+                            int new_node = valid_nodes_for_k_bounded_2_2.size() + 1;
+                            cout<<"new_node: "<<new_node<<endl;
+                            k_centers = k_bounded_2_2_ruling_insert_node(full_graph, graph_for_2_2_ruling, k, new_node, 
+                                k_bounded_2_2_data, 1.1, valid_nodes_for_k_bounded_2_2);
                         }
 
                         write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);

@@ -37,8 +37,7 @@ struct K_BOUNDED_2_2_DATA {
 };
 
 
-//set<int> find_k_bounded_2_2_ruling(vector<vector<pair<int, double>>> &graph, int k, int u, int v, int i, )
-
+// find_MIS_initial is a function to find MIS 
 set<int> find_MIS_initial(vector<vector<pair<int, double>>> &graph, set<pair<int, int>> &valid_edges) {
     int max_node = 0;
     for (pair<int, int> edge: valid_edges) {
@@ -77,7 +76,8 @@ void update_MIS_single_edge(vector<vector<pair<int, double>>> &graph, K_BOUNDED_
 }
 
 
-set<int> sample_set(std::set<int> initial_set, double probability) { // Chooses all elements of the initial_set with given probability
+// sample_set: Chooses all elements of the initial_set with given probability
+set<int> sample_set(std::set<int> initial_set, double probability) {
     set<int> sampled_set;
     if (probability <= 0.0) {
         return sampled_set; // Empty set
@@ -102,9 +102,10 @@ set<int> sample_set(std::set<int> initial_set, double probability) { // Chooses 
 }
 
 
-set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double r_approx) { // Line 3
+set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
+    double r_approx, bool preprocessing = false) { // Line 3
     
-    if (k_bounded_2_2_data.L.size() < (4*k)) { // Line 4: First phase
+    if (k_bounded_2_2_data.L.size() < (4*k) || preprocessing) { // Line 4: First phase
         
         if (k_bounded_2_2_data.i == 0 || (k_bounded_2_2_data.L.size() <= (k_bounded_2_2_data.previous_L.size()/2))) {  // Line 5
             
@@ -201,22 +202,62 @@ set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, in
     }
 }
 
-set<int> insert(vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph, 
-        int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double r_approx) { // Line 30
+set<int> k_bounded_2_2_ruling_insert_edge (vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph, 
+int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon) { // Line 30
+
+    cout<<"k_bounded_2_2_ruling_insert_edge"<<endl;
     double w = full_graph[u][v].second;
     graph[u].push_back(make_pair(v, w)); // Line 31
     graph[v].push_back(make_pair(u, w));
 
-    vector<double> distances;
-    for (int s: k_bounded_2_2_data.S) {
-        dijkstra(graph, s, distances);
+    double r_approx = (1 + epsilon);
+    set<int> k_bounded_2_2_ruling_set_on_Gr;
+    K_BOUNDED_2_2_DATA k_bounded_2_2_data_copy = k_bounded_2_2_data;
+    for (int i = 0; i<500; i++) {
+        k_bounded_2_2_data_copy = k_bounded_2_2_data;
+        vector<double> distances;
+        for (int s: k_bounded_2_2_data_copy.S) {
+            dijkstra(graph, s, distances);
+        }
+
+        for (int x: k_bounded_2_2_data_copy.L) {
+            if (distances[x] <= r_approx) {
+                k_bounded_2_2_data_copy.L.erase(x);
+            }
+        }
+
+        k_bounded_2_2_ruling_set_on_Gr = k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_copy, r_approx);
+        if (k_bounded_2_2_ruling_set_on_Gr.size() <= k) {
+            break;
+        }
+    }
+    k_bounded_2_2_data = k_bounded_2_2_data_copy;
+    return k_bounded_2_2_ruling_set_on_Gr;
+}
+
+// insert_edges_of_node function adds a new node: that is adds all the edges one by one.
+// u: new node
+// This also returns the k_centers corresponding to the last added edge.
+set<int> k_bounded_2_2_ruling_insert_node (vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph,
+int k, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon, set<int> &nodes_with_positive_degree) {
+    
+    // The new node (v) should NOT already be part of the graph:
+    cout<<"v: "<<v<<endl;
+    cout<<"graph[v].size(): "<<graph[v].size()<<endl;
+    if (nodes_with_positive_degree.find(v) != nodes_with_positive_degree.end()) {
+        return set<int>();
     }
 
-    for (int x: k_bounded_2_2_data.L) {
-        if (distances[x] <= r_approx) {
-            k_bounded_2_2_data.L.erase(x);
+    set<int> k_centers;
+    for (int i=0; i<graph[v].size(); i++) {
+        int u = graph[v][i].first;
+        // The neighbouring node should be a part of the graph already:
+        if (nodes_with_positive_degree.find(u) != nodes_with_positive_degree.find(u)) {
+            k_centers = k_bounded_2_2_ruling_insert_edge(full_graph, graph, k, u, v, k_bounded_2_2_data, epsilon);
         }
     }
 
-    return k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data, r_approx);
+    nodes_with_positive_degree.insert(v);
+
+    return k_centers;
 }
