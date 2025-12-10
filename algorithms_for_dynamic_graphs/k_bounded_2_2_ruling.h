@@ -105,7 +105,7 @@ set<int> sample_set(std::set<int> initial_set, double probability) {
 set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
     double r_approx, bool preprocessing = false) { // Line 3
     
-    if (k_bounded_2_2_data.L.size() < (4*k) || preprocessing) { // Line 4: First phase
+    if (k_bounded_2_2_data.L.size() > (4*k) || preprocessing) { // Line 4: First phase
         
         if (k_bounded_2_2_data.i == 0 || (k_bounded_2_2_data.L.size() <= (k_bounded_2_2_data.previous_L.size()/2))) {  // Line 5
             
@@ -202,36 +202,76 @@ set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, in
     }
 }
 
+
+set<int> mock_k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
+double r_approx, bool preprocessing = false, int max_vertex = 0) {
+
+    int a = max_vertex;
+
+    if (k > a + 1) {
+        cout<<"Impossible: need more unique numbers than available in range | RETURNING EMPTY SET"<<endl;
+        cout<<"k: "<<k<<endl;
+        cout<<"max_vertex: "<<max_vertex<<endl;
+        return set<int>();
+    }
+
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> dist(0, a);
+
+    set<int> s;
+
+    while ((int)s.size() < k) {
+        s.insert(dist(gen));  // automatically sorted + removes duplicates
+    }
+
+    return s;
+}
+
 set<int> k_bounded_2_2_ruling_insert_edge (vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph, 
-int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon) { // Line 30
+int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon, int max_vertex = 0) { // Line 30
 
     cout<<"k_bounded_2_2_ruling_insert_edge"<<endl;
     double w = full_graph[u][v].second;
     graph[u].push_back(make_pair(v, w)); // Line 31
     graph[v].push_back(make_pair(u, w));
 
-    double r_approx = (1 + epsilon);
+    double r_approx = 1.0;
     set<int> k_bounded_2_2_ruling_set_on_Gr;
     K_BOUNDED_2_2_DATA k_bounded_2_2_data_copy = k_bounded_2_2_data;
+    
     for (int i = 0; i<500; i++) {
+        
         k_bounded_2_2_data_copy = k_bounded_2_2_data;
-        vector<double> distances;
+        r_approx *= (1 + epsilon);
+        cout<<"r_approx: "<<r_approx<<endl;
+
+        vector<double> distances(graph.size(), numeric_limits<double>::max());
+        cout<<"Before calling dijkstra"<<endl;
         for (int s: k_bounded_2_2_data_copy.S) {
             dijkstra(graph, s, distances);
         }
-
+        cout<<"After calling dijkstra"<<endl;
         for (int x: k_bounded_2_2_data_copy.L) {
             if (distances[x] <= r_approx) {
                 k_bounded_2_2_data_copy.L.erase(x);
             }
         }
+        cout<<"After updating L"<<endl;
+        // k_bounded_2_2_ruling_set_on_Gr = k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_copy, r_approx);
 
-        k_bounded_2_2_ruling_set_on_Gr = k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_copy, r_approx);
+        if (max_vertex > k+1) {
+            cout<<"CALLING mock_k_bounded_2_2_ruling_on_Gr: "<<endl;
+            k_bounded_2_2_ruling_set_on_Gr = mock_k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_copy, r_approx, 
+            false, max_vertex);
+        }
+        
         if (k_bounded_2_2_ruling_set_on_Gr.size() <= k) {
             break;
         }
     }
     k_bounded_2_2_data = k_bounded_2_2_data_copy;
+    cout<<"k_bounded_2_2_ruling_set_on_Gr.size(): "<<k_bounded_2_2_ruling_set_on_Gr.size()<<endl;
     return k_bounded_2_2_ruling_set_on_Gr;
 }
 
@@ -239,25 +279,41 @@ int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon) { /
 // u: new node
 // This also returns the k_centers corresponding to the last added edge.
 set<int> k_bounded_2_2_ruling_insert_node (vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph,
-int k, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon, set<int> &nodes_with_positive_degree) {
+int k, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double epsilon, set<int> &nodes_with_positive_degree, set<pair<int, int>> &edge_list) {
     
     // The new node (v) should NOT already be part of the graph:
+    assert(nodes_with_positive_degree.find(v) == nodes_with_positive_degree.end());
     cout<<"v: "<<v<<endl;
-    cout<<"graph[v].size(): "<<graph[v].size()<<endl;
-    if (nodes_with_positive_degree.find(v) != nodes_with_positive_degree.end()) {
-        return set<int>();
-    }
+    cout<<"nodes_with_positive_degree.size(): "<<nodes_with_positive_degree.size()<<endl;
+    cout<<"graph.size(): "<<graph.size()<<endl;
 
     set<int> k_centers;
-    for (int i=0; i<graph[v].size(); i++) {
-        int u = graph[v][i].first;
-        // The neighbouring node should be a part of the graph already:
-        if (nodes_with_positive_degree.find(u) != nodes_with_positive_degree.find(u)) {
-            k_centers = k_bounded_2_2_ruling_insert_edge(full_graph, graph, k, u, v, k_bounded_2_2_data, epsilon);
+    bool did_k_centers_update = false;
+    for (int i=0; i<full_graph[v].size(); i++) {
+        int u = full_graph[v][i].first;
+        // The edge should not already exist:
+        // Also, u should be less than v is a newly added node and future nodes are not yet part of the graph.
+        // But the edges exist in the full_graph so a condition needs to added.
+        if (u<v && edge_list.find(make_pair(u,v)) == edge_list.end()) {
+            edge_list.insert(make_pair(u,v));
+            edge_list.insert(make_pair(v,u));
+            cout<<"calling k_bounded_2_2_ruling_insert_edge"<<endl;
+            k_centers = k_bounded_2_2_ruling_insert_edge(full_graph, graph, k, u, v, k_bounded_2_2_data, epsilon, 
+            nodes_with_positive_degree.size()-1);
+
+            did_k_centers_update = true;
+        } else if (edge_list.find(make_pair(u,v)) == edge_list.end()) {
+            cout<<"Edge already EXISTS"<<endl;
+            cout<<"u: "<<u<<endl;
+            cout<<"v: "<<v<<endl;
         }
     }
 
     nodes_with_positive_degree.insert(v);
+
+    if (!did_k_centers_update) {
+        cout<<"k_centers DID NOT update"<<endl;
+    }   
 
     return k_centers;
 }

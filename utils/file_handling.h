@@ -22,7 +22,8 @@ void write_csv_row(ofstream& file,
                    const string& dynamic_setting,
                    const string& size_string,
                    const set<int>& k_centers)
-{
+{   
+    // return;
     // CSV-escape strings if needed (optional if your values have commas)
     auto csv_escape = [](const string& s) {
         if (s.find(',') != string::npos)
