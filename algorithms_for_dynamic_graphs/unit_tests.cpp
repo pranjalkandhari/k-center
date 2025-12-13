@@ -12,6 +12,8 @@ bool test_find_MIS_initial(vector<vector<vector<pair<int,double>>>> &all_graphs)
 
 set<pair<int,int>> get_all_edges(vector<vector<pair<int,double>>> &graph);
 
+set<int> mock_k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
+double r_approx, bool preprocessing = false, int max_vertex = 0);
 
 int main() {
     vector<vector<vector<pair<int,double>>>> all_graphs;
@@ -19,6 +21,31 @@ int main() {
     assign_test_graphs(all_graphs);
 
     test_find_MIS_initial(all_graphs);
+}
+
+set<int> mock_k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
+double r_approx, bool preprocessing = false, int max_vertex = 0) {
+
+    int a = max_vertex;
+
+    if (k > a + 1) {
+        cout<<"Impossible: need more unique numbers than available in range | RETURNING EMPTY SET"<<endl;
+        cout<<"k: "<<k<<endl;
+        cout<<"max_vertex: "<<max_vertex<<endl;
+        return set<int>();
+    }
+
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> dist(0, a);
+
+    set<int> s;
+
+    while ((int)s.size() < k) {
+        s.insert(dist(gen));  // automatically sorted + removes duplicates
+    }
+
+    return s;
 }
 
 
