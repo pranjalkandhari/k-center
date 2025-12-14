@@ -5,6 +5,14 @@
 #include "common_functions.h"
 using namespace std;
 
+void debug_out(const std::string& text,
+               const std::string& filename = "debug_output.txt") {
+    std::ofstream out(filename, std::ios::app); // append
+    if (out) {
+        out << text << '\n';
+    }
+}
+
 bool MOCK_2_2_RULING_SET = false;
 
 struct K_BOUNDED_2_2_DATA {
@@ -111,6 +119,7 @@ void find_MIS_initial(vector<vector<pair<int, double>>> &graph,K_BOUNDED_2_2_DAT
             k_bounded_2_2_data.MIS.insert(element);
         }
     }
+    debug_out("MIS size = " + std::to_string(k_bounded_2_2_data.MIS.size()));
 }  
 
 
@@ -164,10 +173,10 @@ bool first_phase(vector<vector<pair<int, double>>> &graph, int k, K_BOUNDED_2_2_
 
             set<int> elements_to_add;
             int n = graph.size();
-            double probablity = 10*log(n)/gamma_i;
-            probablity = (k*log(n))/n;
-            cout<<"probablity: "<<probablity<<endl;
-            elements_to_add = sample_set(k_bounded_2_2_data.previous_L, probablity); // Line 8
+            double probability = 10*log(n)/gamma_i;
+            // probability = (k*log(n))/n;
+            cout<<"probability: "<<probability<<endl;
+            elements_to_add = sample_set(k_bounded_2_2_data.previous_L, probability); // Line 8
 
             int ctr_elements_added = 0;
             for (int element_to_add: elements_to_add) {
@@ -285,7 +294,6 @@ int k, int u, int v, map<double, K_BOUNDED_2_2_DATA> &map_k_bounded_2_2_data, do
             it = map_k_bounded_2_2_data.emplace(r_approx, K_BOUNDED_2_2_DATA(full_graph.size())).first;
         }
 
-        // IMPORTANT: use reference, not copy
         K_BOUNDED_2_2_DATA &k_bounded_2_2_data_for_r_approx = it->second;
 
         cout<<"i: "<<k_bounded_2_2_data_for_r_approx.i<<endl;

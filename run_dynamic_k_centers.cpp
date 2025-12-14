@@ -6,6 +6,7 @@
 #include "utils/graph_dynamics.h"
 #include "utils/file_handling.h"
 #include "algorithms_for_dynamic_graphs/k_bounded_2_2_ruling.h"
+#include "algorithms_for_dynamic_graphs/dynamic_mdri.h"
 
 using namespace std;
 
@@ -21,12 +22,15 @@ string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 vector<string> ALGORITHM_LIST = {
     // "alpha_approximate_gonzalez_algorithm",
     // "mdri",
-    "k_bounded_2_2_ruling"
+    // "k_bounded_2_2_ruling",
+    "dynamic_mdri"
 };
 
 vector<int> K_VALUE_LIST = {5};
 
 double EPSILON_K_BOUNDED_2_2_RULING = 0.1;
+
+double EPSILON_DYNAMIC_MDRI = 0.1;
 
 int main() {
     vector<string> graph_files = get_list_of_txt_files(INPUT_DATA_BASE_PATH);
@@ -59,6 +63,9 @@ int main() {
         full_graph = generate_sequenceable_graph(full_graph, old_to_new_index);
 
         map<double, K_BOUNDED_2_2_DATA> map_k_bounded_2_2_data;
+        
+        // Map to data data for dynamic mdri algorithm
+        map<double, set<int>> r_mdri_map;
         
         // We also need to update the vertex_coordinate_map for our new map.
         remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
@@ -106,8 +113,8 @@ int main() {
                             continue;
                         }
 
-                        cout<<"algorithm: "<<algorithm<<endl;
-                        cout<<"dynamic setting:"<<dynamic_setting<<endl;
+                        // cout<<"algorithm: "<<algorithm<<endl;
+                        // cout<<"dynamic setting:"<<dynamic_setting<<endl;
 
                         set<int> k_centers;
 
@@ -135,6 +142,10 @@ int main() {
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string_2_2_ruling, k_centers);
                             cout<<"============================================================"<<endl;
 
+                        } else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_mdri" && is_graph_valid(graph)) {
+                            k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map);
+                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
+                            // cout<<"============================================================"<<endl;
                         }
 
                         
@@ -145,7 +156,7 @@ int main() {
                         // }
                         // cout<<endl;
                     }
-                    if (update_number > 10) {
+                    if (update_number > 100) {
                         // break;
                     }
                 }
