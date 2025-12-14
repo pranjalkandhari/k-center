@@ -5,7 +5,7 @@
 #include "common_functions.h"
 using namespace std;
 
-bool MOCK_2_2_RULING_SET = true;
+bool MOCK_2_2_RULING_SET = false;
 
 struct K_BOUNDED_2_2_DATA {
     int i;
@@ -14,18 +14,18 @@ struct K_BOUNDED_2_2_DATA {
     set<int> L;
     set<int> previous_L;
 
-    set<int> S; // S is the approximate dominating set
-    map<int, vector<double>> distance_map_from_S; // This is a map to save shortest distances from S
-
-    vector<vector<double>> distances_matrix;
-
+    set<int> S; // Approximate dominating set.
+    // distance_map_from_S saves shortest distances from S to nodes NOT in S:
+    vector<double> distances_from_S;
+    // shortest_distances_in_S saves the shortest distances of all pairs of nodes in S:
+    map<int, set<pair<int, double>>> shortest_distances_in_S;
     set<pair<int, int>> Es; // Edge set of dominating set
 
     bool B_initialized; // B: MIS algorithm
     set<int> MIS; // MIS to save last computed MIS
 
     K_BOUNDED_2_2_DATA(int V) {
-        cout<<"Constructor"<<endl;
+        // cout<<"Constructor"<<endl;
         i = 0;
         n = V;
 
@@ -33,49 +33,90 @@ struct K_BOUNDED_2_2_DATA {
             L.insert(x);
         }
 
-        distances_matrix.resize(V, vector<double>(V, -1));
+        distances_from_S = vector<double>(V, std::numeric_limits<double>::infinity());
 
         B_initialized = false;
+    }
+
+    void update_distances_from_S(vector<vector<pair<int, double>>> graph) {
+        for (int s: S) {
+            dijkstra(graph, s, distances_from_S);
+        }
+    }
+
+    void update_shortest_distances_in_S(vector<vector<pair<int, double>>> graph) {
+        for (int s: S) {
+            vector<double> distances_from_node_s(graph.size(), std::numeric_limits<double>::infinity());
+            dijkstra(graph, s, distances_from_node_s);
+            for (int v=0; v<graph.size(); v++) {
+                if (S.find(v) != S.end()) {
+                    shortest_distances_in_S[s].insert(make_pair(v, distances_from_node_s[v]));
+                }
+            }
+        }
     }
 };
 
 
-// find_MIS_initial is a function to find MIS 
-set<int> find_MIS_initial(vector<vector<pair<int, double>>> &graph, set<pair<int, int>> &valid_edges) {
-    int max_node = 0;
-    for (pair<int, int> edge: valid_edges) {
-        if (edge.first > max_node) {
-            max_node = edge.first;
-        }
+set<int> mock_k_bounded_2_2_ruling_on_Gr(int k, int max_vertex = 0) {
+
+    int a = max_vertex;
+
+    if (k > a + 1) {
+        cout<<"Impossible: need more unique numbers than available in range | RETURNING EMPTY SET"<<endl;
+        cout<<"k: "<<k<<endl;
+        cout<<"max_vertex: "<<max_vertex<<endl;
+        return set<int>();
     }
-    vector<int> order(max_node + 1);
 
-    // Fill with 0,1,2,...,max_node
-    std::iota(order.begin(), order.end(), 0);
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> dist(0, a);
 
-    // Shuffle
-    static std::random_device rd;
-    static std::mt19937 rng(rd());
-    std::shuffle(order.begin(), order.end(), rng);
+    set<int> s;
 
-    set<int> MIS;
-    for (int node: order) {
-        bool to_add = true;
-        for (int i=0; i<graph[node].size(); i++) {
-            if (MIS.find(graph[node][i].first) != MIS.end()) {
-                to_add = false;
+    while ((int)s.size() < k) {
+        s.insert(dist(gen));  // automatically sorted + removes duplicates
+    }
+
+    return s;
+}
+
+
+// find_MIS_initial finds MIS and stores it in k_bounded_2_2_data.MIS
+void find_MIS_initial(vector<vector<pair<int, double>>> &graph,K_BOUNDED_2_2_DATA &k_bounded_2_2_data, map<int, set<int>> &element_neighbours_map) {
+    // Now to find MIS:
+    vector<int> order;
+    for (auto element_neighbours: element_neighbours_map) {
+        int element = element_neighbours.first;
+        order.push_back(element);
+    }
+
+    // shuffle order
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(order.begin(), order.end(), gen);
+
+    k_bounded_2_2_data.MIS = set<int>();
+
+    for (int element: order) {
+        bool to_add_in_MIS = true;
+        for (int neighbour: element_neighbours_map[element]) {
+            if (k_bounded_2_2_data.MIS.find(neighbour) != k_bounded_2_2_data.MIS.end()) {
+                to_add_in_MIS = false;
                 break;
             }
         }
-        if (to_add) {
-            MIS.insert(node);
+        if (to_add_in_MIS) {
+            k_bounded_2_2_data.MIS.insert(element);
         }
     }
-    return MIS;
-}
+}  
 
-void update_MIS_single_edge(vector<vector<pair<int, double>>> &graph, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, int u, int v) {
 
+// update_MIS_single_edge finds MIS by updating and stores it in k_bounded_2_2_data.MIS
+void update_MIS_single_edge(vector<vector<pair<int, double>>> &graph,K_BOUNDED_2_2_DATA &k_bounded_2_2_data, map<int, set<int>> &element_neighbours_map, int u, int v) {
+    find_MIS_initial(graph, k_bounded_2_2_data, element_neighbours_map);
 }
 
 
@@ -104,65 +145,123 @@ set<int> sample_set(std::set<int> initial_set, double probability) {
     return sampled_set;
 }
 
-set<int> first_phase(vector<vector<pair<int, double>>> &graph, int k, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double r_approx) {
+bool first_phase(vector<vector<pair<int, double>>> &graph, int k, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double r_approx) {
     while (k_bounded_2_2_data.L.size() > (4*k)) { // Line 4: The condition in the paper apears to be incorrect.
+
+        cout<<"Phase 1 loop: "<<endl;
+        cout<<"k_bounded_2_2_data.L.size(): "<<k_bounded_2_2_data.L.size()<<endl;
+        cout<<"k_bounded_2_2_data.i: "<<k_bounded_2_2_data.i<<endl;
+
         if (k_bounded_2_2_data.i == 0 || (k_bounded_2_2_data.L.size() <= (k_bounded_2_2_data.previous_L.size()/2))) {  // Line 5
-            
+            cout<<"k_bounded_2_2_data.L.size(): "<<k_bounded_2_2_data.L.size()<<endl;
+            cout<<"k_bounded_2_2_data.previous_L.size(): "<<k_bounded_2_2_data.previous_L.size()<<endl;
             k_bounded_2_2_data.i++; // Line 6
             k_bounded_2_2_data.previous_L = k_bounded_2_2_data.L;
             k_bounded_2_2_data.L.clear();
 
-            double gamma_i = (k_bounded_2_2_data.previous_L.size()/(2*k)) - 1;
-            cout<<"gamma_i: "<<gamma_i<<endl;
+            double gamma_i = (k_bounded_2_2_data.previous_L.size()/(2*k)) - 1; // Line 7
+            // cout<<"gamma_i: "<<gamma_i<<endl;
 
             set<int> elements_to_add;
-            if (gamma_i > 0) {
-                elements_to_add = sample_set(k_bounded_2_2_data.previous_L, 10*log(graph.size())/gamma_i);
+            int n = graph.size();
+            double probablity = 10*log(n)/gamma_i;
+            probablity = (k*log(n))/n;
+            cout<<"probablity: "<<probablity<<endl;
+            elements_to_add = sample_set(k_bounded_2_2_data.previous_L, probablity); // Line 8
+
+            int ctr_elements_added = 0;
+            for (int element_to_add: elements_to_add) {
+                ctr_elements_added++;
+                k_bounded_2_2_data.S.insert(element_to_add); // Line 9
+            }
+            k_bounded_2_2_data.update_distances_from_S(graph);
+
+            // Updating L: Line 11
+            for (int x=0; x<graph.size()-1; x++) {
+                if (k_bounded_2_2_data.distances_from_S[x] >= r_approx) {
+                    k_bounded_2_2_data.L.insert(x);
+                }
             }
 
-            for (int element_to_add: elements_to_add) {
-                
+            cout<<"ctr_elements_added: "<<ctr_elements_added<<endl;
+
+        } else {
+            return false; // Line 14: there exists an IS in Gr of size at least k + 1
+        }
+    }
+    cout<<"BEFORE RETURN k_bounded_2_2_data.L.size(): "<<k_bounded_2_2_data.L.size()<<endl;
+    return true;
+}
+
+
+bool second_phase(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, double r_approx) {
+    
+    int d = k_bounded_2_2_data.i; // Line 17
+
+    // Add remaining elements in L to the dominating set: Line 18
+    // for (int element: k_bounded_2_2_data.L) {
+    //     k_bounded_2_2_data.S.insert(element);
+    // }
+    k_bounded_2_2_data.update_distances_from_S(graph);
+
+    k_bounded_2_2_data.update_shortest_distances_in_S(graph);
+
+    // element_neighbours_map stores neighbours of all nodes of dominating set with dist <= r_approx
+    map<int, set<int>> element_neighbours_map;
+
+    // Adding elements to element_neighbours_map:
+    for (auto it: k_bounded_2_2_data.shortest_distances_in_S) {
+        int a = it.first;
+        set<pair<int, double>> set_distances = it.second;
+        for (pair<int, double> b_distance: set_distances) {
+            if (b_distance.second <= r_approx) {
+                element_neighbours_map[a].insert(b_distance.first);
+                element_neighbours_map[b_distance.first].insert(a);
             }
         }
     }
-}
 
+    if (!k_bounded_2_2_data.B_initialized) {
+        k_bounded_2_2_data.B_initialized = true;
+        // Innitialize B (MIS algorithm):
+        find_MIS_initial(graph, k_bounded_2_2_data, element_neighbours_map);
+    } else {
+        // Update B (MIS algorithm):
+        update_MIS_single_edge(graph, k_bounded_2_2_data, element_neighbours_map, u, v);
+    }
+
+    cout<<"MIS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"<<endl;
+    for (int x : k_bounded_2_2_data.MIS) {
+        cout << x << " ";
+    }
+    cout << endl;
+
+    return true;
+}
 
 set<int> k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
 double r_approx, bool preprocessing = false) { // Line 3
 
     //set<int> k_bounded_2_2_ruling_set = first_phase(graph, )
     // if set is empty: return as IS of size >= k+1 exists on Gr.
+    cout<<"RUNNING k_bounded_2_2_ruling_on_Gr"<<endl;
 
+    
+    bool is_first_phase_success = first_phase(graph, k, k_bounded_2_2_data, r_approx);
+    cout<<"is_first_phase_success: "<<is_first_phase_success<<endl;
+    cout<<"Dominating set.size(): "<<k_bounded_2_2_data.S.size()<<endl;
+    cout<<endl;
+    // if (!is_first_phase_success) {
+    //     // First phase was not able to find a (2,2)-ruling on Gr as IS of size >= k+1 exists in Gr (w.h.p).
+    //     return set<int>();
+    // }
 
-    return set<int>();
+    cout<<"Start second phase: "<<endl;
+    second_phase(graph, k, u, v, k_bounded_2_2_data, r_approx);
+
+    return k_bounded_2_2_data.MIS;
 }
 
-
-set<int> mock_k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
-double r_approx, bool preprocessing = false, int max_vertex = 0) {
-
-    int a = max_vertex;
-
-    if (k > a + 1) {
-        cout<<"Impossible: need more unique numbers than available in range | RETURNING EMPTY SET"<<endl;
-        cout<<"k: "<<k<<endl;
-        cout<<"max_vertex: "<<max_vertex<<endl;
-        return set<int>();
-    }
-
-    random_device rd;
-    mt19937 gen(rd());
-    uniform_int_distribution<int> dist(0, a);
-
-    set<int> s;
-
-    while ((int)s.size() < k) {
-        s.insert(dist(gen));  // automatically sorted + removes duplicates
-    }
-
-    return s;
-}
 
 set<int> k_bounded_2_2_ruling_insert_edge (vector<vector<pair<int, double>>> &full_graph, vector<vector<pair<int, double>>> &graph, 
 int k, int u, int v, map<double, K_BOUNDED_2_2_DATA> &map_k_bounded_2_2_data, double epsilon, int max_vertex = 0) { // Line 30
@@ -176,35 +275,58 @@ int k, int u, int v, map<double, K_BOUNDED_2_2_DATA> &map_k_bounded_2_2_data, do
 
     set<int> k_centers;
 
-    for (int i=0; i<100; i++) { // This loop is to be run till nW.
+    for (int i=0; i<100; i++) { // This loop is to be run till pow((1+epsilon), i) <= nW.
+        
         double r_approx = pow((1+epsilon), (double)i);
-        if (map_k_bounded_2_2_data.find(r_approx) == map_k_bounded_2_2_data.end()) {
-            K_BOUNDED_2_2_DATA new_k_bounded_2_2_data(full_graph.size());
-            map_k_bounded_2_2_data[r_approx] = new_k_bounded_2_2_data;
+        cout<<"r_approx: "<<r_approx<<endl;
+        
+        auto it = map_k_bounded_2_2_data.find(r_approx);
+        if (it == map_k_bounded_2_2_data.end()) {
+            it = map_k_bounded_2_2_data.emplace(r_approx, K_BOUNDED_2_2_DATA(full_graph.size())).first;
         }
 
-        K_BOUNDED_2_2_DATA k_bounded_2_2_data_for_r_approx = map_k_bounded_2_2_data[r_approx];
+        // IMPORTANT: use reference, not copy
+        K_BOUNDED_2_2_DATA &k_bounded_2_2_data_for_r_approx = it->second;
+
+        cout<<"i: "<<k_bounded_2_2_data_for_r_approx.i<<endl;
+        
+        // Preprocessing (is not already done):
+        if (k_bounded_2_2_data_for_r_approx.i == 0) {
+            vector<vector<pair<int, double>>> empty_graph(graph.size(), vector<pair<int, double>>());
+            bool first_phase_success = first_phase(empty_graph, k, k_bounded_2_2_data_for_r_approx, r_approx);
+            cout<<"Preprocessing | first_phase_success: "<<endl;
+        }
 
         // Updating distances
-        for (int s: k_bounded_2_2_data_for_r_approx.S) {
-            vector<double> distances_from_s;
-            dijkstra(graph, s, distances_from_s);
-            k_bounded_2_2_data_for_r_approx.distance_map_from_S[s] = distances_from_s;
+        k_bounded_2_2_data_for_r_approx.update_distances_from_S(graph);
+
+        // Updating L: Line 33
+        vector<int> to_remove;
+        for (int x: k_bounded_2_2_data_for_r_approx.L) {
+            if (k_bounded_2_2_data_for_r_approx.distances_from_S[x] <= r_approx) {
+                to_remove.push_back(x);
+            }
+        }
+        for (int x: to_remove) {
+            k_bounded_2_2_data_for_r_approx.L.erase(x);
         }
 
-        // Updating set L (Line 33):
 
+        // Calling the k_bounded_2_2_ruling_on_Gr function: Line 35
         set<int> ruling_set_result = k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_for_r_approx, r_approx);
 
-        if (MOCK_2_2_RULING_SET) {
-            ruling_set_result = mock_k_bounded_2_2_ruling_on_Gr(graph, k, u, v, k_bounded_2_2_data_for_r_approx, r_approx, false, max_vertex);
-        }
-
         if (ruling_set_result.size() > 0) {
-            // The ruling exists
+            // The ruling set exists
+            cout<<"The ruling set exists."<<endl;
             k_centers = ruling_set_result;
+            cout<<"---------------------------------"<<endl;
             break;
         }
+        cout<<"---------------------------------"<<endl;
+    }
+
+    if (MOCK_2_2_RULING_SET) {
+        k_centers = mock_k_bounded_2_2_ruling_on_Gr(k, max_vertex);
     }
 
     int extra_element = 0;

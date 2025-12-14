@@ -20,7 +20,7 @@ int main() {
 
     assign_test_graphs(all_graphs);
 
-    test_find_MIS_initial(all_graphs);
+    // test_find_MIS_initial(all_graphs);
 }
 
 set<int> mock_k_bounded_2_2_ruling_on_Gr(vector<vector<pair<int, double>>> &graph, int k, int u, int v, K_BOUNDED_2_2_DATA &k_bounded_2_2_data, 
@@ -49,38 +49,38 @@ double r_approx, bool preprocessing = false, int max_vertex = 0) {
 }
 
 
-bool test_find_MIS_initial(vector<vector<vector<pair<int,double>>>> &all_graphs) {
-    bool test_passed = true;
-    for (vector<vector<pair<int,double>>> graph: all_graphs) {
-        // Test the function for 1 graph here:
-        set<pair<int, int>> valid_edges = get_all_edges(graph);
-        set<int> MIS = find_MIS_initial(graph, valid_edges);
-        // cout<<"MIS.size(): "<<MIS.size()<<endl;
-        bool is_mis_valid = true;
-        for (int mis_element: MIS) {
-            cout<<mis_element<<" ";
-            for (int i=0; i<graph[mis_element].size(); i++) {
-                int neighbour = graph[mis_element][i].first;
-                if (MIS.find(neighbour) != MIS.end()) {
-                    cout<<"INVALID"<<endl;
-                    is_mis_valid = false;
-                    break;
-                } else {
-                    //cout<<"NOT INVALID"<<endl;
-                }
-            }
+// bool test_find_MIS_initial(vector<vector<vector<pair<int,double>>>> &all_graphs) {
+//     bool test_passed = true;
+//     for (vector<vector<pair<int,double>>> graph: all_graphs) {
+//         // Test the function for 1 graph here:
+//         set<pair<int, int>> valid_edges = get_all_edges(graph);
+//         set<int> MIS = find_MIS_initial(graph, valid_edges);
+//         // cout<<"MIS.size(): "<<MIS.size()<<endl;
+//         bool is_mis_valid = true;
+//         for (int mis_element: MIS) {
+//             cout<<mis_element<<" ";
+//             for (int i=0; i<graph[mis_element].size(); i++) {
+//                 int neighbour = graph[mis_element][i].first;
+//                 if (MIS.find(neighbour) != MIS.end()) {
+//                     cout<<"INVALID"<<endl;
+//                     is_mis_valid = false;
+//                     break;
+//                 } else {
+//                     //cout<<"NOT INVALID"<<endl;
+//                 }
+//             }
 
-            if (!is_mis_valid) {
-                break;
-            }
-        }
-        cout<<endl;
+//             if (!is_mis_valid) {
+//                 break;
+//             }
+//         }
+//         cout<<endl;
         
         
-        cout<<"-----"<<endl;
-    }
-    return test_passed;
-}
+//         cout<<"-----"<<endl;
+//     }
+//     return test_passed;
+// }
 
 
 set<pair<int,int>> get_all_edges(vector<vector<pair<int,double>>> &graph) {

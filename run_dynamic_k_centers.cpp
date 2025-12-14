@@ -24,7 +24,7 @@ vector<string> ALGORITHM_LIST = {
     "k_bounded_2_2_ruling"
 };
 
-vector<int> K_VALUE_LIST = {5, 10, 100, 200};
+vector<int> K_VALUE_LIST = {5};
 
 double EPSILON_K_BOUNDED_2_2_RULING = 0.1;
 
@@ -58,7 +58,7 @@ int main() {
         map<int, int> old_to_new_index;
         full_graph = generate_sequenceable_graph(full_graph, old_to_new_index);
 
-        K_BOUNDED_2_2_DATA k_bounded_2_2_data(full_graph.size());
+        map<double, K_BOUNDED_2_2_DATA> map_k_bounded_2_2_data;
         
         // We also need to update the vertex_coordinate_map for our new map.
         remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
@@ -95,13 +95,13 @@ int main() {
                     for (string algorithm: ALGORITHM_LIST) {
                         string instance = file + algorithm + k_string + dynamic_setting + size_string;
 
-                        cout<<"--"<<endl;
-                        cout<<(set_of_completed_instances.find(instance) != set_of_completed_instances.end())<<endl;
-                        cout<<is_graph_valid(graph) <<endl;
-                        cout<<"--"<<endl;
+                        // cout<<"--"<<endl;
+                        // cout<<(set_of_completed_instances.find(instance) != set_of_completed_instances.end())<<endl;
+                        // cout<<is_graph_valid(graph) <<endl;
+                        // cout<<"--"<<endl;
                         
                         // Continue if: instance is already done, graph is invalid, or size of graph < k:
-                        cout<<"instance: "<<instance<<endl;
+                        // cout<<"instance: "<<instance<<endl;
                         if (set_of_completed_instances.find(instance) != set_of_completed_instances.end()) {
                             continue;
                         }
@@ -129,11 +129,11 @@ int main() {
                             cout<<"new_node: "<<new_node<<endl;
                             
                             k_centers = k_bounded_2_2_ruling_insert_node(full_graph, graph_for_2_2_ruling, k, new_node, 
-                            k_bounded_2_2_data, EPSILON_K_BOUNDED_2_2_RULING , valid_nodes_for_k_bounded_2_2, k_bounded_2_2_edge_list);
+                            map_k_bounded_2_2_data, EPSILON_K_BOUNDED_2_2_RULING , valid_nodes_for_k_bounded_2_2, k_bounded_2_2_edge_list);
 
                             string size_string_2_2_ruling = to_string(valid_nodes_for_k_bounded_2_2.size());
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string_2_2_ruling, k_centers);
-                            cout<<"============="<<endl;
+                            cout<<"============================================================"<<endl;
 
                         }
 
@@ -145,10 +145,15 @@ int main() {
                         // }
                         // cout<<endl;
                     }
+                    if (update_number > 10) {
+                        // break;
+                    }
                 }
+                break;
             }
+            break;
         }       
         cout<<"============="<<endl;
-        // break;
+        break;
     }
 }
