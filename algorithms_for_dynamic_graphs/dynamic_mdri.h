@@ -1,5 +1,3 @@
-// The terminology in this file is taken from the Algorithm 2 of the paper:
-// On the Fine-Grained Complexity of Approximating k-Center in Sparse Graphs [Abboud Et al.]. Page: 5 (page 149)
 #include <bits/stdc++.h>
 #include "../algorithms_for_static_graphs/common_functions.h"
 #include "common_functions.h"
