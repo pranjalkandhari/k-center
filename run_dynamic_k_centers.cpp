@@ -9,6 +9,7 @@
 #include "algorithms_for_dynamic_graphs/dynamic_mdri.h"
 #include "algorithms_for_dynamic_graphs/decremental_algorithm.h"
 #include "algorithms_for_dynamic_graphs/fully_dynamic.h"
+#include "utils/metrics_functions.h"
 
 using namespace std;
 
@@ -45,7 +46,7 @@ int main() {
 
     ofstream csv(OUTPUT_CSV_FILE, ios::app);
     if (is_empty) {
-        csv << "file,algorithm,k,dynamic_setting,size,k_centers\n";
+        csv << "filename,algorithm,k,dynamic_setting,size,time_ms,max_dist,max_dist_node,avg_dist,k_centers\n";
     }
 
     for (string file: graph_files) {
@@ -86,10 +87,6 @@ int main() {
         // The sequenceable graph is formed. It is a random graph that satifies the "sequenceable" property mentioned above.
         // print_graph(full_graph);
 
-        
-        
-        
-        
         for (int k: K_VALUE_LIST) {
 
             // cout<<"graph: "<<graph.size()<<endl;
@@ -98,8 +95,11 @@ int main() {
             vector<vector<pair<int, double>>> graph_for_2_2_ruling(full_graph.size(), vector<pair<int, double>>());
             set<int> valid_nodes_for_k_bounded_2_2;
             set<pair<int, int>> k_bounded_2_2_edge_list;
+            
             for (string dynamic_setting: DYNAMIC_SETTING_LIST) {
+
                 for (int update_number=1; update_number<=full_graph.size(); update_number++) {
+                    
                     if (dynamic_setting == "incremental_setting") {
                         incremental_update(graph, full_graph);
                     } else if (dynamic_setting == "decremental_setting") {
@@ -108,76 +108,68 @@ int main() {
                     string size_string = to_string(graph.size());
                     
                     string k_string = to_string(k);
+                    
                     for (string algorithm: ALGORITHM_LIST) {
                         string instance = file + algorithm + k_string + dynamic_setting + size_string;
 
-                        // cout<<"--"<<endl;
-                        // cout<<(set_of_completed_instances.find(instance) != set_of_completed_instances.end())<<endl;
-                        // cout<<is_graph_valid(graph) <<endl;
-                        // cout<<"--"<<endl;
-                        
-                        // Continue if: instance is already done, graph is invalid, or size of graph < k:
-                        // cout<<"instance: "<<instance<<endl;
                         if (set_of_completed_instances.find(instance) != set_of_completed_instances.end()) {
                             continue;
                         }
 
-                        // cout<<"algorithm: "<<algorithm<<endl;
-                        // cout<<"dynamic setting:"<<dynamic_setting<<endl;
-
                         set<int> k_centers;
 
+                        auto start_time = std::chrono::high_resolution_clock::now();
                         if (algorithm == "alpha_approximate_gonzalez_algorithm" && graph.size() <= k && is_graph_valid(graph)) {
                             k_centers = alpha_approximate_gonzalez_algorithm(graph, k);
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                         } 
                         
                         else if (algorithm == "mdri" && graph.size() <= k && is_graph_valid(graph)) {
                             k_centers = k_centers_using_mdri(graph, k);
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                         } 
                         
                         else if (dynamic_setting == "incremental_setting" && algorithm == "k_bounded_2_2_ruling"
                         && valid_nodes_for_k_bounded_2_2.size() < full_graph.size()-1) {
-                            cout<<"Call graph for k_bounded_2_2_ruling: "<<endl;
-                            int new_node = valid_nodes_for_k_bounded_2_2.size();
+                            // k-bounded (2,2)-ruling is skipped for now 
                             
-                            cout<<"new_node: "<<new_node<<endl;
+                            // cout<<"Call graph for k_bounded_2_2_ruling: "<<endl;
+                            // int new_node = valid_nodes_for_k_bounded_2_2.size();
                             
-                            k_centers = k_bounded_2_2_ruling_insert_node(full_graph, graph_for_2_2_ruling, k, new_node, 
-                            map_k_bounded_2_2_data, EPSILON_K_BOUNDED_2_2_RULING , valid_nodes_for_k_bounded_2_2, k_bounded_2_2_edge_list);
+                            // cout<<"new_node: "<<new_node<<endl;
+                            
+                            // k_centers = k_bounded_2_2_ruling_insert_node(full_graph, graph_for_2_2_ruling, k, new_node, 
+                            // map_k_bounded_2_2_data, EPSILON_K_BOUNDED_2_2_RULING , valid_nodes_for_k_bounded_2_2, k_bounded_2_2_edge_list);
 
-                            string size_string_2_2_ruling = to_string(valid_nodes_for_k_bounded_2_2.size());
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string_2_2_ruling, k_centers);
-                            cout<<"============================================================"<<endl;
-
-                        } else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_mdri" && is_graph_valid(graph)) {
-                            k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map);
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
+                            // string size_string_2_2_ruling = to_string(valid_nodes_for_k_bounded_2_2.size());
+                            // write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string_2_2_ruling, k_centers);
                             // cout<<"============================================================"<<endl;
-                        } else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
+
+                        }
+                        
+                        else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_mdri" && is_graph_valid(graph)) {
+                            k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map);
+                        } 
+                        
+                        else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
                             k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DYNAMIC_MDRI, r_data_map,
                             map_complete_k_centers_for_decremental);
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
-                        } else if(algorithm == "fully_dynamic" && is_graph_valid(graph)) {
+                        } 
+                        
+                        else if(algorithm == "fully_dynamic" && is_graph_valid(graph)) {
                             k_centers = find_k_centers_on_update(graph, k);
-                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                         }
 
-                        
+                        auto end_time = std::chrono::high_resolution_clock::now();
+                        double time_in_ms = std::chrono::duration<double, std::milli>(end_time - start_time).count();
 
-                        // cout<<"k centers size: "<<k_centers.size()<<endl;
-                        // for (int center: k_centers) {
-                        //     cout<<center<<" ";
-                        // }
-                        // cout<<endl;
-                    }
-                    if (update_number > 100) {
-                        // break;
+                        vector<double> distances(graph.size(), numeric_limits<double>::infinity());
+                        pair<double, int> max_distance_and_node = find_maximum_distance_and_node(graph, k_centers, distances, true);
+                        double average_distance = find_average_distance(graph, k_centers, distances);
+
+                        write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers, time_in_ms, 
+                            max_distance_and_node.first, max_distance_and_node.second, average_distance);
                     }
                 }
             }
         }       
-        // cout<<"============="<<endl;
     }
 }

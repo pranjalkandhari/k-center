@@ -16,12 +16,16 @@ string set_to_string(const set<int>& s) {
 
 
 void write_csv_row(ofstream& file,
-                   const string& filename,
-                   const string& algorithm,
-                   const string& k_string,
-                   const string& dynamic_setting,
-                   const string& size_string,
-                   const set<int>& k_centers)
+                    const string& filename,
+                    const string& algorithm,
+                    const string& k_string,
+                    const string& dynamic_setting,
+                    const string& size_string,
+                    const set<int>& k_centers,
+                    const double time_in_ms = -1,
+                    const double maximum_distance = -1,
+                    const int maximum_distance_node = -1,
+                    const double average_distance = -1)
 {   
     // return;
     // CSV-escape strings if needed (optional if your values have commas)
@@ -36,6 +40,10 @@ void write_csv_row(ofstream& file,
          << csv_escape(k_string) << ","
          << csv_escape(dynamic_setting) << ","
          << csv_escape(size_string) << ","
+         << time_in_ms << ","
+         << maximum_distance << ","
+         << maximum_distance_node << ","
+         << average_distance << ","
          << csv_escape(set_to_string(k_centers)) << "\n";
 }
 
