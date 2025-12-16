@@ -284,7 +284,7 @@ int k, int u, int v, map<double, K_BOUNDED_2_2_DATA> &map_k_bounded_2_2_data, do
 
     set<int> k_centers;
 
-    for (int i=0; i<100; i++) { // This loop is to be run till pow((1+epsilon), i) <= nW.
+    for (int i=0; i<200; i++) { // This loop is to be run till pow((1+epsilon), i) <= nW.
         
         double r_approx = pow((1+epsilon), (double)i);
         cout<<"r_approx: "<<r_approx<<endl;

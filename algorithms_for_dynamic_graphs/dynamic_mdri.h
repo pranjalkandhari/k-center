@@ -18,7 +18,7 @@ set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>>
 
     double selected_r = 0;
     // Run the loop for till r <= nW
-    for (int i=0; i<100; i++) {
+    for (int i=0; i<200; i++) {
 
         if (r_mdri_map.find(r) == r_mdri_map.end()) {
             r_mdri_map[r] = set<int>{0};

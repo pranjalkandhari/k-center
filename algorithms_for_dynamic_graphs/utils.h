@@ -7,11 +7,28 @@ using namespace std;
 // k_bounded_static_2_1_ruling: Taken from 'Dynamic algorithms for k-center on graphs' [Cruciani Et al.]. Page: 19
 // Also, this algorithm STOPS if MIS size > k as then MIS is no longer needed for the k-centers problem
 set<int> k_valid_static_2_1_ruling(vector<vector<pair<int, double>>> &graph, double r, int k) {
-
     set<int> covered_elements;
     set<int> MIS;
 
-    for (int node=0; node<graph.size() && covered_elements.size() < graph.size(); node++) {
+    // vector<int> order(graph.size());
+    // iota(order.begin(), order.end(), 0);
+
+    // std::mt19937 rng(std::random_device{}());
+    // std::shuffle(order.begin(), order.end(), rng);
+
+    // stack<int> order_stack;
+    // for (int i=0; i<graph.size(); i++) {
+    //     order_stack.push(order[i]);
+    // }
+
+
+    for (int node_i =0; node_i<graph.size() && covered_elements.size() < graph.size(); node_i++) {
+        
+        // int node = order_stack.top();
+        // order_stack.pop();
+
+        int node = node_i;
+        
         if (covered_elements.find(node) != covered_elements.end()) {
             // node is already covered
             continue;
@@ -34,6 +51,7 @@ set<int> k_valid_static_2_1_ruling(vector<vector<pair<int, double>>> &graph, dou
             }
         }
     }
+
     return MIS;
 }
 

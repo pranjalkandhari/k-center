@@ -9,10 +9,7 @@ using namespace std;
 struct Decremental_algorithm_data {
     set<int> MIS;
     Decremental_algorithm_data(vector<vector<pair<int, double>>> &full_graph, double r_approx, int k) {
-        // graph is subject to edge deletions
-        // A full graph is expected here
         MIS = k_valid_static_2_1_ruling(full_graph, r_approx, k);
-        print_first_n_and_size(MIS, 10);
     }
 
     void update_MIS(vector<vector<pair<int, double>>> &graph) {
@@ -20,9 +17,13 @@ struct Decremental_algorithm_data {
     }
 };
 
+set<int> complete_k_centers(vector<vector<pair<int, double>>> &graph, 
+    set<int> &incomplete_k_centers, int k, map<set<int>, set<int>> &map_complete_k_centers);
+
 set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double>>> &full_graph,
     vector<vector<pair<int, double>>> &graph, int k, double epsilon, 
-    map<double, Decremental_algorithm_data> &r_data_map) {
+    map<double, Decremental_algorithm_data> &r_data_map, 
+    map<set<int>, set<int>> &map_complete_k_centers) {
     // cout<<"decremental_k_centers_after_deleted_node"<<endl;
     // print_first_10_nodes(graph);
     int deleted_node = graph.size();
@@ -32,7 +33,7 @@ set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double
     
     int max_valid_size = 0;
 
-    for (int i=0; i<100; i++) {
+    for (int i=0; i<200; i++) {
         
         auto it = r_data_map.find(r);
         if (it == r_data_map.end()) {
@@ -43,11 +44,56 @@ set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double
         decremental_algorithm_data.MIS.erase(deleted_node);
         // We dont need updates as we take the maximum size <= k. So if size is not maximum we will not choose that r.
 
-        if (decremental_algorithm_data.MIS.size() <=k && decremental_algorithm_data.MIS.size() > max_valid_size) {
+        if (decremental_algorithm_data.MIS.size() <= k && decremental_algorithm_data.MIS.size() > max_valid_size) {
             k_centers = decremental_algorithm_data.MIS;
             max_valid_size = decremental_algorithm_data.MIS.size();
         }
         r *= (1+epsilon);
     }
+    k_centers = complete_k_centers(graph, k_centers, k, map_complete_k_centers);
+    return k_centers;
+}
+
+
+// Take incomplete k_centers and returns compeleter k_centers
+set<int> complete_k_centers(vector<vector<pair<int, double>>> &graph, 
+    set<int> &incomplete_k_centers, int k, map<set<int>, set<int>> &map_complete_k_centers) {
+    if (incomplete_k_centers.size() >= k) {
+        return incomplete_k_centers; // It is not incomplete
+    }
+
+    if (map_complete_k_centers.find(incomplete_k_centers) != map_complete_k_centers.end()) {
+        set<int> k_centers = incomplete_k_centers;
+        for (int node: map_complete_k_centers[incomplete_k_centers]) {
+            k_centers.insert(node);
+        }
+        return k_centers;
+    }
+
+    int count_to_add = k - incomplete_k_centers.size();
+    set<int> nodes_to_add;
+    vector<double> distances(graph.size(), numeric_limits<double>::infinity());
+    for (int node: incomplete_k_centers) {
+        dijkstra(graph, node, distances);
+    }
+
+    vector<pair<double,int>> v;
+    for (int i = 0; i < distances.size(); ++i) {
+        v.push_back({distances[i], i});
+    }
+
+    sort(v.rbegin(), v.rend());
+
+    for (int i = 0; i < count_to_add && i<v.size(); ++i) {
+        nodes_to_add.insert(v[i].second);
+    }
+
+    map_complete_k_centers[incomplete_k_centers] = nodes_to_add;
+
+    set<int> k_centers = incomplete_k_centers;
+    for (int node_to_add: nodes_to_add) {
+        k_centers.insert(node_to_add);
+    }
+
     return k_centers;
 }

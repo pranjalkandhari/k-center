@@ -70,9 +70,14 @@ int main() {
         
         // Map to data data for dynamic mdri algorithm
         map<double, set<int>> r_mdri_map;
+
+        vector<vector<pair<int, double>>> graph;
+    
         
         // We also need to update the vertex_coordinate_map for our new map.
         remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
+        // map_complete_k_centers: incomplete k_centers -> completer_k_centers
+        map<set<int>, set<int>> map_complete_k_centers_for_decremental;
 
         save_graph_with_coordinates_in_file(full_graph, SEQUENCEABLE_GRAPH_FOLDER+file, vertex_coordinate_map);
 
@@ -85,9 +90,7 @@ int main() {
         
         for (int k: K_VALUE_LIST) {
 
-                // cout<<"graph: "<<graph.size()<<endl;
-
-            vector<vector<pair<int, double>>> graph;
+            // cout<<"graph: "<<graph.size()<<endl;
 
             // graph_for_2_2_ruling is a seperate graph for 2,2 ruling set algorithm: has all the nodes in the start but no edges
             vector<vector<pair<int, double>>> graph_for_2_2_ruling(full_graph.size(), vector<pair<int, double>>());
@@ -151,7 +154,8 @@ int main() {
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                             // cout<<"============================================================"<<endl;
                         } else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
-                            k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DYNAMIC_MDRI, r_data_map);
+                            k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DYNAMIC_MDRI, r_data_map,
+                            map_complete_k_centers_for_decremental);
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                         }
 
