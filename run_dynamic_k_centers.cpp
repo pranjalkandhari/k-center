@@ -8,6 +8,7 @@
 #include "algorithms_for_dynamic_graphs/k_bounded_2_2_ruling.h"
 #include "algorithms_for_dynamic_graphs/dynamic_mdri.h"
 #include "algorithms_for_dynamic_graphs/decremental_algorithm.h"
+#include "algorithms_for_dynamic_graphs/fully_dynamic.h"
 
 using namespace std;
 
@@ -25,7 +26,8 @@ vector<string> ALGORITHM_LIST = {
     // "mdri",
     // "k_bounded_2_2_ruling",
     // "dynamic_mdri",
-    "decremental_algorithm"
+    // "decremental_algorithm",
+    "fully_dynamic"
 };
 
 vector<int> K_VALUE_LIST = {5};
@@ -156,6 +158,9 @@ int main() {
                         } else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
                             k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DYNAMIC_MDRI, r_data_map,
                             map_complete_k_centers_for_decremental);
+                            write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
+                        } else if(algorithm == "fully_dynamic" && is_graph_valid(graph)) {
+                            k_centers = find_k_centers_on_update(graph, k);
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers);
                         }
 

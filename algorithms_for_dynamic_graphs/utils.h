@@ -1,3 +1,5 @@
+
+#pragma once
 #include <bits/stdc++.h>
 #include "../algorithms_for_static_graphs/common_functions.h"
 #include "common_functions.h"
@@ -78,4 +80,10 @@ void print_first_n_and_size(const set<int> &s, int n) {
         cnt++;
     }
     cout << '\n';
+}
+
+int rand_between_0_n(int n) {
+    static std::mt19937 rng(std::random_device{}());
+    std::uniform_int_distribution<int> dist(0, n);
+    return dist(rng);
 }
