@@ -49,10 +49,7 @@ set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>>
             }
 
             if (to_insert) {
-                cout<<"TO_INSERT!"<<endl;
-                cout<<"distance_inserted: "<<distance_inserted<<endl;
                 mdri_set.insert(new_node);
-                cout<<"-----"<<endl;
             }
         }
 
@@ -61,7 +58,6 @@ set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>>
             max_valid_size = mdri_set.size();
             selected_r = current_r;
         }
-        // cout<<"------"<<endl;
     }
     // cout<<"selected_r: "<<selected_r<<endl;
     return k_centers;

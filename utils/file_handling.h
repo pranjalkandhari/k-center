@@ -22,12 +22,16 @@ void write_csv_row(ofstream& file,
                     const string& dynamic_setting,
                     const string& size_string,
                     const set<int>& k_centers,
-                    const double time_in_ms = -1,
-                    const double maximum_distance = -1,
-                    const int maximum_distance_node = -1,
-                    const double average_distance = -1)
+                    int random_run_id,
+                    const double time_in_ms,
+                    const double maximum_distance,
+                    const int maximum_distance_node,
+                    const double average_distance,
+                    bool discard_writing_row = false)
 {   
-    // return;
+    if (discard_writing_row) {
+        return;
+    }
     // CSV-escape strings if needed (optional if your values have commas)
     auto csv_escape = [](const string& s) {
         if (s.find(',') != string::npos)
@@ -40,6 +44,7 @@ void write_csv_row(ofstream& file,
          << csv_escape(k_string) << ","
          << csv_escape(dynamic_setting) << ","
          << csv_escape(size_string) << ","
+         << random_run_id <<","
          << time_in_ms << ","
          << maximum_distance << ","
          << maximum_distance_node << ","
