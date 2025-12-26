@@ -13,7 +13,7 @@
 
 using namespace std;
 
-vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting", 
+vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting",
     "decremental_setting"
     }; // DO NOT change the order in the list as decremental graph need full grpah to start with.
 
@@ -23,12 +23,12 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    "alpha_approximate_gonzalez_algorithm",
-    "mdri",
+    // "alpha_approximate_gonzalez_algorithm",
+    // "mdri",
     // "k_bounded_2_2_ruling",
     "dynamic_mdri",
-    "decremental_algorithm",
-    "fully_dynamic"
+    // "decremental_algorithm",
+    // "fully_dynamic"
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -37,7 +37,12 @@ double EPSILON_K_BOUNDED_2_2_RULING = 0.1;
 
 double EPSILON_DYNAMIC_MDRI = 0.1;
 
-int NUMBER_OF_RANDOM_RUNS = 10;
+double EPSILON_DECREMENTAL = 0.1;
+
+int NUMBER_OF_RANDOM_RUNS = 2;
+
+double total_global_time = 0;
+double total_max_distance = 0;
 
 int main() {
     vector<string> graph_files = get_list_of_txt_files(INPUT_DATA_BASE_PATH);
@@ -71,20 +76,24 @@ int main() {
             map<int, int> old_to_new_index;
             full_graph = generate_sequenceable_graph(full_graph, old_to_new_index);
 
-            map<double, K_BOUNDED_2_2_DATA> map_k_bounded_2_2_data;
+            double min_weight = numeric_limits<double>::infinity();
+            double max_weight = 0;
 
-            map<double, Decremental_algorithm_data> r_data_map;
-            
-            // Map to data data for dynamic mdri algorithm
-            map<double, set<int>> r_mdri_map;
+            for (int node = 0; node<full_graph.size(); node++) {
+                for (pair<int, double> neighbour_weight: full_graph[node]) {
+                    
+                    double weight = neighbour_weight.second;
+                    if (weight < min_weight) {
+                        min_weight = weight;
+                    }
 
-            vector<vector<pair<int, double>>> graph;
-        
-            
-            // We also need to update the vertex_coordinate_map for our new map.
-            remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
-            // map_complete_k_centers: incomplete k_centers -> completer_k_centers
-            map<set<int>, set<int>> map_complete_k_centers_for_decremental;
+                    if (weight > max_weight) {
+                        max_weight = weight;
+                    }
+                }
+            }
+            double min_r = min_weight;
+            double max_r = full_graph.size()*max_weight;
 
             save_graph_with_coordinates_in_file(full_graph, SEQUENCEABLE_GRAPH_FOLDER+file, vertex_coordinate_map);
 
@@ -93,20 +102,42 @@ int main() {
 
             for (int k: K_VALUE_LIST) {
 
+                map<double, K_BOUNDED_2_2_DATA> map_k_bounded_2_2_data;
+
+                map<double, Decremental_algorithm_data> r_data_map;
+                
+                // Map to data data for dynamic mdri algorithm
+                map<double, set<int>> r_mdri_map;
+
+                vector<vector<pair<int, double>>> graph;
+            
+                
+                // We also need to update the vertex_coordinate_map for our new map.
+                remap_vertex_coordinate_map(vertex_coordinate_map, old_to_new_index);
+                // map_complete_k_centers: incomplete k_centers -> completer_k_centers
+                map<set<int>, set<int>> map_complete_k_centers_for_decremental;
+
                 // cout<<"graph: "<<graph.size()<<endl;
 
                 // graph_for_2_2_ruling is a seperate graph for 2,2 ruling set algorithm: has all the nodes in the start but no edges
                 vector<vector<pair<int, double>>> graph_for_2_2_ruling(full_graph.size(), vector<pair<int, double>>());
                 set<int> valid_nodes_for_k_bounded_2_2;
                 set<pair<int, int>> k_bounded_2_2_edge_list;
+                
                 for (string algorithm: ALGORITHM_LIST) {
                     for (string dynamic_setting: DYNAMIC_SETTING_LIST) {
 
                         for (int update_number=1; update_number<=full_graph.size(); update_number++) {
                             
                             if (dynamic_setting == "incremental_setting") {
+                                if (update_number == 1) {
+                                    graph.clear();
+                                }
                                 incremental_update(graph, full_graph);
                             } else if (dynamic_setting == "decremental_setting") {
+                                if (update_number == 1) {
+                                    graph = full_graph;
+                                }
                                 decremental_update(graph, full_graph);
                             }
                             string size_string = to_string(graph.size());
@@ -156,13 +187,13 @@ int main() {
                             }
                             
                             else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_mdri" && is_graph_valid(graph)) {
-                                k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map);
+                                k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map, min_r, max_r/k);
                                 discard_writing_row = false;
                             } 
                             
                             else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
-                                k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DYNAMIC_MDRI, r_data_map,
-                                map_complete_k_centers_for_decremental);
+                                k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DECREMENTAL, r_data_map,
+                                map_complete_k_centers_for_decremental, min_r, max_r/k);
                                 discard_writing_row = false;
                             } 
                             
@@ -178,6 +209,9 @@ int main() {
                             pair<double, int> max_distance_and_node = find_maximum_distance_and_node(graph, k_centers, distances, true);
                             double average_distance = find_average_distance(graph, k_centers, distances);
 
+                            total_global_time += time_in_ms;
+                            total_max_distance += max_distance_and_node.first;
+
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers, random_run_id, time_in_ms, 
                                 max_distance_and_node.first, max_distance_and_node.second, average_distance, discard_writing_row);
                         }
@@ -186,4 +220,6 @@ int main() {
             }
         }
     }
+    cout<<"total_global_time: "<<total_global_time<<endl;
+    cout<<"total_max_distance: "<<total_max_distance<<endl;
 }

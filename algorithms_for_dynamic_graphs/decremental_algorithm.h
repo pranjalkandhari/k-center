@@ -23,17 +23,17 @@ set<int> complete_k_centers(vector<vector<pair<int, double>>> &graph,
 set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double>>> &full_graph,
     vector<vector<pair<int, double>>> &graph, int k, double epsilon, 
     map<double, Decremental_algorithm_data> &r_data_map, 
-    map<set<int>, set<int>> &map_complete_k_centers) {
+    map<set<int>, set<int>> &map_complete_k_centers, double min_r, double max_r) {
     // cout<<"decremental_k_centers_after_deleted_node"<<endl;
     // print_first_10_nodes(graph);
     int deleted_node = graph.size();
     
     set<int> k_centers;
-    double r = 1.0;
+    double r = min_r;
     
     int max_valid_size = 0;
 
-    for (int i=0; i<200; i++) {
+    for (int i=0; i<200 && r<max_r; i++) {
         
         auto it = r_data_map.find(r);
         if (it == r_data_map.end()) {

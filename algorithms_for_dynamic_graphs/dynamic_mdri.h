@@ -6,7 +6,8 @@ using namespace std;
 
 // find_k_centers_with_new_node find the k_centers using dynamic mdri algorithm
 // new node is the node with the maximum value = graph.size() - 1
-set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>> &graph, int k, double epsilon, map<double, set<int>> &r_mdri_map) {
+set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>> &graph, int k, double epsilon, 
+map<double, set<int>> &r_mdri_map, double min_r, double max_r) {
     
     int new_node = graph.size() - 1;
     set<int> k_centers;
@@ -18,7 +19,7 @@ set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>>
 
     double selected_r = 0;
     // Run the loop for till r <= nW
-    for (int i=0; i<200; i++) {
+    for (int i=0; i<200 && r<max_r; i++) {
 
         if (r_mdri_map.find(r) == r_mdri_map.end()) {
             r_mdri_map[r] = set<int>{0};
