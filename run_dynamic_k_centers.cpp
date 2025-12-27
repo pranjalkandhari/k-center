@@ -23,12 +23,12 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    // "alpha_approximate_gonzalez_algorithm",
-    // "mdri",
+    "alpha_approximate_gonzalez_algorithm",
+    "mdri",
     // "k_bounded_2_2_ruling",
     "dynamic_mdri",
-    // "decremental_algorithm",
-    // "fully_dynamic"
+    "decremental_algorithm",
+    "fully_dynamic"
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -55,9 +55,9 @@ int main() {
     if (is_empty) {
         csv << "filename,algorithm,k,dynamic_setting,size,random_run_id,time_ms,max_dist,max_dist_node,avg_dist,k_centers\n";
     }
-
-    for (int random_run_id = 1; random_run_id <= NUMBER_OF_RANDOM_RUNS; random_run_id++) {
-        for (string file: graph_files) {
+    for (string file: graph_files) {
+        for (int random_run_id = 1; random_run_id <= NUMBER_OF_RANDOM_RUNS; random_run_id++) {
+        
             cout<<"file: "<<file<<endl;
             cout<<"random_run_id: "<<random_run_id<<endl;
             string file_path = INPUT_DATA_BASE_PATH + file;
@@ -193,7 +193,7 @@ int main() {
                             
                             else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_algorithm" && is_graph_valid(graph)) {
                                 k_centers = decremental_k_centers_after_deleted_node(full_graph, graph, k, EPSILON_DECREMENTAL, r_data_map,
-                                map_complete_k_centers_for_decremental, min_r, max_r/k);
+                                map_complete_k_centers_for_decremental, min_r, max_r/sqrt(k));
                                 discard_writing_row = false;
                             } 
                             

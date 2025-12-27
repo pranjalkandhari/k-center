@@ -10,6 +10,10 @@ set<int> dynamic_mdri_k_centers_with_new_node (vector<vector<pair<int, double>>>
 map<double, set<int>> &r_mdri_map, double min_r, double max_r) {
     
     int new_node = graph.size() - 1;
+    // Using Dijkstra for single source shortest path:
+    vector<double> distances_from_new_node(graph.size(), numeric_limits<double>::infinity());
+    dijkstra(graph, new_node, distances_from_new_node);
+
     set<int> k_centers;
     double r = 1.0;
     int max_valid_size = 0;
@@ -37,8 +41,6 @@ map<double, set<int>> &r_mdri_map, double min_r, double max_r) {
         
         // cout<<"mdri_set.size(): "<<mdri_set.size()<<endl;
         if (mdri_set.size() <= k) {
-            vector<double> distances_from_new_node(graph.size(), numeric_limits<double>::infinity());
-            dijkstra(graph, new_node, distances_from_new_node);
             double distance_inserted = -1;
             bool to_insert = true;
             for (int element: mdri_set) {
