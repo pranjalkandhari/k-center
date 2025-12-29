@@ -23,12 +23,12 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    "alpha_approximate_gonzalez_algorithm",
-    "mdri",
+    // "alpha_approximate_gonzalez_algorithm",
+    // "mdri",
     // "k_bounded_2_2_ruling",
-    "dynamic_mdri",
+    // "dynamic_mdri",
     "decremental_algorithm",
-    "fully_dynamic"
+    // "fully_dynamic"
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -187,7 +187,7 @@ int main() {
                             }
                             
                             else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_mdri" && is_graph_valid(graph)) {
-                                k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map, min_r, max_r/k);
+                                k_centers = dynamic_mdri_k_centers_with_new_node(graph, k, EPSILON_DYNAMIC_MDRI, r_mdri_map, min_r, max_r/sqrt(k));
                                 discard_writing_row = false;
                             } 
                             
@@ -214,9 +214,10 @@ int main() {
 
                             write_csv_row(csv, file, algorithm, k_string, dynamic_setting, size_string, k_centers, random_run_id, time_in_ms, 
                                 max_distance_and_node.first, max_distance_and_node.second, average_distance, discard_writing_row);
+                            
                         }
                     }
-                }       
+                }
             }
         }
     }

@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 
 # CSV produced by the run scripts; path is relative to repo root.
-OUTPUT_CSV = Path(__file__).resolve().parent.parent / "outputrn_1_to_5.csv"
+OUTPUT_CSV = Path(__file__).resolve().parent.parent / "archive" / "output_merged_2.csv"
 PLOTS_DIR = Path(__file__).resolve().parent / "plots"
 
 

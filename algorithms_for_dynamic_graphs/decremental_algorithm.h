@@ -2,18 +2,17 @@
 // Dynamic algorithms for k-center on graphs [Cruciani Et al.]. Page: 19, 30
 #include <bits/stdc++.h>
 #include "../algorithms_for_static_graphs/common_functions.h"
+#include "../algorithms_for_static_graphs/mdri.h"
 #include "common_functions.h"
 #include "utils.h"
 using namespace std;
 
 struct Decremental_algorithm_data {
-    set<int> MIS;
+    set<int> distance_r_ind_set;
+    double r;
     Decremental_algorithm_data(vector<vector<pair<int, double>>> &full_graph, double r_approx, int k) {
-        MIS = k_valid_static_2_1_ruling(full_graph, r_approx, k);
-    }
-
-    void update_MIS(vector<vector<pair<int, double>>> &graph) {
-        
+        distance_r_ind_set = find_maximal_distance_r_independent_set(full_graph, r_approx, false);
+        r = r_approx;
     }
 };
 
@@ -29,7 +28,7 @@ set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double
     int deleted_node = graph.size();
     
     set<int> k_centers;
-    double r = min_r;
+    double r = 1.0;
     
     int max_valid_size = 0;
 
@@ -41,21 +40,22 @@ set<int> decremental_k_centers_after_deleted_node(vector<vector<pair<int, double
         }
         Decremental_algorithm_data& decremental_algorithm_data = it->second;
 
-        decremental_algorithm_data.MIS.erase(deleted_node);
+        decremental_algorithm_data.distance_r_ind_set.erase(deleted_node);
         // We dont need updates as we take the maximum size <= k. So if size is not maximum we will not choose that r.
 
-        if (decremental_algorithm_data.MIS.size() <= k && decremental_algorithm_data.MIS.size() > max_valid_size) {
-            k_centers = decremental_algorithm_data.MIS;
-            max_valid_size = decremental_algorithm_data.MIS.size();
+        if (decremental_algorithm_data.distance_r_ind_set.size() <= k && decremental_algorithm_data.distance_r_ind_set.size() > max_valid_size) {
+            k_centers = decremental_algorithm_data.distance_r_ind_set;
+            max_valid_size = decremental_algorithm_data.distance_r_ind_set.size();
         }
         r *= (1+epsilon);
     }
+
     k_centers = complete_k_centers(graph, k_centers, k, map_complete_k_centers);
     return k_centers;
 }
 
 
-// Take incomplete k_centers and returns compeleter k_centers
+// Take incomplete k_centers and returns compelete k_centers
 set<int> complete_k_centers(vector<vector<pair<int, double>>> &graph, 
     set<int> &incomplete_k_centers, int k, map<set<int>, set<int>> &map_complete_k_centers) {
     if (incomplete_k_centers.size() >= k) {

@@ -1,3 +1,4 @@
+#pragma once
 #include <bits/stdc++.h>
 #include "common_functions.h"
 using namespace std;
