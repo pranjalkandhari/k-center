@@ -27,8 +27,8 @@ vector<string> ALGORITHM_LIST = {
     // "mdri",
     // "k_bounded_2_2_ruling",
     // "dynamic_mdri",
-    "decremental_algorithm",
-    // "fully_dynamic"
+    // "decremental_algorithm",
+    "fully_dynamic"
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};

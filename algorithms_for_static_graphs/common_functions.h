@@ -7,6 +7,9 @@ using namespace std;
 // dijkstra implements the Dijkstra's algorithm.
 void dijkstra(vector<vector<pair<int, double> > > &graph, int src, vector<double> &distances);
 
+// Breadth first search: fills the distances vector with distance from the source (DOES NOT consider the weight of the edges).
+void find_bfs_distances(vector<vector<pair<int, double> > > &graph, int src, vector<double> &distances);
+
 // find_good_starting_node finds a node that might be a good candidate to include in the k-centers.
 int find_good_starting_node (vector<vector<pair<int, double> > > &graph);
 
@@ -85,4 +88,19 @@ int find_good_starting_node (vector<vector<pair<int, double> > > &graph) {
         }
     }
     return starting_point;
+}
+
+
+// find_bfs_distances DOES NOT consider the weight of the edges. It considers all edges as unweighted edges.
+void find_bfs_distances(vector<vector<pair<int, double> > > &graph, int src, vector<double> &distances) {
+    
+    queue<int> q;
+    q.push(src);
+    q.push(-1);
+    int distance = 0;
+
+    while(q.size() > 1) {
+        int node = q.front();
+        
+    }
 }

@@ -8,7 +8,7 @@ using namespace std;
 
 // This accepts graph with super node
 // Supder node with largest node id: graph.size()-1
-set<int> simulate_gonzalez(vector<vector<pair<int, double>>> &graph_with_super_node, int k) {
+set<int> simulate_gonzalez(vector<vector<pair<int, double>>> &graph_with_super_node, int k, bool use_bfs_for_distance = false) {
     
     if (graph_with_super_node.size() <= k) {
         return set<int>();
@@ -39,11 +39,35 @@ set<int> simulate_gonzalez(vector<vector<pair<int, double>>> &graph_with_super_n
     return C;
 }
 
-set<int> find_k_centers_on_update (vector<vector<pair<int, double>>> &graph, int k) {
+set<int> find_k_centers_on_update (vector<vector<pair<int, double>>> &graph, int k, bool use_bfs_for_distance = false) {
     // Update D here
     
-    vector<vector<pair<int, double>>> graph_with_super_node = graph;
-    graph_with_super_node.push_back(vector<pair<int, double>>());
+    // vector<vector<pair<int, double>>> graph_with_super_node = graph;
+    int super_node = graph.size();
+    graph.push_back(vector<pair<int, double>>());
 
-    return simulate_gonzalez(graph_with_super_node, k);
+    set<int> C = simulate_gonzalez(graph, k, use_bfs_for_distance);
+
+    // Now removing the super node:
+    if (!graph.empty()) {
+        graph.pop_back();
+    }
+    // Removing the nodes containing the super node:
+    for (int node : C) {
+        // 1. Identify: Find all iterators that have super_node
+        std::vector<std::vector<std::pair<int, double>>::iterator> to_remove;
+        
+        for (auto it = graph[node].begin(); it != graph[node].end(); ++it) {
+            if (it->first == super_node) {
+                to_remove.push_back(it);
+            }
+        }
+
+        // 2. Remove: Iterate backwards through the collected iterators
+        for (auto it = to_remove.rbegin(); it != to_remove.rend(); ++it) {
+            graph[node].erase(*it);
+        }
+    }
+
+    return C;
 }
