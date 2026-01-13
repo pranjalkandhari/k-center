@@ -3,4 +3,12 @@
 *.png
 *.mp4
 *.txt
+
+# BUT track everything inside writing_thesis/
+!writing_thesis/**
+!writing_thesis/**/*.png
+!writing_thesis/**/*.jpg
+!writing_thesis/**/*.jpeg
+!writing_thesis/**/*.pdf
+
 !requirements.txt
