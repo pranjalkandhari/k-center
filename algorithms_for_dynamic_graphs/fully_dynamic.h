@@ -23,7 +23,13 @@ set<int> simulate_gonzalez(vector<vector<pair<int, double>>> &graph_with_super_n
             c = rand_between_0_n(super_node-1);
         } else {
             vector<double> distances(graph_with_super_node.size(), numeric_limits<double>::infinity());
-            dijkstra(graph_with_super_node, super_node, distances);
+            
+            if (use_bfs_for_distance) {
+                find_bfs_distances(graph_with_super_node, super_node, distances);
+            } else {
+                dijkstra(graph_with_super_node, super_node, distances);
+            }
+            
             double max_distance = 0;
             for (int node=0; node<graph_with_super_node.size(); node++) {
                 if (distances[node] > max_distance) {

@@ -28,7 +28,8 @@ vector<string> ALGORITHM_LIST = {
     // "k_bounded_2_2_ruling",
     // "dynamic_mdri",
     // "decremental_algorithm",
-    "fully_dynamic"
+    "fully_dynamic",
+    "fully_dynamic_bfs",
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -199,6 +200,11 @@ int main() {
                             
                             else if(algorithm == "fully_dynamic" && is_graph_valid(graph)) {
                                 k_centers = find_k_centers_on_update(graph, k);
+                                discard_writing_row = false;
+                            }
+
+                            else if(algorithm == "fully_dynamic_bfs" && is_graph_valid(graph)) {
+                                k_centers = find_k_centers_on_update(graph, k, true);
                                 discard_writing_row = false;
                             }
 

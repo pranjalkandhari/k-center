@@ -95,12 +95,32 @@ int find_good_starting_node (vector<vector<pair<int, double> > > &graph) {
 void find_bfs_distances(vector<vector<pair<int, double> > > &graph, int src, vector<double> &distances) {
     
     queue<int> q;
+    set<int> visited;
+
     q.push(src);
+    visited.insert(src);
+
     q.push(-1);
     int distance = 0;
 
     while(q.size() > 1) {
         int node = q.front();
+        q.pop();
         
+        if (node == -1) {
+            distance += 1;
+            q.push(-1);
+        } else {
+            for (int i=0; i<graph[node].size(); i++) {
+                int neighbour = graph[node][i].first;
+                if (visited.find(neighbour) == visited.end()) {
+                    q.push(neighbour);
+                    visited.insert(neighbour);
+                }
+            }
+            if (distance < distances[node]) {
+                distances[node] = distance;
+            }
+        }
     }
 }
