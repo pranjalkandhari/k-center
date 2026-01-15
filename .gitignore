@@ -11,4 +11,8 @@
 !writing_thesis/**/*.jpeg
 !writing_thesis/**/*.pdf
 
+!data_analysis/
+!data_analysis/plots/
+!data_analysis/plots/*.png
+
 !requirements.txt
