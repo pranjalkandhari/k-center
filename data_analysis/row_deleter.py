@@ -1,10 +1,10 @@
 import csv
 
-original_file = "../archive/output_merged.csv"
-extra_file = "../archive/output_decremental.csv"
-final_file = "../archive/output_merged_2.csv"
+original_file = "../archive/output_merged_old.csv"
+extra_file = "../archive/output_extra.csv"
+final_file = "../archive/output.csv"
 
-remove_algorithms = {"decremental_algorithm"}
+remove_algorithms = {"fully_dynamic"}
 
 def read_and_clean_csv(path):
     """Read CSV and remove overflow columns caused by bad formatting."""

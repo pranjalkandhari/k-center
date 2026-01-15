@@ -3,7 +3,7 @@
 using namespace std;
 
 
-set<int> gonzalez_algorithm(vector<vector<pair<int, double> > > &graph, int k, int s) {
+set<int> gonzalez_algorithm(vector<vector<pair<int, double> > > &graph, int k, int s, bool use_bfs = false) {
     // Finding k centers using Gonzalez's ALgorithm:
     int starting_point = 0;
 
@@ -26,7 +26,11 @@ set<int> gonzalez_algorithm(vector<vector<pair<int, double> > > &graph, int k, i
     int new_center = starting_point;
     while (k_centers.size() < k) {
         k_centers.insert(new_center);
-        dijkstra(graph, new_center, distances);
+        if (use_bfs) {
+            find_bfs_distances(graph, new_center, distances);
+        } else {
+            dijkstra(graph, new_center, distances);
+        }
         // Finding max distance node for new center:
         double max_distance = -1;
         int furthest_node = -1;

@@ -9,6 +9,7 @@
 #include "algorithms_for_dynamic_graphs/dynamic_mdri.h"
 #include "algorithms_for_dynamic_graphs/decremental_algorithm.h"
 #include "algorithms_for_dynamic_graphs/fully_dynamic.h"
+#include "algorithms_for_dynamic_graphs/dynamic_alpha_gon.h"
 #include "utils/metrics_functions.h"
 
 using namespace std;
@@ -28,8 +29,9 @@ vector<string> ALGORITHM_LIST = {
     // "k_bounded_2_2_ruling",
     // "dynamic_mdri",
     // "decremental_algorithm",
-    "fully_dynamic",
-    "fully_dynamic_bfs",
+    // "fully_dynamic",
+    // "fully_dynamic_bfs",
+    "dynamic_alpha_gon",
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -128,6 +130,8 @@ int main() {
                 for (string algorithm: ALGORITHM_LIST) {
                     for (string dynamic_setting: DYNAMIC_SETTING_LIST) {
 
+                        DATA_DYNAMIC_ALPHA_GON data_dynamic_alpha_gon(full_graph.size());
+
                         for (int update_number=1; update_number<=full_graph.size(); update_number++) {
                             
                             if (dynamic_setting == "incremental_setting") {
@@ -205,6 +209,18 @@ int main() {
 
                             else if(algorithm == "fully_dynamic_bfs" && is_graph_valid(graph)) {
                                 k_centers = find_k_centers_on_update(graph, k, true);
+                                discard_writing_row = false;
+                            }
+
+                            else if (dynamic_setting == "incremental_setting" && algorithm == "dynamic_alpha_gon" && is_graph_valid(graph)) {
+                                data_dynamic_alpha_gon.incremental_update(graph, k);
+                                k_centers = data_dynamic_alpha_gon.k_centers;
+                                discard_writing_row = false;
+                            }
+
+                            else if (dynamic_setting == "decremental_setting" && algorithm == "dynamic_alpha_gon" && is_graph_valid(graph)) {
+                                data_dynamic_alpha_gon.decremental_update(graph, k);
+                                k_centers = data_dynamic_alpha_gon.k_centers;
                                 discard_writing_row = false;
                             }
 
