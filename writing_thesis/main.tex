@@ -1,15 +1,42 @@
-\documentclass[11pt]{article}
+\documentclass[english,bibfile=bibliography]{algotemplate/thesis}
 
-% ---------- packages ----------
-\usepackage[utf8]{inputenc}    % safe, optional
-\usepackage{graphicx}          % for images
-\usepackage{enumitem}          % for description[style=multiline]
+% for filler text, can be deleted
+\usepackage{lipsum}
 
-% ---------- document ----------
+% ------------------------------------------ Title page ------------------------
+\title{Algorithm Engineering for k-Center on Sparse Dynamic Graphs}
+\type{Master Thesis}
+\author{Pranjal Kandhari}
+\studentno{01/1414020}
+\group{Algorithmics}
+\department{Computer and Information Science}
+\institute{University of Konstanz}
+\advisor{Prof. Dr. Sabine Storandt}
+\reviewer{Prof. Dr. Michael Grossniklaus}
+\date{\today}
+% ------------------------------------------------------------------------------
+
+% ------------------------------------------ Abstract --------------------------
+\begin{abstract}
+In this thesis, we present efficient algorithms for the k-center problem on dynamic graphs undergoing node updates, and we also implement these algorithms.
+The results are then compared.
+
+    % In this text block you should summarize all the important contents of the
+    % paper so that the reader gets a good impression of the material.
+
+    % The provided sections are intended to serve as a guideline for how a thesis
+    % can be subdivided. They are by no means a fixed requirement.
+
+    % If you want to use environments here, surround them with braces:
+    % {\begin{align*}
+    %     2 \cdot 2 &= 5
+    % \end{align*}}
+\end{abstract}
+% ------------------------------------------------------------------------------
+
+% --------------------------------- Document / Main Content --------------------
 \begin{document}
 
-\input{title_page}
-
-
+\input{Manual}
 
 \end{document}
