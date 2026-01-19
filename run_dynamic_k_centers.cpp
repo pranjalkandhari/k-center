@@ -24,11 +24,11 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    // "alpha_approximate_gonzalez_algorithm",
+    "alpha_approximate_gonzalez_algorithm",
     // "mdri",
     // "k_bounded_2_2_ruling",
-    // "dynamic_mdri",
-    // "decremental_algorithm",
+    "dynamic_mdri",
+    "decremental_algorithm",
     // "fully_dynamic",
     // "fully_dynamic_bfs",
     "dynamic_alpha_gon",

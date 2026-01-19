@@ -1,10 +1,16 @@
 import csv
 
-original_file = "../archive/output_old.csv"
-extra_file = "../archive/output_dynamic_alpha_gon.csv"
-final_file = "../archive/output.csv"
+ADD_EXTRA_FILE = False
+
+original_file = "../archive/output.csv"
+extra_file = ""
+final_file = "../archive/output_without_rn_08.csv"
+
+if (extra_file== ""):
+    ADD_EXTRA_FILE = False
 
 remove_algorithms = {}
+remove_file = {"rn_08.txt"}
 
 def read_and_clean_csv(path):
     """Read CSV and remove overflow columns caused by bad formatting."""
@@ -26,26 +32,28 @@ fieldnames, original_rows = read_and_clean_csv(original_file)
 
 filtered_rows = [
     row for row in original_rows
-    if row.get("algorithm") not in remove_algorithms
+    if row.get("filename") not in remove_file
 ]
 
-# --- Step 2: read extra (correct) rows ---
-extra_fieldnames, extra_rows = read_and_clean_csv(extra_file)
+if (ADD_EXTRA_FILE):
+    # --- Step 2: read extra (correct) rows ---
+    extra_fieldnames, extra_rows = read_and_clean_csv(extra_file)
 
-# --- Safety check: column match ---
-if extra_fieldnames != fieldnames:
-    raise ValueError(
-        "Column mismatch between original and extra CSV files.\n"
-        f"Original: {fieldnames}\n"
-        f"Extra:    {extra_fieldnames}"
-    )
+    # --- Safety check: column match ---
+    if extra_fieldnames != fieldnames:
+        raise ValueError(
+            "Column mismatch between original and extra CSV files.\n"
+            f"Original: {fieldnames}\n"
+            f"Extra:    {extra_fieldnames}"
+        )
 
 # --- Step 3: write merged output ---
 with open(final_file, "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)
     writer.writeheader()
     writer.writerows(filtered_rows)
-    writer.writerows(extra_rows)
+    if (ADD_EXTRA_FILE):
+        writer.writerows(extra_rows)
 
 print("Merge complete.")
 print(f"Removed algorithms: {remove_algorithms}")
