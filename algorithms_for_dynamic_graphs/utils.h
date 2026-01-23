@@ -87,3 +87,13 @@ int rand_between_0_n(int n) {
     std::uniform_int_distribution<int> dist(0, n);
     return dist(rng);
 }
+
+
+void shuffle_vector(vector<int> &arr) {
+    // Create a random device and a random number generator
+    std::random_device rd; // Seed generator
+    std::mt19937 rng(rd()); // Random number generator
+
+    // Shuffle the vector
+    std::shuffle(arr.begin(), arr.end(), rng);
+}

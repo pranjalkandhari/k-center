@@ -1,5 +1,6 @@
 // The terminology in this file is taken from the paper:
 // Dynamic algorithms for k-center on graphs [Cruciani Et al.]. Page: 19, 30
+#pragma once
 #include <bits/stdc++.h>
 #include "../algorithms_for_static_graphs/common_functions.h"
 #include "../algorithms_for_static_graphs/mdri.h"
@@ -61,6 +62,7 @@ set<int> complete_k_centers(vector<vector<pair<int, double>>> &graph,
     if (incomplete_k_centers.size() >= k) {
         return incomplete_k_centers; // It is not incomplete
     }
+
 
     if (map_complete_k_centers.find(incomplete_k_centers) != map_complete_k_centers.end()) {
         set<int> k_centers = incomplete_k_centers;

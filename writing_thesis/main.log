@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  19 JAN 2026 17:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  22 JAN 2026 14:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1065,42 +1065,42 @@ Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
 \c@statement=\count387
 \kn@oldparskip=\skip115
 )
-Package hyperref Info: Option `colorlinks' set `false' on input line 38.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 38.
+Package hyperref Info: Option `colorlinks' set `false' on input line 48.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 48.
  (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-Package scrbase Info: activating english \abstractname on input line 38.
-Package scrbase Info: activating english \partname on input line 38.
-Package scrbase Info: activating english \chaptername on input line 38.
-Package scrbase Info: activating english \appendixname on input line 38.
-Package scrbase Info: activating english \figurename on input line 38.
-Package scrbase Info: activating english \tablename on input line 38.
-Package scrbase Info: activating english \contentsname on input line 38.
-Package scrbase Info: activating english \listfigurename on input line 38.
-Package scrbase Info: activating english \listtablename on input line 38.
-Package scrbase Info: activating english \bibname on input line 38.
-Package scrbase Info: activating english \indexname on input line 38.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
+LaTeX Font Info:    ... okay on input line 48.
+Package scrbase Info: activating english \abstractname on input line 48.
+Package scrbase Info: activating english \partname on input line 48.
+Package scrbase Info: activating english \chaptername on input line 48.
+Package scrbase Info: activating english \appendixname on input line 48.
+Package scrbase Info: activating english \figurename on input line 48.
+Package scrbase Info: activating english \tablename on input line 48.
+Package scrbase Info: activating english \contentsname on input line 48.
+Package scrbase Info: activating english \listfigurename on input line 48.
+Package scrbase Info: activating english \listtablename on input line 48.
+Package scrbase Info: activating english \bibname on input line 48.
+Package scrbase Info: activating english \indexname on input line 48.
 
 isodate: babel.sty has been loaded
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -1161,40 +1161,40 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package backref Info: ** backref set up for natbib ** on input line 38.
-Package hyperref Info: Link coloring OFF on input line 38.
-LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 38.
+Package backref Info: ** backref set up for natbib ** on input line 48.
+Package hyperref Info: Link coloring OFF on input line 48.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 48.
 (/usr/share/texmf/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 <figures/unisignet.pdf, id=43, 1166.3575pt x 640.3925pt>
 File: figures/unisignet.pdf Graphic file (type pdf)
 <use figures/unisignet.pdf>
-Package pdftex.def Info: figures/unisignet.pdf  used on input line 38.
+Package pdftex.def Info: figures/unisignet.pdf  used on input line 48.
 (pdftex.def)             Requested size: 1166.35466pt x 640.39093pt.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 38.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 48.
  (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 38.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 48.
  (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 38.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 48.
  (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 38.
+(Font)              <12> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 38.
+(Font)              <8> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 38.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 38.
+(Font)              <6> on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 38.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
@@ -1205,30 +1205,30 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 
 ]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 48.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 48.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 48.
 <figures/algo_see.pdf, id=59, 381.425pt x 242.9075pt>
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 38.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 48.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [1 <./figures/algo_see.pdf>] [2
+ [1{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc} <./figures/algo_see.pdf>] [2
 
 
 ] (./main.toc
 Package cleveref Info: loaded `english' language definitions on input line 1.
 Package cleveref Info: loaded `english' language definitions on input line 2.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 4.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 4.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 4.
 )
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 38.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 48.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [3
 
@@ -1249,8 +1249,8 @@ File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
 Package pdftex.def Info: figures/algo_see.pdf  used on input line 61.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [1{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<figures/figs.jpeg, id=137, 991.705pt x 697.60625pt>
+ [1]
+<figures/figs.jpeg, id=139, 991.705pt x 697.60625pt>
 File: figures/figs.jpeg Graphic file (type jpg)
 <use figures/figs.jpeg>
 Package pdftex.def Info: figures/figs.jpeg  used on input line 109.
@@ -1264,7 +1264,7 @@ Overfull \hbox (10.0pt too wide) in paragraph at lines 119--125
 [][] 
  []
 
-[2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}]
+[2]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 File: figures/algo_see.pdf Graphic file (type pdf)
@@ -1284,7 +1284,7 @@ Package pdftex.def Info: figures/algo_see.pdf  used on input line 296.
  [7] [8])
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 42.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 52.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [9] [10
 
@@ -1321,7 +1321,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  129i,16n,129p,10979b,1306s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (18 pages, 532893 bytes).
+Output written on main.pdf (18 pages, 533351 bytes).
 PDF statistics:
  403 PDF objects out of 1000 (max. 8388607)
  323 compressed objects within 4 object streams

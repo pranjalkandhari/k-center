@@ -8,13 +8,14 @@
 #include "algorithms_for_dynamic_graphs/k_bounded_2_2_ruling.h"
 #include "algorithms_for_dynamic_graphs/dynamic_mdri.h"
 #include "algorithms_for_dynamic_graphs/decremental_algorithm.h"
+#include "algorithms_for_dynamic_graphs/decremental_2_approx.h"
 #include "algorithms_for_dynamic_graphs/fully_dynamic.h"
 #include "algorithms_for_dynamic_graphs/dynamic_alpha_gon.h"
 #include "utils/metrics_functions.h"
 
 using namespace std;
 
-vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting",
+vector<string> DYNAMIC_SETTING_LIST = {//"incremental_setting",
     "decremental_setting"
     }; // DO NOT change the order in the list as decremental graph need full grpah to start with.
 
@@ -24,14 +25,15 @@ string OUTPUT_CSV_FILE = "output.csv";
 string SEQUENCEABLE_GRAPH_FOLDER = "data/road_networks/sequenceable_graphs/";
 
 vector<string> ALGORITHM_LIST = {
-    "alpha_approximate_gonzalez_algorithm",
+    // "alpha_approximate_gonzalez_algorithm",
     // "mdri",
     // "k_bounded_2_2_ruling",
-    "dynamic_mdri",
-    "decremental_algorithm",
+    // "dynamic_mdri",
+    // "decremental_algorithm",
     // "fully_dynamic",
     // "fully_dynamic_bfs",
-    "dynamic_alpha_gon",
+    // "dynamic_alpha_gon",
+    "decremental_2_approx",
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
@@ -108,6 +110,8 @@ int main() {
                 map<double, K_BOUNDED_2_2_DATA> map_k_bounded_2_2_data;
 
                 map<double, Decremental_algorithm_data> r_data_map;
+
+                map<double, Decremental_two_approx_data> r_data_map_2_approx;
                 
                 // Map to data data for dynamic mdri algorithm
                 map<double, set<int>> r_mdri_map;
@@ -221,6 +225,12 @@ int main() {
                             else if (dynamic_setting == "decremental_setting" && algorithm == "dynamic_alpha_gon" && is_graph_valid(graph)) {
                                 data_dynamic_alpha_gon.decremental_update(graph, k);
                                 k_centers = data_dynamic_alpha_gon.k_centers;
+                                discard_writing_row = false;
+                            } 
+
+                            else if (dynamic_setting == "decremental_setting" && algorithm == "decremental_2_approx" && is_graph_valid(graph)) {
+                                k_centers = decremental_2_approx_after_deleted_node(full_graph, graph, k, EPSILON_DECREMENTAL, r_data_map_2_approx,
+                                map_complete_k_centers_for_decremental, min_r, max_r/sqrt(k));
                                 discard_writing_row = false;
                             }
 
