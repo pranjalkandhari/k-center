@@ -1,16 +1,16 @@
 import csv
 
-ADD_EXTRA_FILE = False
+ADD_EXTRA_FILE = True
 
-original_file = "../archive/output.csv"
-extra_file = ""
-final_file = "../archive/output_without_rn_08.csv"
+original_file = "../archive/output_without_rn_08.csv"
+extra_file = "../archive/output_dec_2_app.csv"
+final_file = "../archive/output.csv"
 
 if (extra_file== ""):
     ADD_EXTRA_FILE = False
 
 remove_algorithms = {}
-remove_file = {"rn_08.txt"}
+remove_file = {""}
 
 def read_and_clean_csv(path):
     """Read CSV and remove overflow columns caused by bad formatting."""

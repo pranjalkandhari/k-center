@@ -15,7 +15,7 @@
 
 using namespace std;
 
-vector<string> DYNAMIC_SETTING_LIST = {//"incremental_setting",
+vector<string> DYNAMIC_SETTING_LIST = {"incremental_setting",
     "decremental_setting"
     }; // DO NOT change the order in the list as decremental graph need full grpah to start with.
 
@@ -33,7 +33,7 @@ vector<string> ALGORITHM_LIST = {
     // "fully_dynamic",
     // "fully_dynamic_bfs",
     // "dynamic_alpha_gon",
-    "decremental_2_approx",
+    // "decremental_2_approx",
 };
 
 vector<int> K_VALUE_LIST = {5, 10, 15, 20, 25, 30};
