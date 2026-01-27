@@ -32,7 +32,7 @@ vector<string> ALGORITHM_LIST = {
     // "decremental_algorithm",
     // "fully_dynamic",
     // "fully_dynamic_bfs",
-    // "dynamic_alpha_gon",
+    "dynamic_alpha_gon",
     // "decremental_2_approx",
 };
 
