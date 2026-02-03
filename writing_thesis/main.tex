@@ -1,7 +1,11 @@
-\documentclass[english,bibfile=bibliography]{algotemplate/thesis}
+\documentclass[english,bibfile=references]{algotemplate/thesis}
 
 % for filler text, can be deleted
 \usepackage{lipsum}
+\makeatletter
+\renewcommand{\kn@bibstyle}{unsrt}
+\makeatother
+
 
 % ------------------------------------------ Title page ------------------------
 \title{Algorithm Engineering for k-Center on Sparse Dynamic Graphs}
@@ -18,35 +22,52 @@
 
 % ------------------------------------------ Abstract --------------------------
 \begin{abstract}
-In this thesis, we present efficient algorithms for the $k$-center problem on sparse dynamic graphs undergoing node updates. We also implement and compare these algorithms.
-The $k$-center problem on graphs aims to find $k$ nodes, called centers, such that the maximum shortest-path distance from any non-center node to its nearest center is minimized.
-It is NP-hard to achieve an approximation factor better than 2 for this problem.
-\newline
-In this thesis, 
-we present a deterministic incremental $(2+\epsilon)-$approximation algorithm
-and a deterministic decremental $(4+\epsilon)-$approximation algorithm.
-Both the algorithms work in 
 
+The $k$-center problem is an optimization problem where, given $n$ nodes, the goal is to select $k$ centers such that the maximum distance between any node and its nearest center is minimized. It has applications in facility location, clustering, and network design.
 
+In this thesis, we present efficient algorithms for the $k$-center problem on sparse dynamic graphs undergoing node updates, that is, nodes can be added to or deleted from the graph together with their incident edges.
+We also implement and compare these algorithms. The $k$-center problem on graphs aims to find $k$ nodes, called \emph{centers}, such that the maximum shortest-path distance from any non-center node to its nearest center is minimized. Moreover, obtaining a $(2-\varepsilon)$-approximation for the $k$-center problem is NP-hard in any metric space, for any $\varepsilon > 0$.
 
+We present the following contributions:
+(i) A deterministic $2$-approximate incremental algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}.
+(ii) A deterministic $2u$-approximate decremental algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}, were $u$ is the number of updates. As well as a faster variant with improved update time \texttt{FILL\_TIME\_COMPLEXITY}.
+(iii) A deterministic fully dynamic algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}.
 
+Also, as a basis for these dynamic algorithms, three static algorithms are used:
+(i) a maximal distance-$r$ independent set algorithm,
+(ii) Gonzalez's algorithm, and
+(iii) an $\alpha$-approximate version of Gonzalez's algorithm.
 
-    % In this text block you should summarize all the important contents of the
-    % paper so that the reader gets a good impression of the material.
+To compare the algorithms, we conducted experimental evaluations on a set of road networks with an average degree of $2.15$, and the results were visualized. For the dynamic setting, the considered graphs have sizes $\{1, 2, \ldots, n-1, n\}$, where $n$ denotes the size of the original road network. The results demonstrate trade-offs between solution quality and efficiency, and suitable algorithms for different scenarios are discussed. The road network data is used solely to obtain sparse graphs; the spatial information of the graphs is not used by any of the algorithms.
 
-    % The provided sections are intended to serve as a guideline for how a thesis
-    % can be subdivided. They are by no means a fixed requirement.
-
-    % If you want to use environments here, surround them with braces:
-    % {\begin{align*}
-    %     2 \cdot 2 &= 5
-    % \end{align*}}
 \end{abstract}
+
 % ------------------------------------------------------------------------------
 
 % --------------------------------- Document / Main Content --------------------
 \begin{document}
 
-\input{Manual}
+\section{Introduction}
+\label{sec:introduction}
+
+Clustering is a fundamental problem in algorithm design and data analysis, where the objective is to group elements according to a notion of similarity. Among the many clustering objectives that have been studied, the \emph{$k$-center problem} is one of the most prominent. Given a metric space and an integer $k$, the goal is to select $k$ points, called centers, such that the maximum distance of any point to its nearest center is minimized. Due to its worst-case nature, the $k$-center objective is well suited for applications that require strong guarantees, including facility location, network design, and service placement.
+
+In this thesis, we focus on the $k$-center problem on graphs. Given a weighted, undirected graph $G = (V, E, w)$ and an integer $k$, the goal is to select a set $S \subseteq V$ of $k$ vertices that minimizes
+\[
+\max_{v \in V} d_G(S, v),
+\]
+where $d_G$ denotes the shortest-path distance in $G$. The shortest-path metric induced by the graph allows the problem to be viewed as a special case of metric $k$-center. A straightforward approach is to compute all-pairs shortest-path distances and then apply a generic metric $k$-center algorithm. However, this approach is often impractical, especially for large sparse graphs, due to its high computational cost.
+
+The $k$-center problem is known to be NP-hard to approximate within a factor of $(2 - \varepsilon)$ for any $\varepsilon > 0$ \cite{HN79}. As a result, research has focused on algorithms achieving the optimal approximation factor of~$2$. In the static graph setting, several efficient approximation algorithms are known. A classical example is Gonzalez's greedy farthest-point algorithm \cite{Gon85}, which computes a $2$-approximation by iteratively selecting the vertex farthest from the current set of centers. Another important approach is based on distance-$r$ independent sets \cite{HS86}, which leads to $2$-approximation algorithms via binary search on the radius parameter. For sparse graphs, these techniques can be implemented efficiently and form the basis of many practical solutions \cite{Tho05}.
+
+While the static $k$-center problem on graphs is well understood, many real-world graphs are inherently dynamic. Graphs modeling road networks, infrastructure systems, or communication networks evolve over time as vertices are added or removed. This motivates the study of \emph{dynamic} $k$-center algorithms, where the input graph is subject to updates and the solution must be maintained efficiently.
+
+Most prior work on dynamic $k$-center clustering considers dynamic point sets in abstract metric spaces or focuses on edge updates in graphs \cite{CCFM97, CGS18}. In contrast, this thesis studies a \emph{node-update model}, where vertices may be inserted into or deleted from the graph together with their incident edges. This model captures practical scenarios such as the opening or closing of facilities or the addition and removal of locations in a network. Node updates introduce additional challenges, as even a single update may significantly alter the graph structure and affect shortest-path distances globally.
+
+A central difficulty in the dynamic graph setting is that shortest-path distances are not explicitly available and may change after each update. Consequently, approaches that rely on full recomputation of distances or repeated distance queries are not feasible. Instead, dynamic algorithms must carefully exploit graph sparsity and structural properties to maintain approximate solutions efficiently.
+
+In this work, we build upon efficient static $k$-center algorithms for sparse graphs and use them as a foundation for developing dynamic algorithms under node insertions and deletions. The static algorithms serve both as conceptual baselines and as algorithmic building blocks that can be adapted to incremental, decremental, and fully dynamic settings. By extending these techniques, we aim to maintain high-quality approximate solutions while achieving provable bounds on update time and overall efficiency.
+
+
 
 \end{document}

@@ -1,94 +1,33 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{1}
 
-\bibitem{bast2013result}
-H.~Bast, M.~Brodesser, and S.~Storandt.
-\newblock Result diversity for multi-modal route planning.
-\newblock In {\em 13th Workshop on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems}. Schloss Dagstuhl-Leibniz-Zentrum fuer Informatik, 2013.
+\bibitem{HN79}
+Wen-Lian Hsu and George~L. Nemhauser.
+\newblock Easy and hard bottleneck location problems.
+\newblock {\em Discrete Applied Mathematics}, 1979.
 
-\bibitem{bast2020metro}
-H.~Bast, P.~Brosi, and S.~Storandt.
-\newblock Metro maps on octilinear grid graphs.
-\newblock In {\em Computer Graphics Forum}, pages 357--367. Wiley Online Library, 2020.
+\bibitem{Gon85}
+Teofilo~F. Gonzalez.
+\newblock Clustering to minimize the maximum intercluster distance.
+\newblock {\em Theoretical Computer Science}, 1985.
 
-\bibitem{bast2021metro}
-H.~Bast, P.~Brosi, and S.~Storandt.
-\newblock Metro maps on flexible base grids.
-\newblock In {\em 17th International Symposium on Spatial and Temporal Databases}, pages 12--22, 2021.
+\bibitem{HS86}
+Dorit~S. Hochbaum and David~B. Shmoys.
+\newblock A unified approach to approximation algorithms for bottleneck problems.
+\newblock {\em Journal of the ACM}, 1986.
 
-\bibitem{bast2016scalable}
-H.~Bast, M.~Hertel, and S.~Storandt.
-\newblock Scalable transfer patterns.
-\newblock In {\em 2016 Proceedings of the Eighteenth Workshop on Algorithm Engineering and Experiments (ALENEX)}, pages 15--29. SIAM, 2016.
+\bibitem{Tho05}
+Mikkel Thorup.
+\newblock Quick k-median, k-center, and facility location for sparse graphs.
+\newblock 2005.
 
-\bibitem{bast2013delay}
-H.~Bast, J.~Sternisko, and S.~Storandt.
-\newblock Delay-robustness of transfer patterns in public transportation route planning.
-\newblock In {\em ATMOS-13th Workshop on Algorithmic Approaches for Transportation Modelling, Optimization, and Systems-2013}, volume~33, pages 42--54. Schloss Dagstuhl―Leibniz-Zentrum fuer Informatik, 2013.
+\bibitem{CCFM97}
+Moses Charikar, Chandra Chekuri, Tom{\'a}{\v{s}} Feder, and Rajeev Motwani.
+\newblock Incremental clustering and dynamic information retrieval.
+\newblock In {\em Proceedings of the 29th Annual ACM Symposium on Theory of Computing (STOC)}, 1997.
 
-\bibitem{bast2014frequency}
-H.~Bast and S.~Storandt.
-\newblock Frequency-based search for public transit.
-\newblock In {\em Proceedings of the 22nd ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems}, pages 13--22, 2014.
-
-\bibitem{Beck2020-12-17Puzzl-48882}
-M.~Beck and S.~Storandt.
-\newblock Puzzling grid embeddings.
-\newblock In G.~Blelloch and I.~Finocchi, editors, {\em 2020 Proceedings of the Workshop on Algorithm Engineering and Experiments (ALENEX)}, pages 94--105, Philadelphia, 2020. SIAM.
-\newblock \href {https://doi.org/10.1137/1.9781611976007.8} {\path{doi:10.1137/1.9781611976007.8}}.
-
-\bibitem{eisner2011algorithms}
-J.~Eisner, S.~Funke, A.~Herbst, A.~Spillner, and S.~Storandt.
-\newblock Algorithms for matching and predicting trajectories.
-\newblock In {\em 2011 Proceedings of the Thirteenth Workshop on Algorithm Engineering and Experiments (ALENEX)}, pages 84--95. SIAM, 2011.
-
-\bibitem{eisner2011optimal}
-J.~Eisner, S.~Funke, and S.~Storandt.
-\newblock Optimal route planning for electric vehicles in large networks.
-\newblock In {\em Twenty-Fifth AAAI Conference on Artificial Intelligence}, 2011.
-
-\bibitem{funke2016deducing}
-S.~Funke, S.~Laue, and S.~Storandt.
-\newblock Deducing individual driving preferences for user-aware navigation.
-\newblock In {\em Proceedings of the 24th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems}, pages 1--9, 2016.
-
-\bibitem{funke2017personal}
-S.~Funke, S.~Laue, and S.~Storandt.
-\newblock Personal routes with high-dimensional costs and dynamic approximation guarantees.
-\newblock In {\em 16th International Symposium on Experimental Algorithms (SEA 2017)}, 2017.
-
-\bibitem{funke2014k}
-S.~Funke, A.~Nusser, and S.~Storandt.
-\newblock On k-path covers and their applications.
-\newblock {\em Proceedings of the VLDB Endowment}, 7(10):893--902, 2014.
-
-\bibitem{funke2015placement}
-S.~Funke, A.~Nusser, and S.~Storandt.
-\newblock Placement of loading stations for electric vehicles: No detours necessary!
-\newblock {\em Journal of Artificial Intelligence Research}, 53:633--658, 2015.
-
-\bibitem{funke2015automatic}
-S.~Funke, R.~Schirrmeister, and S.~Storandt.
-\newblock Automatic extrapolation of missing road network data in openstreetmap.
-\newblock In {\em Proceedings of the 2nd International Conference on Mining Urban Data-Volume 1392}, pages 27--35, 2015.
-
-\bibitem{funke2013polynomial}
-S.~Funke and S.~Storandt.
-\newblock Polynomial-time construction of contraction hierarchies for multi-criteria objectives.
-\newblock In {\em 2013 Proceedings of the Fifteenth Workshop on Algorithm Engineering and Experiments (ALENEX)}, pages 41--54. SIAM, 2013.
-
-\bibitem{storandt2012quick}
-S.~Storandt.
-\newblock Quick and energy-efficient routes: computing constrained shortest paths for electric vehicles.
-\newblock In {\em Proceedings of the 5th ACM SIGSPATIAL international workshop on computational transportation science}, pages 20--25, 2012.
-
-\bibitem{storandt2012route}
-S.~Storandt.
-\newblock Route planning for bicycles—exact constrained shortest paths made practical via contraction hierarchy.
-\newblock In {\em Twenty-second international conference on automated planning and scheduling}, 2012.
-
-\bibitem{storandt2012cruising}
-S.~Storandt and S.~Funke.
-\newblock Cruising with a battery-powered vehicle and not getting stranded.
-\newblock In {\em Twenty-Sixth AAAI Conference on Artificial Intelligence}, 2012.
+\bibitem{CGS18}
+T-H.~Hubert Chan, Arnaud Guerqin, and Mauro Sozio.
+\newblock Fully dynamic k-center clustering.
+\newblock In {\em Proceedings of the 2018 World Wide Web Conference}, 2018.
 
 \end{thebibliography}

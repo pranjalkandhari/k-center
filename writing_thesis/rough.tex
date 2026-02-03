@@ -1,0 +1,24 @@
+\begin{abstract}
+The $k$-center problem on a graph is an optimization problem where, given $n$ nodes, the goal is to select $k$ centers such that the maximum distance between any node and its nearest center is minimized. It has applications in facility location, clustering, and network design.
+
+In this thesis, we present efficient algorithms for the $k$-center problem on sparse dynamic graphs undergoing node updates, that is, nodes can be added to or deleted from the graph together with their incident edges.
+We also implement and compare these algorithms. The $k$-center problem on graphs aims to find $k$ nodes, called \emph{centers}, such that the maximum shortest-path distance from any non-center node to its nearest center is minimized. Moreover, obtaining a $(2-\varepsilon)$-approximation for the $k$-center problem is NP-hard for any $\varepsilon > 0$.
+
+We present the following contributions:
+\begin{itemize}
+    \item A deterministic $2$-approximate incremental algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}.
+    \item A deterministic $2$-approximate decremental algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}, as well as a faster variant with improved update time \texttt{FILL\_TIME\_COMPLEXITY}.
+    \item A deterministic fully dynamic algorithm with update time \texttt{FILL\_TIME\_COMPLEXITY}.
+\end{itemize}
+
+Also, as a basis for these dynamic algorithms, three static algorithms are used:
+\begin{itemize}
+    \item a maximal distance-$r$ independent set algorithm,
+    \item Gonzalez’s algorithm, and
+    \item an $\alpha$-approximate version of Gonzalez’s algorithm.
+\end{itemize}
+
+To compare the algorithms, we conducted experimental evaluations on a set of road networks with an average degree of $2.15$, and the results were visualized. For the dynamic setting, the considered graphs have sizes $\{1, 2, \ldots, n-1, n\}$, where $n$ denotes the size of the original road network. The results demonstrate trade-offs between solution quality and efficiency, and suitable algorithms for different scenarios are discussed. The road network data is used solely to obtain sparse graphs; the spatial information of the graphs is not used by any of the algorithms.
+
+
+\end{abstract}

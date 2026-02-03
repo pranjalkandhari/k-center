@@ -1,5 +1,8 @@
 """Utilities for loading run output data for analysis and plotting."""
 
+K_VALUE = None
+K_VALUE = 200
+
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -20,10 +23,15 @@ def load_results(csv_path: Path = OUTPUT_CSV, *, skip_bad_rows: bool = True) -> 
 
 
 def average_metric_per_file_at_max_size(
-    df: pd.DataFrame, metric_col: str, *, dynamic_setting: str | None = None
+    df: pd.DataFrame, metric_col: str, *, dynamic_setting: str | None = None, k_value: int | None = None,
 ) -> pd.DataFrame:
     """For each file, use its max size on x-axis and average metric across that file on y-axis."""
     df = df.copy()
+
+    if k_value is not None:
+        df["k"] = pd.to_numeric(df["k"], errors="coerce")
+        df = df[df["k"] == k_value]
+
     if dynamic_setting is not None:
         df = df[df["dynamic_setting"] == dynamic_setting]
 
@@ -79,11 +87,13 @@ if __name__ == "__main__":
     ]
     for setting in ("incremental_setting", "decremental_setting"):
         for metric_col, y_label, stem in metrics:
-            avg = average_metric_per_file_at_max_size(df, metric_col, dynamic_setting=setting)
+            avg = average_metric_per_file_at_max_size(df, metric_col, dynamic_setting=setting, k_value=K_VALUE)
             if avg.empty:
                 print(f"No data for setting '{setting}' and metric '{metric_col}', skipping.")
                 continue
             filename = f"{metric_col}_vs_size_max_per_file_{setting}.png"
+            if K_VALUE is not None:
+                filename = f"{metric_col}_vs_size_max_per_file_{setting}_K_{K_VALUE}.png"
             output_file = plot_metric_vs_size(
                 avg,
                 y_col=metric_col,

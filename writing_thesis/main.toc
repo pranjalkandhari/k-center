@@ -3,18 +3,5 @@
 \thispagestyle {intro}
 \contentsline {section}{Abstract}{i}{section*.1}%
 \contentsline {section}{\numberline {1}Introduction}{1}{section.0.1}%
-\contentsline {section}{\numberline {2}Related Work}{5}{section.0.2}%
-\contentsline {section}{\numberline {3}Preliminaries}{6}{section.0.3}%
-\contentsline {section}{\numberline {4}Algorithm \& Implementation}{6}{section.0.4}%
-\contentsline {subsection}{\numberline {4.1}Simple Generic Algorithm}{6}{subsection.0.4.1}%
-\contentsline {subsection}{\numberline {4.2}Refined Generic Algorithm}{7}{subsection.0.4.2}%
-\contentsline {subsection}{\numberline {4.3}Implementation}{7}{subsection.0.4.3}%
-\contentsline {section}{\numberline {5}Experimental Evaluation}{7}{section.0.5}%
-\contentsline {subsection}{\numberline {5.1}Experimental Setup}{7}{subsection.0.5.1}%
-\contentsline {subsection}{\numberline {5.2}Data and Hardware}{8}{subsection.0.5.2}%
-\contentsline {subsubsection}{\numberline {5.2.1}Software and Data}{8}{subsubsection.0.5.2.1}%
-\contentsline {subsubsection}{\numberline {5.2.2}Hardware}{8}{subsubsection.0.5.2.2}%
-\contentsline {subsection}{\numberline {5.3}Results}{8}{subsection.0.5.3}%
-\contentsline {section}{\numberline {6}Conclusions and Future Work}{9}{section.0.6}%
-\contentsline {section}{References}{11}{section*.9}%
+\contentsline {section}{References}{3}{section*.4}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

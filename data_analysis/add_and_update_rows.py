@@ -2,7 +2,7 @@ import pandas as pd
 
 # Load CSVs
 df1 = pd.read_csv("../archive/output_old.csv")
-df2 = pd.read_csv("../archive/output.csv")
+df2 = pd.read_csv("../archive/output_to_update.csv")
 
 MERGED_FILE = "../archive/merged.csv"
 

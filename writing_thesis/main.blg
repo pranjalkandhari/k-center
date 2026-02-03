@@ -1,51 +1,48 @@
 This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-The style file: abbrvurl.bst
-Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
-Reallocated global_strs (elt_size=200001) to 20 items from 10.
-Reallocated glb_str_end (elt_size=4) to 20 items from 10.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: bibliography.bib
-You've used 18 entries,
-            2943 wiz_defined-function locations,
-            736 strings with 8569 characters,
-and the built_in function-call counts, 9182 in all, are:
-= -- 958
-> -- 320
-< -- 12
-+ -- 116
-- -- 98
-* -- 442
-:= -- 1266
-add.period$ -- 62
-call.type$ -- 18
-change.case$ -- 102
+The style file: unsrt.bst
+Database file #1: references.bib
+Warning--empty journal in Tho05
+You've used 6 entries,
+            1791 wiz_defined-function locations,
+            479 strings with 4407 characters,
+and the built_in function-call counts, 968 in all, are:
+= -- 69
+> -- 49
+< -- 0
++ -- 19
+- -- 13
+* -- 38
+:= -- 173
+add.period$ -- 18
+call.type$ -- 6
+change.case$ -- 6
 chr.to.int$ -- 0
-cite$ -- 18
-duplicate$ -- 323
-empty$ -- 906
-format.name$ -- 98
-if$ -- 2424
+cite$ -- 7
+duplicate$ -- 56
+empty$ -- 107
+format.name$ -- 13
+if$ -- 212
 int.to.chr$ -- 0
-int.to.str$ -- 18
-missing$ -- 18
-newline$ -- 94
-num.names$ -- 38
-pop$ -- 239
+int.to.str$ -- 6
+missing$ -- 6
+newline$ -- 33
+num.names$ -- 6
+pop$ -- 28
 preamble$ -- 1
-purify$ -- 84
+purify$ -- 0
 quote$ -- 0
-skip$ -- 619
+skip$ -- 20
 stack$ -- 0
-substring$ -- 409
-swap$ -- 113
-text.length$ -- 14
+substring$ -- 0
+swap$ -- 7
+text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 72
-warning$ -- 0
-while$ -- 74
-width$ -- 20
-write$ -- 206
+type$ -- 0
+warning$ -- 1
+while$ -- 6
+width$ -- 7
+write$ -- 61
+(There was 1 warning)
