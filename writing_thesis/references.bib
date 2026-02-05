@@ -1,44 +1,99 @@
 @article{HN79,
-  title   = {Easy and Hard Bottleneck Location Problems},
-  author  = {Hsu, Wen-Lian and Nemhauser, George L.},
+  title = {Easy and hard bottleneck location problems},
   journal = {Discrete Applied Mathematics},
-  year    = {1979},
+  volume = {1},
+  number = {3},
+  pages = {209-215},
+  year = {1979},
+  issn = {0166-218X},
+  doi = {https://doi.org/10.1016/0166-218X(79)90044-1},
+  url = {https://www.sciencedirect.com/science/article/pii/0166218X79900441},
+  author = {Wen-Lian Hsu and George L. Nemhauser},
+  abstract = {We consider a bottleneck location problem on a graph and present an efficient (polynomial time) algorithm for solving it. The problem involve the location of K noxious facilities that are to be placed as far as possilbe from the other facilities, and the objective is to maximize the minimum distance from the noxious facilities to the others. We then show that two other bottleneck (min-max) location problems, finding K-centers and absolute K-centers of a graph appear to be very difficult to solve even for reasonably good approximate solutions.}
 }
 
 
 @article{Gon85,
-  title   = {Clustering to Minimize the Maximum Intercluster Distance},
-  author  = {Gonzalez, Teofilo F.},
+  title = {Clustering to minimize the maximum intercluster distance},
   journal = {Theoretical Computer Science},
-  year    = {1985},
+  volume = {38},
+  pages = {293-306},
+  year = {1985},
+  issn = {0304-3975},
+  doi = {https://doi.org/10.1016/0304-3975(85)90224-5},
+  url = {https://www.sciencedirect.com/science/article/pii/0304397585902245},
+  author = {Teofilo F. Gonzalez},
+  keywords = {Algorithms, clustering, NP-completeness, approximation algorithms, minimizing the maximum intercluster distance},
+  abstract = {The problem of clustering a set of points so as to minimize the maximum intercluster distance is studied. An O(kn) approximation algorithm, where n is the number of points and k is the number of clusters, that guarantees solutions with an objective function value within two times the optimal solution value is presented. This approximation algorithm succeeds as long as the set of points satisfies the triangular inequality. We also show that our approximation algorithm is best possible, with respect to the approximation bound, if P ≠ NP.}
 }
 
 
 @article{HS86,
-  title   = {A Unified Approach to Approximation Algorithms for Bottleneck Problems},
-  author  = {Hochbaum, Dorit S. and Shmoys, David B.},
-  journal = {Journal of the ACM},
-  year    = {1986},
+  author = {Hochbaum, Dorit S. and Shmoys, David B.},
+  title = {A unified approach to approximation algorithms for bottleneck problems},
+  year = {1986},
+  issue_date = {July 1986},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {33},
+  number = {3},
+  issn = {0004-5411},
+  url = {https://doi.org/10.1145/5925.5933},
+  doi = {10.1145/5925.5933},
+  abstract = {In this paper a powerful, and yet simple, technique for devising approximation algorithms for a wide variety of NP-complete problems in routing, location, and communication network design is investigated. Each of the algorithms presented here delivers an approximate solution guaranteed to be within a constant factor of the optimal solution. In addition, for several of these problems we can show that unless P = NP, there does not exist a polynomial-time algorithm that has a better performance guarantee.},
+  journal = {J. ACM},
+  month = may,
+  pages = {533–550},
+  numpages = {18}
 }
+
 
 @inproceedings{CCFM97,
-  title     = {Incremental Clustering and Dynamic Information Retrieval},
-  author    = {Charikar, Moses and Chekuri, Chandra and Feder, Tom{\'a}{\v{s}} and Motwani, Rajeev},
-  booktitle = {Proceedings of the 29th Annual ACM Symposium on Theory of Computing (STOC)},
-  year      = {1997},
+  author = {Charikar, Moses and Chekuri, Chandra and Feder, Tom\'{a}s and Motwani, Rajeev},
+  title = {Incremental clustering and dynamic information retrieval},
+  year = {1997},
+  isbn = {0897918886},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/258533.258657},
+  doi = {10.1145/258533.258657},
+  booktitle = {Proceedings of the Twenty-Ninth Annual ACM Symposium on Theory of Computing},
+  pages = {626–635},
+  numpages = {10},
+  location = {El Paso, Texas, USA},
+  series = {STOC '97}
 }
 
+
 @inproceedings{CGS18,
-  title     = {Fully Dynamic k-Center Clustering},
-  author    = {Chan, T-H. Hubert and Guerqin, Arnaud and Sozio, Mauro},
+  author = {Chan, T-H. Hubert and Guerqin, Arnaud and Sozio, Mauro},
+  title = {Fully Dynamic k-Center Clustering},
+  year = {2018},
+  isbn = {9781450356398},
+  publisher = {International World Wide Web Conferences Steering Committee},
+  address = {Republic and Canton of Geneva, CHE},
+  url = {https://doi.org/10.1145/3178876.3186124},
+  doi = {10.1145/3178876.3186124},
+  abstract = {Static and dynamic clustering algorithms are a fundamental tool in any machine learning library. Most of the efforts in developing dynamic machine learning and data mining algorithms have been focusing on the sliding window model (where at any given point in time only the most recent data items are retained) or more simplistic models. However, in many real-world applications one might need to deal with arbitrary deletions and insertions. For example, one might need to remove data items that are not necessarily the oldest ones, because they have been flagged as containing inappropriate content or due to privacy concerns. Clustering trajectory data might also require to deal with more general update operations. We develop a (2+ε)-approximation algorithm for the k-center clustering problem with "small»» amortized cost under the fully dynamic adversarial model. In such a model, points can be added or removed arbitrarily, provided that the adversary does not have access to the random choices of our algorithm. The amortized cost of our algorithm is poly-logarithmic when the ratio between the maximum and minimum distance between any two points in input is bounded by a polynomial, while k and epsilon are constant. Our theoretical results are complemented with an extensive experimental evaluation on dynamic data from Twitter, Flickr, as well as trajectory data, demonstrating the effectiveness of our approach.},
   booktitle = {Proceedings of the 2018 World Wide Web Conference},
-  year      = {2018},
+  pages = {579–587},
+  numpages = {9},
+  location = {Lyon, France},
+  series = {WWW '18}
 }
+
 
 % Static paper:
 @article{Tho05,
-  title   = {Quick k-Median, k-Center, and Facility Location for Sparse Graphs},
-  author  = {Thorup, Mikkel},
+  author = {Thorup, Mikkel},
+  title = {Quick k-Median, k-Center, and Facility Location for Sparse Graphs},
+  year = {2001},
+  isbn = {3540422870},
+  publisher = {Springer-Verlag},
+  address = {Berlin, Heidelberg},
+  abstract = {Solving an open problem of Jain and Vazirani [FOCS'99], we present \~{O} (n+m) time constant factor approximation algorithms for the k-median, k-center, and facility location problems with assignment costs being shortest path distances in a weighted undirected graph with n nodes and m edges.For all of these location problems, \~{O}(n2) algorithms were already known, but here we are addressing large sparse graphs. An application could be placement of content distributing servers on the Internet. The Internet is large and changes so frequently that an \~{O}(n2) time solution would likely be outdated long before completion.},
   booktitle = {Proceedings of the 28th International Colloquium on Automata, Languages and Programming,},
-  year    = {2005},
+  pages = {249–260},
+  numpages = {12},
+  series = {ICALP '01}
 }
