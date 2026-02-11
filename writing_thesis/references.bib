@@ -10,7 +10,7 @@
   url = {https://www.sciencedirect.com/science/article/pii/0166218X79900441},
   author = {Wen-Lian Hsu and George L. Nemhauser},
   abstract = {We consider a bottleneck location problem on a graph and present an efficient (polynomial time) algorithm for solving it. The problem involve the location of K noxious facilities that are to be placed as far as possilbe from the other facilities, and the objective is to maximize the minimum distance from the noxious facilities to the others. We then show that two other bottleneck (min-max) location problems, finding K-centers and absolute K-centers of a graph appear to be very difficult to solve even for reasonably good approximate solutions.}
-}
+} % Dy
 
 
 @article{Gon85,
@@ -25,7 +25,7 @@
   author = {Teofilo F. Gonzalez},
   keywords = {Algorithms, clustering, NP-completeness, approximation algorithms, minimizing the maximum intercluster distance},
   abstract = {The problem of clustering a set of points so as to minimize the maximum intercluster distance is studied. An O(kn) approximation algorithm, where n is the number of points and k is the number of clusters, that guarantees solutions with an objective function value within two times the optimal solution value is presented. This approximation algorithm succeeds as long as the set of points satisfies the triangular inequality. We also show that our approximation algorithm is best possible, with respect to the approximation bound, if P ≠ NP.}
-}
+} % Dy
 
 
 @article{HS86,
@@ -45,7 +45,7 @@
   month = may,
   pages = {533–550},
   numpages = {18}
-}
+} % Dy
 
 
 @inproceedings{CCFM97,
@@ -62,7 +62,7 @@
   numpages = {10},
   location = {El Paso, Texas, USA},
   series = {STOC '97}
-}
+} % Dy
 
 
 @inproceedings{CGS18,
@@ -80,11 +80,10 @@
   numpages = {9},
   location = {Lyon, France},
   series = {WWW '18}
-}
+} % Dy
 
 
-% Static paper:
-@article{Tho05,
+@inproceedings{Tho05,
   author = {Thorup, Mikkel},
   title = {Quick k-Median, k-Center, and Facility Location for Sparse Graphs},
   year = {2001},
@@ -96,4 +95,231 @@
   pages = {249–260},
   numpages = {12},
   series = {ICALP '01}
+} % St
+
+%============
+@inproceedings{DynamicKCenter,
+author = {Emilio Cruciani and Sebastian Forster and Gramoz Goranci and Yasamin Nazari and Antonis Skarlatos},
+title = {Dynamic algorithms for <italic>k</italic>-center on graphs},
+year = {2024},
+booktitle = {Proceedings of the 2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)},
+chapter = {},
+pages = {3441-3462},
+doi = {10.1137/1.9781611977912.123},
+URL = {https://epubs.siam.org/doi/abs/10.1137/1.9781611977912.123},
+eprint = {https://epubs.siam.org/doi/pdf/10.1137/1.9781611977912.123},
+    abstract = { Abstract In this paper we give the first efficient algorithms for the k-center problem on dynamic graphs undergoing edge updates. In this problem, the goal is to partition the input into k sets by choosing k centers such that the maximum distance from any data point to its closest center is minimized. It is known that it is NP-hard to get a better than 2 approximation for this problem. While in many applications the input may naturally be modeled as a graph, all prior works on k-center problem in dynamic settings are on point sets in arbitrary metric spaces. In this paper, we give a deterministic decremental (2 + ɛ)-approximation algorithm and a randomized incremental (4 + ɛ)-approximation algorithm, both with amortized update time kno(1) for weighted graphs. Moreover, we show a reduction that leads to a fully dynamic (2 + ɛ)-approximation algorithm for the k-center problem, with worst-case update time that is within a factor k of the state-of-the-art upper bound for maintaining (1+ɛ)-approximate single-source distances in graphs. Matching this bound is a natural goalpost because the approximate distances of each vertex to its center can be used to maintain a (2 + ɛ)-approximation of the graph diameter and the fastest known algorithms for such a diameter approximation also rely on maintaining approximate single-source distances. * Supported by the Austrian Science Fund (FWF): P 32863-N. This project has received funding from the European Research Council (ERC) under the European Union's Horizon 2020 research and innovation programme (grant agreement No 947702). }
 }
+
+@inproceedings{StaticKCenter,
+author = {Amir Abboud and Vincent Cohen-Addad and Euiwoong Lee and Pasin Manurangsi},
+year = {2023},
+title = {On the Fine-Grained Complexity of Approximating <italic>k</italic>-Center in Sparse Graphs},
+booktitle = {2023 Symposium on Simplicity in Algorithms (SOSA)},
+chapter = {},
+pages = {145-155},
+doi = {10.1137/1.9781611977585.ch14},
+URL = {https://epubs.siam.org/doi/abs/10.1137/1.9781611977585.ch14},
+eprint = {https://epubs.siam.org/doi/pdf/10.1137/1.9781611977585.ch14},
+    abstract = { We study the fine-grained complexity of the famous k-center problem in the metric induced by a graph with n vertices and m edges. The problem is NP-hard to approximate within a factor strictly better than 2, and several 2-approximation algorithms are known. Two of the most well-known approaches for the 2-approximation are (1) finding a maximal distance-r independent set (where the minimum pairwise distance is greater than r) and (2) Gonzalez's algorithm that iteratively adds the center farthest from the currently chosen centers. For the approach based on distance-r independent sets, Thorup [SIAM J. Comput. '05] already gave a nearly linear time algorithm. While Thorup's algorithm is not complicated, it still requires tools such as an approximate oracle for neighborhood size by Cohen [J. Comput. Syst. Sci. '97]. Our main result is a nearly straightforward algorithm that improves the running time by an O (log n) factor. It results in a (2 + ε)-approximation for k-center in O((m + n log n) log n log(n/ε)) time. For Gonzalez's algorithm [Theor. Comput. Sci. 85], we show that the simple Õ(mk)-time implementation is nearly optimal if we insist on an exact implementation. On the other hand, we show that a (1 + ε)-approximate version of the algorithm is efficiently implementable, leading to a (2 + ε)-approximation algorithm running in time O((m + n log n) log2(n)/ε). We also show that, unlike in the algorithm based on distance-r independent sets, the dependency on 1/ε in the running time is essentially optimal for (1 + ε)-approximate Gonzalez's. }
+}
+
+%===============================================
+
+
+% Additional references for dynamic k-center algorithms
+ 
+@inproceedings{BEFH+23,
+  author    = {MohammadHossein Bateni and Hossein Esfandiari and Hendrik Fichtenberger and Monika Henzinger and Rajesh Jayaram and Vahab Mirrokni and Andreas Wiese},
+  title     = {Optimal Fully Dynamic $k$-Center Clustering for Adaptive and Oblivious Adversaries},
+  booktitle = {Proceedings of the 2023 {ACM-SIAM} Symposium on Discrete Algorithms (SODA)},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2303.11843},
+  url       = {https://arxiv.org/abs/2303.11843},
+  abstract  = {In fully dynamic clustering problems, a clustering of a given data set in a metric space must be maintained while it is modified through insertions and deletions of individual points. The authors present the first algorithm for fully dynamic $k$-center in an arbitrary metric space that maintains a $(2+\epsilon)$-approximation in $O(k\,\mathrm{polylog}(n,\Delta))$ amortised update time and show that this bound is essentially optimal.}
+} % Dy
+
+% References added for perturbation resilience, parameterized approximations, early clustering hardness, and dynamic shortest path primitives
+@article{BHW20,
+  author  = {Balcan, Maria-Florina and Haghtalab, Nika and White, Colin},
+  title   = {k-center Clustering under Perturbation Resilience},
+  journal = {ACM Trans. Algorithms},
+  year    = {2020},
+  volume  = {16},
+  number  = {2},
+  pages   = {22:1--22:39},
+  doi     = {10.1145/3381424}
+} % Dy
+
+@inproceedings{Fel15,
+  author    = {Feldmann, Andreas Emil},
+  title     = {Fixed Parameter Approximations for k-Center Problems in Low Highway Dimension Graphs},
+  booktitle = {42nd International Colloquium on Automata, Languages, and Programming (ICALP)},
+  year      = {2015},
+  pages     = {588--600},
+  doi       = {10.1007/978-3-662-47666-6_47}
+} % Dy
+
+@inproceedings{BFM22,
+  author    = {Bandyapadhyay, Sayan and Friggstad, Zachary and Mousavi, Ramin},
+  title     = {Parameterized Approximation Algorithms for $k$-Center Clustering and Variants},
+  booktitle = {Thirty-Sixth AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2022},
+  pages     = {3895--3903}
+} % Dy
+
+@inproceedings{FG88,
+  author    = {Feder, Tom{\'a}s and Greene, Daniel H.},
+  title     = {Optimal Algorithms for Approximate Clustering},
+  booktitle = {Proceedings of the 20th Annual ACM Symposium on Theory of Computing (STOC)},
+  year      = {1988},
+  pages     = {434--444},
+  doi       = {10.1145/62212.62255}
+} % Dy
+
+@article{Ple80,
+  author  = {Plesn{\'\i}k, Jan},
+  title   = {On the computational complexity of centers locating in a graph},
+  journal = {Aplikace matematiky},
+  year    = {1980},
+  volume  = {25},
+  number  = {6},
+  pages   = {445--452},
+  doi     = {10.21136/AM.1980.103883}
+} % Dy
+
+@article{Coh97,
+  author  = {Cohen, Edith},
+  title   = {Size-estimation framework with applications to transitive closure and reachability},
+  journal = {Journal of Computer and System Sciences},
+  year    = {1997},
+  volume  = {55},
+  number  = {3},
+  pages   = {441--453},
+  doi     = {10.1006/jcss.1997.1534}
+} % St
+
+@inproceedings{BPS21,
+  author    = {Bernstein, Aaron and Probst Gutenberg, Maximilian and Saranurak, Thatchaphol},
+  title     = {Deterministic Decremental SSSP and Approximate Min-Cost Flow in Almost-Linear Time},
+  booktitle = {62nd Annual IEEE Symposium on Foundations of Computer Science (FOCS)},
+  year      = {2021}
+} % Dy
+
+@article{HKN18,
+  author  = {Henzinger, Monika and Krinninger, Sebastian and Nanongkai, Danupon},
+  title   = {Decremental Single-Source Shortest Paths on Undirected Graphs in Near-Linear Total Update Time},
+  journal = {Journal of the ACM},
+  year    = {2018},
+  volume  = {65},
+  number  = {6},
+  pages   = {36:1--36:40},
+  doi     = {10.1145/3218657}
+} % Dy
+
+@inproceedings{Che18,
+  author    = {Chechik, Shiri},
+  title     = {Near-optimal approximate decremental all pairs shortest paths},
+  booktitle = {2018 IEEE 59th Annual Symposium on Foundations of Computer Science (FOCS)},
+  year      = {2018},
+  pages     = {170--181},
+  doi       = {10.1109/FOCS.2018.00025}
+} % Dy
+
+@article{SE81,
+  author  = {Shiloach, Yossi and Even, Shimon},
+  title   = {An on-line edge-deletion problem},
+  journal = {Journal of the ACM},
+  year    = {1981},
+  volume  = {28},
+  number  = {1},
+  pages   = {1--4}
+} % Dy
+
+@article{CPP19,
+  author  = {Ceccarello, Matteo and Pietracaprina, Andrea and Pucci, Geppino},
+  title   = {Solving $k$-center Clustering (with Outliers) in MapReduce and Streaming, almost as Accurately as Sequentially},
+  journal = {Proceedings of the VLDB Endowment},
+  year    = {2019},
+  volume  = {12},
+  number  = {7},
+  pages   = {766--778},
+  doi     = {10.14778/3317315.3317319}
+} % Dy
+
+@inproceedings{CHPS19,
+  author    = {Cohen-Addad, Vincent and Hjuler, Niklas and Parotsidis, Nikos and Saulpic, David and Schwiegelshohn, Chris},
+  title     = {Fully Dynamic Consistent Facility Location},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019},
+  pages     = {3250--3260}
+} % Dy
+
+@inproceedings{GKLX21,
+  author    = {Guo, Xiangyu and Kulkarni, Janardhan and Li, Shi and Xian, Jiayi},
+  title     = {Consistent $k$-Median: Simpler, Better and Robust},
+  booktitle = {The 24th International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  year      = {2021},
+  pages     = {1135--1143}
+} % Dy
+
+@inproceedings{HK20,
+  author    = {Henzinger, Monika and Kale, Sagar},
+  title     = {Fully-Dynamic Coresets},
+  booktitle = {28th Annual European Symposium on Algorithms (ESA)},
+  year      = {2020},
+  pages     = {57:1--57:21},
+  doi       = {10.4230/LIPIcs.ESA.2020.57}
+} % Dy
+
+
+
+
+%==================
+
+@article{Fel19,
+  author  = {Feldmann, Andreas Emil},
+  title   = {Fixed-Parameter Approximations for k-Center Problems in Low Highway Dimension Graphs},
+  journal = {Algorithmica},
+  year    = {2019},
+  volume  = {81},
+  number  = {3},
+  pages   = {1031--1052},
+  doi     = {10.1007/s00453-018-04964-2},
+  abstract = {This journal version extends the ICALP~2015 paper by proving that for any \(\varepsilon > 0\), computing a \((2-\varepsilon)\)-approximation for k-Center is W[2]-hard when parameterised by k, and NP-hard even on graphs whose highway dimension is \(O(\log^2 n)\).  It also describes a fixed-parameter \(3/2\)-approximation that runs in time \(2^{O(k h \log h)}\,n^{O(1)}\) when the input graph has highway dimension h, and gives similar results for weighted k-Center and related problems.  The paper therefore shows that exploiting the highway dimension parameter allows approximation ratios better than~2, while also establishing tight lower bounds under standard complexity assumptions.}
+} %St
+
+@article{KLP19,
+  author  = {Katsikarelis, Ioannis and Lampis, Michael and Paschos, Vangelis Th.},
+  title   = {Structural parameters, tight bounds, and approximation for $(k,r)$-center},
+  journal = {Discrete Applied Mathematics},
+  year    = {2019},
+  volume  = {264},
+  pages   = {90--117},
+  doi     = {10.1016/j.dam.2018.11.002},
+  abstract = {The $(k,r)$-center problem asks for at most k centers in a graph such that all vertices are within distance r of a center.  This paper provides tight algorithmic upper and lower bounds for the problem with respect to several structural parameters, including clique-width, vertex cover, feedback vertex set and tree-depth.  The authors give fixed-parameter tractable algorithms parameterised by clique-width and treewidth, prove W[1]-hardness for parameters such as vertex cover and feedback vertex set, and derive ETH- and SETH-based lower bounds.  They also design parameterised approximation schemes that, for any \(\varepsilon > 0\), compute near-optimal solutions in time \(2^{O((k+\mathrm{cw})\log(k+\mathrm{cw}))}\,n^{O(1)}\), thus showing that structural properties of the input graph critically determine the complexity of $(k,r)$-center.}
+} % St
+
+@article{FT87,
+  author  = {Fredman, Michael L. and Tarjan, Robert Endre},
+  title   = {Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms},
+  journal = {Journal of the ACM},
+  year    = {1987},
+  volume  = {34},
+  number  = {3},
+  pages   = {596--615},
+  doi     = {10.1145/28869.28874},
+  abstract = {This seminal paper introduces Fibonacci heaps, a data structure that represents a forest of trees and supports heap operations such as insert, decrease-key, merge and find-min in \(O(1)\) amortised time, with deletion taking \(O(\log n)\).  By providing constant-amortised-time decrease-key and meld operations, Fibonacci heaps enable improved network optimisation algorithms: for example, Dijkstra's algorithm for single-source shortest paths runs in \(O(m + n \log n)\) time when implemented with Fibonacci heaps.  The data structure also leads to faster algorithms for minimum spanning tree problems and other network optimisation tasks.}
+} %St
+
+@article{Wil05,
+  author  = {Williams, Ryan},
+  title   = {A New Algorithm for Optimal 2-Constraint Satisfaction and Its Implications},
+  journal = {Theoretical Computer Science},
+  year    = {2005},
+  volume  = {348},
+  number  = {2--3},
+  pages   = {357--365},
+  doi     = {10.1016/j.tcs.2005.09.023},
+  abstract = {Williams presents an algorithm that counts the number of optimal assignments for general constraint satisfaction problems with at most two variables per constraint (Max-2-CSP and related problems).  By combining matrix multiplication techniques and constraint propagation, he achieves a running time that improves the base of the exponential term beyond the trivial algorithm.  Specifically, the algorithm runs in \(O(m^{32\omega n/3})\) time, where \(\omega < 2.376\) is the exponent for matrix multiplication.  The paper shows how further improvements in algorithms for k-clique or matrix multiplication could yield faster algorithms for 2-CSP, and draws connections between high-dimensional search problems and NP-hard problems.}
+} % St
