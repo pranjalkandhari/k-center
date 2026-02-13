@@ -135,4 +135,9 @@ Ryan Williams.
 \newblock A new algorithm for optimal 2-constraint satisfaction and its implications.
 \newblock {\em Theoretical Computer Science}, 348(2--3):357--365, 2005.
 
+\bibitem{Dijkstra1959}
+Edsger~W. Dijkstra.
+\newblock A note on two problems in connexion with graphs.
+\newblock {\em Numerische Mathematik}, 1:269--271, 1959.
+
 \end{thebibliography}

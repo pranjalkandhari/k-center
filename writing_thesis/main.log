@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  11 FEB 2026 02:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  12 FEB 2026 18:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -936,7 +936,14 @@ Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
 \g__lipsum_par_int=\count372
 \l__lipsum_a_int=\count373
 \l__lipsum_b_int=\count374
- (/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
+ (/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex)) (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count375
+\float@exts=\toks59
+\float@box=\box102
+\@float@everytoks=\toks60
+\@floatcapt=\box103
+)
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
@@ -956,11 +963,11 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count375
+\c@section@level=\count376
 )
 \@linkdim=\dimen337
-\Hy@linkcounter=\count376
-\Hy@pagecounter=\count377
+\Hy@linkcounter=\count377
+\Hy@pagecounter=\count378
  (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -968,7 +975,7 @@ Now handling font encoding PD1 ...
 ) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count378
+\Hy@SavedSpaceFactor=\count379
  (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2024-01-20 v7.01h Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -997,7 +1004,7 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 285.
 ))
-\c@Hy@tempcnt=\count379
+\c@Hy@tempcnt=\count380
  (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
@@ -1007,7 +1014,7 @@ LaTeX Info: Redefining \url on input line 4784.
  (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 )
-\Fld@menulength=\count380
+\Fld@menulength=\count381
 \Field@Width=\dimen339
 \Fld@charsize=\dimen340
 Package hyperref Info: Hyper figures OFF on input line 6063.
@@ -1021,21 +1028,21 @@ Package hyperref Info: PDF/A mode OFF on input line 6093.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count381
-\c@Item=\count382
-\c@Hfootnote=\count383
+\Hy@abspage=\count382
+\c@Item=\count383
+\c@Hfootnote=\count384
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
  (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2024-01-20 v7.01h Hyperref driver for pdfTeX
-\Fld@listcount=\count384
-\c@bookmark@seq@number=\count385
+\Fld@listcount=\count385
+\c@bookmark@seq@number=\count386
 \Hy@SectionHShift=\skip114
 ) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
  (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO)
-\BKM@id=\count386
+\BKM@id=\count387
 )) (/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
 Package cleveref Info: `hyperref' support loaded on input line 2370.
@@ -1062,68 +1069,69 @@ Package: algotemplate/CD_2023_colours
 ) (/usr/share/texlive/texmf-dist/tex/latex/oberdiek/aliascnt.sty
 Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
 )
-\c@statement=\count387
+\c@statement=\count388
 \kn@oldparskip=\skip115
 )
-Package hyperref Info: Option `colorlinks' set `false' on input line 48.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 48.
+Package hyperref Info: Option `colorlinks' set `false' on input line 57.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 57.
  (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-Package scrbase Info: activating english \abstractname on input line 48.
-Package scrbase Info: activating english \partname on input line 48.
-Package scrbase Info: activating english \chaptername on input line 48.
-Package scrbase Info: activating english \appendixname on input line 48.
-Package scrbase Info: activating english \figurename on input line 48.
-Package scrbase Info: activating english \tablename on input line 48.
-Package scrbase Info: activating english \contentsname on input line 48.
-Package scrbase Info: activating english \listfigurename on input line 48.
-Package scrbase Info: activating english \listtablename on input line 48.
-Package scrbase Info: activating english \bibname on input line 48.
-Package scrbase Info: activating english \indexname on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+Package scrbase Info: activating english \abstractname on input line 57.
+Package scrbase Info: activating english \partname on input line 57.
+Package scrbase Info: activating english \chaptername on input line 57.
+Package scrbase Info: activating english \appendixname on input line 57.
+Package scrbase Info: activating english \figurename on input line 57.
+Package scrbase Info: activating english \tablename on input line 57.
+Package scrbase Info: activating english \contentsname on input line 57.
+Package scrbase Info: activating english \listfigurename on input line 57.
+Package scrbase Info: activating english \listtablename on input line 57.
+Package scrbase Info: activating english \bibname on input line 57.
+Package scrbase Info: activating english \indexname on input line 57.
 
 isodate: babel.sty has been loaded
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count388
+\scratchcounter=\count389
 \scratchdimen=\dimen341
-\scratchbox=\box102
-\nofMPsegments=\count389
-\nofMParguments=\count390
-\everyMPshowfont=\toks59
-\MPscratchCnt=\count391
+\scratchbox=\box104
+\nofMPsegments=\count390
+\nofMParguments=\count391
+\everyMPshowfont=\toks61
+\MPscratchCnt=\count392
 \MPscratchDim=\dimen342
-\MPnumerator=\count392
-\makeMPintoPDFobject=\count393
-\everyMPtoPDFconversion=\toks60
+\MPnumerator=\count393
+\makeMPintoPDFobject=\count394
+\everyMPtoPDFconversion=\toks62
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-\c@lstlisting=\count394
+\c@lstlisting=\count395
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 
@@ -1161,40 +1169,40 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package backref Info: ** backref set up for natbib ** on input line 48.
-Package hyperref Info: Link coloring OFF on input line 48.
-LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 48.
+Package backref Info: ** backref set up for natbib ** on input line 57.
+Package hyperref Info: Link coloring OFF on input line 57.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 57.
 (/usr/share/texmf/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 <figures/unisignet.pdf, id=43, 1166.3575pt x 640.3925pt>
 File: figures/unisignet.pdf Graphic file (type pdf)
 <use figures/unisignet.pdf>
-Package pdftex.def Info: figures/unisignet.pdf  used on input line 48.
+Package pdftex.def Info: figures/unisignet.pdf  used on input line 57.
 (pdftex.def)             Requested size: 1166.35466pt x 640.39093pt.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 48.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 57.
  (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 48.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 57.
  (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 48.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 57.
  (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 48.
+(Font)              <12> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 48.
+(Font)              <8> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 48.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
+(Font)              <6> on input line 57.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 57.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
@@ -1206,20 +1214,20 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 48.
+(Font)              <10> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 48.
+(Font)              <7> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 48.
+(Font)              <5> on input line 57.
 
-Overfull \hbox (10.84479pt too wide) in paragraph at lines 48--48
+Overfull \hbox (10.84479pt too wide) in paragraph at lines 57--57
 \OT1/lmr/m/n/10 approximate decre-men-tal al-go-rithm with up-date time $\OML/lmm/m/it/10 O  []$\OT1/lmr/m/n/10 .
  []
 
 <figures/algo_see.pdf, id=59, 381.425pt x 242.9075pt>
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 48.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 57.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
 [1{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/algo_see.pdf>] [2
 
@@ -1233,7 +1241,7 @@ Package cleveref Info: loaded `english' language definitions on input line 2.
 
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 48.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 57.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [3
 
@@ -1243,16 +1251,40 @@ Package pdftex.def Info: figures/algo_see.pdf  used on input line 48.
 ]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 71.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 80.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [1] [2]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 107.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 116.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [3
 
-] [4] (./main.bbl (./main.brf)
+] [4]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 155.
+ (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 166.
+ (/usr/share/texmf/tex/latex/lm/ot1lmtt.fd
+File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+File: figures/algo_see.pdf Graphic file (type pdf)
+<use figures/algo_see.pdf>
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 167.
+(pdftex.def)             Requested size: 60.0pt x 38.20995pt.
+ [5
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rmtt.enc}]
+
+LaTeX Font Warning: Font shape `OT1/lmr/m/scit' undefined
+(Font)              using `OT1/lmr/m/scsl' instead on input line 192.
+
+
+LaTeX Font Warning: Font shape `OT1/lmr/m/scit' undefined
+(Font)              using `OT1/lmr/m/scsl' instead on input line 225.
+
+[6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rmsc.enc}] (./main.bbl (./main.brf)
 \tf@brf=\write5
 \openout5 = `main.brf'.
 
@@ -1260,10 +1292,10 @@ File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
 Package pdftex.def Info: figures/algo_see.pdf  used on input line 87.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [5
+ [7
 
 
-]) [6] (./main.aux
+]) [8] (./main.aux
 Package cleveref Info: loaded `english' language definitions on input line 10.
 Package cleveref Info: loaded `english' language definitions on input line 11.
 )
@@ -1272,21 +1304,21 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: 106C6851E1A504D1F4C325F17DB9E4EB;1448.
+(rerunfilecheck)             Checksum: 07E6168ECD21ADB8D1697CEBC7610A16;1501.
  ) 
 Here is how much of TeX's memory you used:
- 40114 strings out of 474222
- 806696 string characters out of 5748733
+ 40372 strings out of 474222
+ 811234 string characters out of 5748733
  1940975 words of memory out of 5000000
- 61654 multiletter control sequences out of 15000+600000
- 612225 words of font info for 79 fonts, out of 8000000 for 9000
+ 61855 multiletter control sequences out of 15000+600000
+ 632872 words of font info for 91 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 129i,15n,129p,10979b,991s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb>
-Output written on main.pdf (12 pages, 416201 bytes).
+ 129i,22n,129p,10979b,991s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsco10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy5.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb>
+Output written on main.pdf (14 pages, 539288 bytes).
 PDF statistics:
- 322 PDF objects out of 1000 (max. 8388607)
- 252 compressed objects within 3 object streams
- 50 named destinations out of 1000 (max. 500000)
- 207 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 432 PDF objects out of 1000 (max. 8388607)
+ 346 compressed objects within 4 object streams
+ 86 named destinations out of 1000 (max. 500000)
+ 239 words of extra memory for PDF output out of 10000 (max. 10000000)
 

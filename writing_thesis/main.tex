@@ -2,6 +2,15 @@
 
 % for filler text, can be deleted
 \usepackage{lipsum}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\SetKwProg{Fn}{Procedure}{:}{}
+
+
+
 \makeatletter
 \renewcommand{\kn@bibstyle}{unsrt}
 \makeatother
@@ -112,5 +121,111 @@ Recently, Cruciani \emph{et al.} provided the first dynamic algorithms for the $
 Many of the static and dynamic algorithms described above ultimately depend on efficient implementations of shortest-path routines.  Fredman and Tarjan introduced Fibonacci heaps, a data structure supporting insert, decrease-key and meld operations in constant amortised time and deletion in $O(\log n)$ time~\cite{FT87}. By using Fibonacci heaps in Dijkstra’s algorithm, the single-source shortest-path problem on a graph with $n$ vertices and $m$ edges can be solved in $O(m + n\log n)$ time, which is instrumental in accelerating both static and dynamic $k$-center algorithms on graphs.  On the complexity side, Williams developed a novel algorithm for optimal 2-constraint satisfaction that improves the base of the exponential running time and shows that faster algorithms for problems such as $k$-clique or matrix multiplication could lead to improved exponential-time algorithms for constraint satisfaction~\cite{Wil05}. This work highlights broader connections between algorithmic advances for fundamental problems and the fine-grained complexity landscape that underpins lower bounds for $k$-center and related problems.
 
 Despite this progress, existing dynamic graph algorithms assume a fixed vertex set and support only edge updates.  In many applications, however, vertices themselves may be inserted or deleted, causing global changes in graph distances.  To the best of our knowledge, no prior work directly addresses the $k$-center problem on graphs under node updates.  This thesis aims to fill this gap by developing dynamic algorithms for $k$-center that handle vertex insertions and deletions, building on distance-$r$ independent set techniques and dynamic shortest-path approximations.
+
+\clearpage
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+\subsection{Notation and Definitions}
+Let $G = (V, E, w)$ be a weighted undirected graph. We denote by $n = |V|$ the number of vertices and by $m = |E|$ the number of edges. Let $W$ denote the maximum edge weight. Without loss of generality, we assume that the minimum edge weight is $1$. For any two vertices $u, v \in V$, let $d_G(u, v)$ denote the shortest-path distance between $u$ and $v$ in $G$.
+
+\begin{definition}[Distance from a set of nodes]
+\label{def:distance_set}
+For a subset of vertices $S \subseteq V$ and a vertex $v \in V$, we define the distance from $v$ to $S$ as
+\[
+d_G(v, S) = \min_{u \in S} d_G(v, u),
+\]
+that is, the distance from $v$ to its closest vertex in $S$.
+\end{definition}
+
+\begin{definition}[Distance-$\alpha$ Independent Set]
+\label{def:alpha_ind_set}
+Consider an unweighted undirected graph $G = (V, E)$. 
+A \emph{distance-$\alpha$ independent set} $M \subseteq V$ is a set of vertices such that for every pair of distinct vertices $u, v \in M$, it holds that
+\[
+d_G(u,v) > \alpha.
+\]
+In particular, a (standard) independent set is a distance-$1$ independent set.
+\end{definition}
+
+\begin{definition}[\emph{$(\alpha,\beta)$-ruling set}]
+\label{def:aplha_beta_ruling}
+An \emph{$(\alpha,\beta)$-ruling set} is a subset of vertices $M \subseteq V$ satisfying the following two properties:
+\begin{itemize}
+    \item (Separation) For all distinct $u, v \in M$, we have $d_G(u,v) \ge \alpha$.
+    \item (Coverage) For every vertex $v \in V$, it holds that
+    \[
+    d_G(v, M) \le \beta.
+    \]
+\end{itemize}
+A \emph{maximal independent set (MIS)} is a $(2,1)$-ruling set.
+\end{definition}
+
+\subsection{Dijkstra's Algorithm}
+
+We briefly recall Dijkstra’s algorithm \cite{Dijkstra1959}, which is used as a subroutine in all the algorithms implemented in this thesis. The algorithm requires a priority queue data structure that supports three operations: decreasing the key (denoted by \texttt{DecreaseKey}$(k, v)$), finding the minimum key (denoted by \texttt{FindMin}()), and removing the key-value pair with the minimum key (denoted by \texttt{DeleteMin}()). A Fibonacci heap can implement these operations with amortized time complexity $O(1)$ for \texttt{DecreaseKey} and \texttt{FindMin}, and $O(\log n)$ for \texttt{DeleteMin}. But in practice Fibonacci heap is slower than a standard heap so which has time complexity of $O(1)$ for \texttt{FindMin} and $O(\log n)$ for \texttt{DecreaseKey} and \texttt{DeleteMin}.
+
+We use a variant of Dijkstra’s algorithm where an array $d$ of current shortest distances from a given source or set of sources is passed as input, and the algorithm updates the $d$. This helps us to easily find the distance from a set of vertices (see Definition~\ref{def:distance_set}); we can just call Dijkstra’s algorithm for all the vertices in a set. Before the first execution of Dijkstra’s algorithm, we initialize $d[v] \gets \infty$ for all $v \in V$.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V,E,w)$, Starting vertex $v^*$, Array of distances $d$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{\textsc{Dijkstra}$(G, v^*, d)$}{
+    $d_{v^*} \gets 0$\;
+    $Q \gets$ Priority queue with single pair $(v^*, 0)$\;
+
+    \While{$Q$ is not empty}{
+        $(u, d_u) \gets Q.\texttt{FindMin}()$\;
+        $Q.\texttt{DeleteMin}()$\;
+
+        \ForEach{edge $(u,v) \in E$}{
+            \If{$d_v > d_u + w(u,v)$}{
+                $d_v \gets d_u + w(u,v)$\;
+                $Q.\texttt{DecreaseKey}((v,d_v))$\;
+            }
+        }
+    }
+}
+\caption{Dijkstra$(G, v^*, d)$}
+\label{algo:dijkstra_proc}
+\end{algorithm}
+
+
+\subsection{Binary Search}
+Binary search is a classic algorithm for finding a target value within a sorted range. It operates by repeatedly dividing the search interval in half and selecting the subinterval that may contain the solution. In the context of the $k$-center problem, binary search is used to find the minimum radius $r$ such that a distance-$r$ independent set of size at most $k$ exists.
+
+This method assumes access to a decision procedure that, given a candidate radius $r$, determines whether the current algorithm can cover the graph using $k$ or fewer centers with that radius. By applying binary search on $r$, we can efficiently approximate the smallest possible value that still yields a valid solution.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Lower bound $L$, Upper bound $R$, Decision function $\texttt{IsFeasible}(r)$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{\textsc{BinarySearch}$(L, R, \texttt{IsFeasible})$}{
+    $ANSWER \gets -1$\;
+
+    \While{$L < R$}{
+        $M \gets \lfloor (L + R)/2 \rfloor$\;
+
+        \If{$\texttt{IsFeasible}(M)$}{
+            $R \gets M - 1$\;
+            $ANSWER \gets M$\;
+        }
+        \Else{
+            $L \gets M + 1$\;
+        }
+    }
+
+    \Return $ANSWER$\;
+}
+\caption{BinarySearch$(L, R, \texttt{IsFeasible})$}
+\label{algo:binary_search}
+\end{algorithm}
+
+
 
 \end{document}
