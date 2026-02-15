@@ -9,5 +9,11 @@
 \contentsline {subsection}{\numberline {3.1}Notation and Definitions}{5}{subsection.0.3.1}%
 \contentsline {subsection}{\numberline {3.2}Dijkstra's Algorithm}{5}{subsection.0.3.2}%
 \contentsline {subsection}{\numberline {3.3}Binary Search}{6}{subsection.0.3.3}%
-\contentsline {section}{References}{7}{section*.6}%
+\contentsline {section}{\numberline {4}Algorithms and Implementation for Static Graphs}{7}{section.0.4}%
+\contentsline {subsection}{\numberline {4.1}Maximal Distance-$r$ Independent Set (MDRI)}{7}{subsection.0.4.1}%
+\contentsline {subsection}{\numberline {4.2}Gonzalez's Algorithm}{9}{subsection.0.4.2}%
+\contentsline {subsection}{\numberline {4.3}$\alpha $-Approximate Gonzalez’s Algorithm}{10}{subsection.0.4.3}%
+\contentsline {subsection}{\numberline {4.4}Implementation Details}{12}{subsection.0.4.4}%
+\contentsline {subsection}{\numberline {4.5}Data and Hardware}{12}{subsection.0.4.5}%
+\contentsline {section}{References}{15}{section*.14}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

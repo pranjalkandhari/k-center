@@ -129,6 +129,11 @@ Despite this progress, existing dynamic graph algorithms assume a fixed vertex s
 \subsection{Notation and Definitions}
 Let $G = (V, E, w)$ be a weighted undirected graph. We denote by $n = |V|$ the number of vertices and by $m = |E|$ the number of edges. Let $W$ denote the maximum edge weight. Without loss of generality, we assume that the minimum edge weight is $1$. For any two vertices $u, v \in V$, let $d_G(u, v)$ denote the shortest-path distance between $u$ and $v$ in $G$.
 
+For a subset of vertices $S \subseteq V$, the induced subgraph $G[S]$ is defined as the graph whose vertex set is $S$ and whose edge set contains precisely those edges of $E$ with both endpoints in $S$. 
+We refer to $G[S]$ as the subgraph induced by $S$.
+
+For any graph $H$, we denote its vertex set by $V(H)$ and its edge set by $E(H)$.
+
 \begin{definition}[Distance from a set of nodes]
 \label{def:distance_set}
 For a subset of vertices $S \subseteq V$ and a vertex $v \in V$, we define the distance from $v$ to $S$ as
@@ -138,28 +143,28 @@ d_G(v, S) = \min_{u \in S} d_G(v, u),
 that is, the distance from $v$ to its closest vertex in $S$.
 \end{definition}
 
-\begin{definition}[Distance-$\alpha$ Independent Set]
-\label{def:alpha_ind_set}
+\begin{definition}[Distance-$r$ Independent Set]
+\label{def:r_ind_set}
 Consider an unweighted undirected graph $G = (V, E)$. 
-A \emph{distance-$\alpha$ independent set} $M \subseteq V$ is a set of vertices such that for every pair of distinct vertices $u, v \in M$, it holds that
+A \emph{distance-$r$ independent set} $M \subseteq V$ is a set of vertices such that for every pair of distinct vertices $u, v \in M$, it holds that
 \[
-d_G(u,v) > \alpha.
+d_G(u,v) > r.
 \]
 In particular, a (standard) independent set is a distance-$1$ independent set.
 \end{definition}
 
-\begin{definition}[\emph{$(\alpha,\beta)$-ruling set}]
-\label{def:aplha_beta_ruling}
-An \emph{$(\alpha,\beta)$-ruling set} is a subset of vertices $M \subseteq V$ satisfying the following two properties:
-\begin{itemize}
-    \item (Separation) For all distinct $u, v \in M$, we have $d_G(u,v) \ge \alpha$.
-    \item (Coverage) For every vertex $v \in V$, it holds that
-    \[
-    d_G(v, M) \le \beta.
-    \]
-\end{itemize}
-A \emph{maximal independent set (MIS)} is a $(2,1)$-ruling set.
-\end{definition}
+% \begin{definition}[\emph{$(\alpha,\beta)$-ruling set}]
+% \label{def:aplha_beta_ruling}
+% An \emph{$(\alpha,\beta)$-ruling set} is a subset of vertices $M \subseteq V$ satisfying the following two properties:
+% \begin{itemize}
+%     \item (Separation) For all distinct $u, v \in M$, we have $d_G(u,v) \ge \alpha$.
+%     \item (Coverage) For every vertex $v \in V$, it holds that
+%     \[
+%     d_G(v, M) \le \beta.
+%     \]
+% \end{itemize}
+% A \emph{maximal independent set (MIS)} is a $(2,1)$-ruling set.
+% \end{definition}
 
 \subsection{Dijkstra's Algorithm}
 
@@ -173,7 +178,7 @@ We use a variant of Dijkstra’s algorithm where an array $d$ of current shortes
 \BlankLine
 
 \SetKwProg{Proc}{procedure}{}{end procedure}
-\Proc{\textsc{Dijkstra}$(G, v^*, d)$}{
+\Proc{Dijkstra$(G, v^*, d)$}{
     $d_{v^*} \gets 0$\;
     $Q \gets$ Priority queue with single pair $(v^*, 0)$\;
 
@@ -195,7 +200,7 @@ We use a variant of Dijkstra’s algorithm where an array $d$ of current shortes
 
 
 \subsection{Binary Search}
-Binary search is a classic algorithm for finding a target value within a sorted range. It operates by repeatedly dividing the search interval in half and selecting the subinterval that may contain the solution. In the context of the $k$-center problem, binary search is used to find the minimum radius $r$ such that a distance-$r$ independent set of size at most $k$ exists.
+Binary search is a classic algorithm for finding a target value within a sorted range. It operates by repeatedly dividing the search interval in half and selecting the subinterval that may contain the solution. In the context of the $k$-center problem, binary search is used to find the minimum radius $r$ such that a distance-$r$ independent set of size at most $k$ exists. 
 
 This method assumes access to a decision procedure that, given a candidate radius $r$, determines whether the current algorithm can cover the graph using $k$ or fewer centers with that radius. By applying binary search on $r$, we can efficiently approximate the smallest possible value that still yields a valid solution.
 
@@ -205,7 +210,7 @@ This method assumes access to a decision procedure that, given a candidate radiu
 \BlankLine
 
 \SetKwProg{Proc}{procedure}{}{end procedure}
-\Proc{\textsc{BinarySearch}$(L, R, \texttt{IsFeasible})$}{
+\Proc{BinarySearch$(L, R, \texttt{IsFeasible})$}{
     $ANSWER \gets -1$\;
 
     \While{$L < R$}{
@@ -227,5 +232,352 @@ This method assumes access to a decision procedure that, given a candidate radiu
 \end{algorithm}
 
 
+\clearpage
+\section{Algorithms and Implementation for Static Graphs}
+\label{sec:static_algorithms}
+We implemented the following three algorithms for approximating the $k$-center problem in sparse graphs. Each algorithm was evaluated under two different initialization strategies:
+
+\begin{enumerate}
+	\item \textbf{Random Start:} The basic version, as described in~\cite{StaticKCenter}, where the starting node is chosen uniformly at random.
+	
+	\item \textbf{Heuristic Start:} A modified version where the starting node is selected based on a heuristic. Specifically, Dijkstra's algorithm is run from three randomly chosen nodes, and the node with the smallest maximum distance to all other nodes is selected. This node is likely to be more centrally located, possibly making it a better candidate for the initial center compared to a purely random choice. The procedure is formalized in Algorithm~\ref{algo:find_good_start} below.
+\end{enumerate}
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$}
+\KwResult{A good starting node with small max-distance to all others}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{FindGoodStartingNode$(G)$}{
+    $dijkstra\_tries \gets 3$\;
+    $starting\_node \gets 0$\;
+    $min\_max\_distance \gets \infty$\;
+
+    \While{$dijkstra\_tries > 0$}{
+        $v \gets$ Random node from $V$\;
+        $d \gets$ array of size $|V|$ initialized to $\infty$\;
+        Dijkstra$(G, v, d)$\;
+        $max\_dist \gets \max\limits_{u \in V} d[u]$\;
+
+        \If{$max\_dist < min\_max\_distance$}{
+            $min\_max\_distance \gets max\_dist$\;
+            $starting\_node \gets v$\;
+        }
+
+        $dijkstra\_tries \gets dijkstra\_tries - 1$\;
+    }
+
+    \Return $starting\_node$\;
+}
+\caption{Find Good Starting Node}
+\label{algo:find_good_start}
+\end{algorithm}
+
+\subsection{Maximal Distance-\texorpdfstring{$r$}{r} Independent Set (MDRI)}
+This algorithm is based on computing a distance-$r$ independent set, where the value of $r$ is found using binary search. A set is considered distance-$r$ independent if all pairs of nodes in the set are more than distance $r$ apart. A set is considered a maximal distance-$r$ independent set if no additional node can be added without violating the distance-$r$ independence property.
+
+By definition, if we consider a maximal distance-$r$ independent set as our set of $k$ centers, we can ensure that the maximum distance from any node to its nearest center is at most $r$ (since maximality ensures that no node is at a distance greater than $r$ from the set). Therefore, the goal is to find the largest feasible value of $r$ such that the corresponding maximal distance-$r$ independent set has size at most $k$. This can be achieved using binary search (see Algorithm~\ref{algo:binary_search}).
+
+The following algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ independent set is based on the method described in~\cite{StaticKCenter}.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$, target distance $r$}
+\KwResult{A maximal distance-$r$ independent set $S$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{$r$-IndSet$(G, r)$}{
+    $S \gets \emptyset$ \tcp{Distance-$r$ Independent Set}
+    $T \gets V$ \tcp{Candidate Set}
+    $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
+
+    \While{$T$ is not empty}{
+        $v \gets$ Random element from $T$\;
+        $T \gets T \setminus \{v\}$\;
+
+        \If{$d_v > r$}{
+            $S \gets S \cup \{v\}$ \tcp{Include $v$ in the independent set}
+            Dijkstra$(G, v, d)$\;
+        }
+    }
+
+    \Return $S$\;
+}
+\caption{Maximal Distance-$r$ Independent Set Algorithm}
+\label{algo:mdri}
+\end{algorithm}
+
+The MDRI approach was also implemented using a heuristic starting point, described in Algorithm~\ref{algo:find_good_start}. The corresponding algorithm~\ref{algo:mdri_heuristic} is presented below.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$, target distance $r$}
+\KwResult{A maximal distance-$r$ independent set $S$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{$r$-IndSetHueristic$(G, r)$}{
+    $S \gets \emptyset$ \tcp{Distance-$r$ Independent Set}
+    $T \gets V$ \tcp{Candidate Set}
+    $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
+
+    $v \gets$ FindGoodStartingNode$(G)$\;
+    $T \gets T \setminus \{v\}$\;
+    $S \gets S \cup \{v\}$ \tcp{Include $v$ in the independent set}
+    Dijkstra$(G, v, d)$\;
+
+    \While{$T$ is not empty}{
+        $v \gets$ Random element from $T$\;
+        $T \gets T \setminus \{v\}$\;
+
+        \If{$d_v > r$}{
+            $S \gets S \cup \{v\}$ \tcp{Include $v$ in the independent set}
+            Dijkstra$(G, v, d)$\;
+        }
+    }
+
+    \Return $S$\;
+}
+\caption{Maximal Distance-$r$ Independent Set Algorithm with heuristic starting point}
+\label{algo:mdri_heuristic}
+\end{algorithm}
+
+The maximal distance-$r$ independent set algorithm (see Algorithm~4) runs in time $$\mathcal{O}(n \log^2 n + m \log n),$$ as shown by~\cite{StaticKCenter}. Hence, the total time to find the $k$-centers using binary search is $$\mathcal{O}((m + n \log n) \log n \log(n / \varepsilon)),$$ for a $(2+\epsilon)-approximation$ of the $k$-center problem, where $\epsilon > 0$.
+
+Note that this complexity analysis assumes that the \texttt{DecreaseKey} operation in Dijkstra's algorithm runs in $\mathcal{O}(1)$ time, which holds when using a Fibonacci heap. However, since standard binary heaps are often faster in practice, we used a standard heap implementation. This adds a $\log n$ factor to our time complexity, matching the complexity given by~\cite{Tho05}. 
+
+Despite this, our algorithm is simpler to implement and is likely to be faster in practice due to its simplicity—although we did not implement the algorithm from~\cite{Tho05}, so this cannot be confirmed with certainty.
+
+\subsection{Gonzalez's Algorithm}
+This is a classic 2-approximation algorithm for the $k$-center problem. It starts from an initial center and iteratively selects the node that is farthest from the current set of centers. This greedy approach ensures that the selected centers are well spread out, leading to a worst-case 2-approximation as shown in~\cite{StaticKCenter}. The procedure is detailed is algorithm~\ref{algo:gonzalez}.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$}
+\KwResult{$k$ centers set $S$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{GonzalezAlgorithm$(G, k)$}{
+    $S \gets \emptyset$ \tcp{$k$-centers set}
+    $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
+    $v \gets$ Random node from $G$\;
+
+    \While{$|S| < k$}{
+        $S \gets S \cup \{v\}$\;
+        $maxDistance \gets -1$\;
+        $furthestNode \gets -1$\;
+
+        \ForEach{$u \in V$}{
+            \If{$d[v] > maxDistance$}{
+                $maxDistance \gets d[u]$\;
+                $furthestNode \gets u$\;
+            }
+        }
+
+        $v \gets$ $furthestNode$\;
+    }
+
+    \Return $S$\;
+}
+\caption{Gonzalez's Algorithm}
+\label{algo:gonzalez}
+\end{algorithm}
+
+The Gonzalez's Algorithm was also implemented using a heuristic starting point, which is computed by the \textsc{FindGoodStartingNode} method described in Algorithm~\ref{algo:find_good_start}. The corresponding algorithm~\ref{algo:gonzalez_heuristic} is presented below.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$}
+\KwResult{$k$ centers set $S$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{GonzalezAlgorithmHueristic$(G, k)$}{
+    $S \gets \emptyset$ \tcp{$k$-centers set}
+    $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
+    $v \gets$ FindGoodStartingNode$(G)$\;
+
+    \While{$|S| < k$}{
+        $S \gets S \cup \{v\}$\;
+        $maxDistance \gets -1$\;
+        $furthestNode \gets -1$\;
+
+        \ForEach{$u \in V$}{
+            \If{$d[v] > maxDistance$}{
+                $maxDistance \gets d[u]$\;
+                $furthestNode \gets u$\;
+            }
+        }
+
+        $v \gets$ $furthestNode$\;
+    }
+
+    \Return $S$\;
+}
+\caption{Gonzalez's Algorithm with heuristic starting point}
+\label{algo:gonzalez_heuristic}
+\end{algorithm}
+
+Gonzalez's algorithm involves running Dijkstra's algorithm $k$ times. Hence, the best theoretical time complexity is $$\mathcal{O}((m + n \log n)k),$$ when using a Fibonacci heap. In our implementation, which uses a standard binary heap, the time complexity becomes $$\mathcal{O}((m \log n)k).$$
+
+
+\subsection{\texorpdfstring{$\alpha$}{alpha}-Approximate Gonzalez’s Algorithm}
+This variant of Gonzalez’s algorithm relaxes the requirement to pick the exact farthest node in each iteration. Instead, it selects a node whose distance is within a factor of $\alpha$ of the maximum. This approximation leads to a faster implementation and offers a $(2 \cdot \alpha)$-approximation as shown by~\cite{StaticKCenter}. The trade-off is a small loss in accuracy in exchange for improved runtime. 
+
+To implement the $\alpha$-Approximate Gonzalez's Algorithm, vertices are grouped into buckets according to their distances as mentioned in~\cite{StaticKCenter}; specifically, the $b$-th bucket contains all vertices with distances up to $\alpha^b$, where $\alpha = 1 + 0.5\varepsilon$ is the chosen approximation factor. It is important to maintain all nodes in their correct buckets. Additionally, the algorithm must select a random node from the non-empty bucket with the highest index.
+
+Since the implementation was done in C++, the following considerations are specific to the language:
+
+\begin{itemize}
+	\item \textbf{Why \texttt{unordered\_set} was not used:}
+		Although \texttt{unordered\_set} provides average-case $\mathcal{O}(1)$ time complexity for insertion and deletion, it does not support random access.To select a random element, it would be necessary to iterate through the set until the desired index is reached, resulting in $\mathcal{O}(n)$ time in the worst case. This would increase the overall time complexity.
+	
+	\item \textbf{Why \texttt{set} was not used:}
+		The \texttt{set} data structure keeps elements in sorted order and allows efficient searching. However, both insertion and deletion operations require $\mathcal{O}(\log n)$ time. This would introduce additional overhead.
+\end{itemize}
+
+Hence, a more efficient solution was used for managing buckets. Each bucket stores a \texttt{vector} of nodes, and a global register is maintained that maps every node to its location in the form (bucket index, position within the bucket).
+
+\begin{itemize}
+	\item \textbf{Adding a node:} To add a node to a bucket, \texttt{vector.push\_back()} is used, which operates in $\mathcal{O}(1)$ time.
+	
+	\item \textbf{Removing a specific node:} The node’s bucket and its position are retrieved from the global register. The node is removed in $\mathcal{O}(1)$ time by:
+	\begin{itemize}
+		\item Swapping the node with the last element in the vector.
+		\item Calling \texttt{vector.pop\_back()} to remove the last element.
+	\end{itemize}
+	This approach is valid because the order of elements in a bucket is not important, as selection is done uniformly at random.
+	
+	\item \textbf{Removing a random node:} A node is selected using a uniform random distribution and removed using the same constant-time strategy as above. This also works in $\mathcal{O}(1)$ time.
+\end{itemize}
+
+All these operations—adding, removing a specific node, and removing a random node—work in $\mathcal{O}(1)$ time.
+
+Additionally, to maintain the buckets while running Dijkstra's algorithm, a modified version called \textit{Augmented Dijkstra}, as described in~\cite{StaticKCenter}, was implemented. The algorithm~\ref{algo:augmented_dijkstra} is presented below.
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$ with weights in $(1, D]$, starting vertex $v^*$, array of distances $d$, sets $H_1, \dots, H_B$ of bucketed vertices}
+\KwIn{Approximation factor $\alpha > 1$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{AugmentedDijkstra$(G, v^*, d, H_1, \dots, H_B)$}{
+    $d_{v^*} \gets 0$\;
+    $Q \gets$ Priority queue with single pair $(v^*, 0)$\;
+
+    \While{$Q$ is not empty}{
+        $(u, d_u) \gets Q.\texttt{FindMin}()$\;
+        $Q.\texttt{DeleteMin}()$\;
+
+        \ForEach{edge $(u, v) \in E$}{
+            \If{$d_v > d_u + w(u, v)$}{
+                $H_{\lfloor \log_{\alpha}(d_v) \rfloor} \gets H_{\lfloor \log_{\alpha}(d_v) \rfloor} \setminus \{v\}$ \tcp{Remove $v$ from its old bucket}
+                $d_v \gets d_u + w(u, v)$\;
+                $H_{\lfloor \log_{\alpha}(d_v) \rfloor} \gets H_{\lfloor \log_{\alpha}(d_v) \rfloor} \cup \{v\}$ \tcp{Add $v$ to the new bucket}
+                $Q.\texttt{DecreaseKey}((v, d_v))$\;
+            }
+        }
+    }
+}
+\caption{Augmented Dijkstra’s Algorithm}
+\label{algo:augmented_dijkstra}
+\end{algorithm}
+
+We describe the $\alpha$-Approximate Gonzalez's Algorithm as given in~\cite{StaticKCenter} in algorithm~\ref{algo:alpha_gonzalez}.
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$ with weights in $(1, D]$}
+\KwIn{Approximation factor $\alpha = 1 + 0.5\varepsilon$ for $\varepsilon > 0$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{Gonzalez$_\alpha$$(G)$}{
+    $R \gets nW$, $B \gets \lceil \log_{\alpha} R \rceil$\;
+    $S \gets \emptyset$ \tcp{Solution Set}
+    $H_1, \dots, H_{B-1} \gets \emptyset$, $H_B \gets V$ \tcp{Bucketized Vertices}
+    $d \gets$ array of size $n$ with all values $\infty$\;
+    $b_{\max} \gets B$\;
+
+    \While{$|S| < k$}{
+        \While{$H_{b_{\max}} = \emptyset$}{
+            $b_{\max} \gets b_{\max} - 1$\;
+        }
+
+        $v \gets$ Random element from $H_{b_{\max}}$\;
+        $S \gets S \cup \{v\}$ \tcp{Include $v$ in the solution}
+        $H_{b_{\max}} \gets H_{b_{\max}} \setminus \{v\}$\;
+        AugmentedDijkstra$(G, v, d, H_1, \dots, H_B)$\;
+    }
+
+    \Return $S$\;
+}
+\caption{$\alpha$-Approximate Gonzalez’s Algorithm}
+\label{algo:alpha_gonzalez}
+\end{algorithm}
+
+We also implement the $\alpha$-Approximate Gonzalez's Algorithm with the heuristic starting point (see Algorithm~\ref{algo:alpha_gonzalez_heuristic}).
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$ with weights in $(1, D]$}
+\KwIn{Approximation factor $\alpha = 1 + 0.5\varepsilon$ for $\varepsilon > 0$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{Gonzalez$_\alpha$HUERISTIC$(G)$}{
+    $R \gets nW$, $B \gets \lceil \log_{\alpha} R \rceil$\;
+    $S \gets \emptyset$ \tcp{Solution Set}
+    $H_1, \dots, H_{B-1} \gets \emptyset$, $H_B \gets V$ \tcp{Bucketized Vertices}
+    $d \gets$ array of size $n$ with all values $\infty$\;
+    $b_{\max} \gets B$\;
+    $firstPoint \gets \textbf{true}$\;
+
+    \While{$|S| < k$}{
+        \While{$H_{b_{\max}} = \emptyset$}{
+            $b_{\max} \gets b_{\max} - 1$\;
+        }
+
+        \If{firstPoint}{
+            $v \gets$ FindGoodStartingNode$(G)$\;
+            $firstPoint \gets \textbf{false}$\;
+        }
+        \Else{
+            $v \gets$ Random element from $H_{b_{\max}}$\;
+        }
+
+        $S \gets S \cup \{v\}$ \tcp{Include $v$ in the solution}
+        $H_{b_{\max}} \gets H_{b_{\max}} \setminus \{v\}$\;
+        AugmentedDijkstra$(G, v, d, H_1, \dots, H_B)$\;
+    }
+
+    \Return $S$\;
+}
+\caption{\texorpdfstring{$\alpha$}{alpha}-Approximate Gonzalez’s Algorithm with heuristic starting point}
+\label{algo:alpha_gonzalez_heuristic}
+\end{algorithm}
+
+The $\alpha$-Approximate Gonzalez's Algorithm has a time complexity of $\mathcal{O}((n \log^2 n + m \log n) \log(nD) / \varepsilon)$ for a $(2 + \varepsilon)$-approximation of the $k$-center problem, as given in~\cite{StaticKCenter}, where $\varepsilon > 0$ and $D$ is the maximum distance (edge weight) in the graph. Additionally, since we use a standard heap instead of a Fibonacci heap, an extra $\log n$ factor is incurred in practice.
+
+\subsection{Implementation Details}
+
+The algorithms were implemented in C++, with an emphasis on performance and scalability to large graphs. The implementation uses the STL \texttt{priority\_queue} for Dijkstra’s algorithm. For fast graph input and output, adjacency lists were used along with efficient parsing utilities.
+
+To avoid recomputing distances from scratch during center selection, distance arrays were reused and updated incrementally. Special care was taken to avoid unnecessary heap operations by lazily updating distance values in the priority queue.
+
+Graph instances were read from preprocessed input files representing real-world road networks with low average degree (around 2.15). All experiments were run on a Linux-based system with a modern CPU and sufficient RAM.
+
+Also, for implementing the visualizations Leaflet-JS library and a flask application was used.
+
+\subsection{Data and Hardware}
+\label{sub:Data and Hardware}
+
+The experiments were conducted on road network graphs take from Open Street Maps, with an average degree of approximately $2.15$.
+
+The computations were performed on a machine equipped with an \textbf{AMD Ryzen 7 3700X} 8-Core Processor with a base clock speed of \textbf{3.6\,GHz}, and \textbf{125\,GiB} of RAM.
 
 \end{document}
