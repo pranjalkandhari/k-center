@@ -80,7 +80,7 @@ In this work, we build upon efficient static $k$-center algorithms for sparse gr
 \subsection{Our Contribution}
 \label{subsec: Our Contribution}
 
-Below, we present and experimentally evaluate two contributions of this thesis. Here, $|E|$ denotes the set of edges, $|V|$ denotes the set of vertices, and $W$ denotes the maximum edge weight in $E$. An incremental algorithm allows new nodes to be added together with their incident edges, whereas a decremental algorithm allows nodes to be removed along with their incident edges. We also study the fully dynamic setting, where nodes may be both inserted and deleted within the same problem instance.
+We present and experimentally evaluate two contributions of this thesis. Here, $|E|$ denotes the set of edges, $|V|$ denotes the set of vertices, and $W$ denotes the maximum edge weight in $E$. An incremental algorithm allows new nodes to be added together with their incident edges, whereas a decremental algorithm allows nodes to be removed along with their incident edges. We also study the fully dynamic setting, where nodes may be both inserted and deleted within the same problem instance.
 
 We first consider the incremental setting, where nodes are added together with some incident edges.
 
@@ -235,12 +235,13 @@ This method assumes access to a decision procedure that, given a candidate radiu
 \clearpage
 \section{Algorithms and Implementation for Static Graphs}
 \label{sec:static_algorithms}
+This section focuses on algorithms for the $k$-center problem on static graphs, which serve as the foundation for the dynamic graph algorithms developed later.
 We implemented the following three algorithms for approximating the $k$-center problem in sparse graphs. Each algorithm was evaluated under two different initialization strategies:
 
 \begin{enumerate}
 	\item \textbf{Random Start:} The basic version, as described in~\cite{StaticKCenter}, where the starting node is chosen uniformly at random.
 	
-	\item \textbf{Heuristic Start:} A modified version where the starting node is selected based on a heuristic. Specifically, Dijkstra's algorithm is run from three randomly chosen nodes, and the node with the smallest maximum distance to all other nodes is selected. This node is likely to be more centrally located, possibly making it a better candidate for the initial center compared to a purely random choice. The procedure is formalized in Algorithm~\ref{algo:find_good_start} below.
+	\item \textbf{Heuristic Start:} A modified version where the starting node is selected based on a heuristic. Specifically, Dijkstra's algorithm is run from three randomly chosen nodes, and the node with the smallest maximum distance to all other nodes is selected. This node is likely to be more centrally located, possibly making it a better candidate for the initial center compared to a purely random choice. The procedure is formalized in Algorithm~\ref{algo:find_good_start}.
 \end{enumerate}
 
 \begin{algorithm}[ht]
@@ -282,6 +283,11 @@ By definition, if we consider a maximal distance-$r$ independent set as our set 
 
 The following algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ independent set is based on the method described in~\cite{StaticKCenter}.
 
+The main idea behind computing a maximal distance-$r$ independent set is as follows. 
+We begin by adding an arbitrary node to the set and running Dijkstra’s algorithm (see Algorithm~\ref{algo:dijkstra_proc}) from the current set. Then, we consider another node (chosen arbitrarily) and check whether its distance to the set is at least $r$. If its distance is less than $r$, it is skipped; otherwise, it is added to the set, and Dijkstra’s algorithm is executed again from the updated set.
+
+The algorithm continues until every node is either contained in the set or has distance less than $r$ from some node in the set.
+
 \begin{algorithm}[ht]
 \DontPrintSemicolon
 \KwData{Weighted graph $G = (V, E, w)$, target distance $r$}
@@ -310,7 +316,7 @@ The following algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ ind
 \label{algo:mdri}
 \end{algorithm}
 
-The MDRI approach was also implemented using a heuristic starting point, described in Algorithm~\ref{algo:find_good_start}. The corresponding algorithm~\ref{algo:mdri_heuristic} is presented below.
+The MDRI approach was also implemented using a heuristic starting point, described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in algorithm~\ref{algo:mdri_heuristic}.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -347,7 +353,9 @@ The MDRI approach was also implemented using a heuristic starting point, describ
 
 The maximal distance-$r$ independent set algorithm (see Algorithm~4) runs in time $$\mathcal{O}(n \log^2 n + m \log n),$$ as shown by~\cite{StaticKCenter}. Hence, the total time to find the $k$-centers using binary search is $$\mathcal{O}((m + n \log n) \log n \log(n / \varepsilon)),$$ for a $(2+\epsilon)-approximation$ of the $k$-center problem, where $\epsilon > 0$.
 
-Note that this complexity analysis assumes that the \texttt{DecreaseKey} operation in Dijkstra's algorithm runs in $\mathcal{O}(1)$ time, which holds when using a Fibonacci heap. However, since standard binary heaps are often faster in practice, we used a standard heap implementation. This adds a $\log n$ factor to our time complexity, matching the complexity given by~\cite{Tho05}. 
+This time complexity is based on the the fact (see Lemma 2.1 in ~\cite{StaticKCenter}) that the expected number of times we call Dijkstra is O(log(n)).
+
+Note that this complexity analysis assumes that the \texttt{DecreaseKey} operation in Dijkstra's algorithm runs in $\mathcal{O}(1)$ time, which holds when using a Fibonacci heap. However, since standard binary heaps are often faster in practice, we used a standard heap implementation. This adds a $\log n$ factor to our time complexity, matching the complexity given by~\cite{Tho05}.
 
 Despite this, our algorithm is simpler to implement and is likely to be faster in practice due to its simplicity—although we did not implement the algorithm from~\cite{Tho05}, so this cannot be confirmed with certainty.
 
@@ -387,7 +395,7 @@ This is a classic 2-approximation algorithm for the $k$-center problem. It start
 \label{algo:gonzalez}
 \end{algorithm}
 
-The Gonzalez's Algorithm was also implemented using a heuristic starting point, which is computed by the \textsc{FindGoodStartingNode} method described in Algorithm~\ref{algo:find_good_start}. The corresponding algorithm~\ref{algo:gonzalez_heuristic} is presented below.
+The Gonzalez's Algorithm was also implemented using a heuristic starting point, which is computed by the \textsc{FindGoodStartingNode} method described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in algorithm~\ref{algo:gonzalez_heuristic}.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -457,7 +465,7 @@ Hence, a more efficient solution was used for managing buckets. Each bucket stor
 
 All these operations—adding, removing a specific node, and removing a random node—work in $\mathcal{O}(1)$ time.
 
-Additionally, to maintain the buckets while running Dijkstra's algorithm, a modified version called \textit{Augmented Dijkstra}, as described in~\cite{StaticKCenter}, was implemented. The algorithm~\ref{algo:augmented_dijkstra} is presented below.
+Additionally, to maintain the buckets while running Dijkstra's algorithm, a modified version called \textit{Augmented Dijkstra}, as described in~\cite{StaticKCenter}, was implemented. Algorithm~\ref{algo:augmented_dijkstra} presents the procedure.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -579,5 +587,33 @@ Also, for implementing the visualizations Leaflet-JS library and a flask applica
 The experiments were conducted on road network graphs take from Open Street Maps, with an average degree of approximately $2.15$.
 
 The computations were performed on a machine equipped with an \textbf{AMD Ryzen 7 3700X} 8-Core Processor with a base clock speed of \textbf{3.6\,GHz}, and \textbf{125\,GiB} of RAM.
+
+
+
+\clearpage
+\section{Algorithms for Dynamic Graphs}
+\label{sec:algos_dynamic_graphs}
+
+This section focuses on algorithms for the $k$-center problem on dynamic graphs undergoing node updates. There are three variants of this problem:
+
+\begin{enumerate}
+    \item \textbf{Incremental updates:} New nodes can be added to the graph, but no nodes can be deleted within the same instance.
+    \item \textbf{Decremental updates:} Existing nodes can be deleted from the graph, but no new nodes can be added within the same instance.
+    \item \textbf{Fully dynamic updates:} Nodes can both be added and deleted within the same instance.
+\end{enumerate}
+
+\subsection{Incremental Algorithm}
+In this setting, a node is added in the graph in each update. This new node can have multiple incident edges, which connect to other existing nodes in the graph.
+
+The dynamic incremental algorithm we propose is based on the maximal distance-$r$ independent set algorithm (Algorithm~\ref{algo:mdri}), also called MDRI algorithm, which works on static graphs. In the static version, the $k$-centers are determined by applying a binary search (Algorithm~\ref{algo:binary_search}) to identify the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$ \cite{StaticKCenter}. The \textsc{IsFeasible} function returns \texttt{true} if the size of the set is at most $k$, and \texttt{false} otherwise.
+
+For the dynamic version, we do not perform a new binary search to determine the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$. 
+Instead, we maintain the distance-$r$ independent set for all values
+\[
+r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}.
+\]
+Here, $W$ denotes the maximum possible edge weight that can be added to the graph, and $n$ denotes the maximum number of nodes that can be inserted into the graph.
+
+To maintain all the set once a new node is added, we run the Dijkstra's algorithm (Algorithm~\ref{algo:dijkstra_proc})
 
 \end{document}
