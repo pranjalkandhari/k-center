@@ -536,6 +536,13 @@ INPUT ./figures/algo_see.pdf
 INPUT ./figures/algo_see.pdf
 INPUT ./figures/algo_see.pdf
 INPUT ./figures/algo_see.pdf
+INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmcsco10.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmcsc10.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmcsc10.tfm
+INPUT ./figures/algo_see.pdf
+INPUT ./figures/algo_see.pdf
+INPUT ./figures/algo_see.pdf
+INPUT ./figures/algo_see.pdf
 INPUT ./main.bbl
 INPUT ./main.bbl
 INPUT main.bbl
@@ -555,6 +562,7 @@ INPUT ./main.brf
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmbx7.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb
+INPUT /usr/share/texmf/fonts/type1/public/lm/lmcsco10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmex10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb
@@ -564,6 +572,7 @@ INPUT /usr/share/texmf/fonts/type1/public/lm/lmr10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmr5.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmr7.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmri10.pfb
+INPUT /usr/share/texmf/fonts/type1/public/lm/lmss10.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmss12.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmss17.pfb
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb

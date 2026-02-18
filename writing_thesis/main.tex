@@ -11,6 +11,7 @@
 
 
 
+
 \makeatletter
 \renewcommand{\kn@bibstyle}{unsrt}
 \makeatother
@@ -85,7 +86,7 @@ We present and experimentally evaluate two contributions of this thesis. Here, $
 We first consider the incremental setting, where nodes are added together with some incident edges.
 
 \begin{theorem}[Incremental Algorithm]
-    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,\log_{1+\varepsilon} W \right)$. Moreover, with a preprocessing time of $O(\log_{1+\varepsilon} W)$.
+    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon} W \right)$.
     \label{theo:theorem1}
 \end{theorem}
 
@@ -614,6 +615,109 @@ r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \
 \]
 Here, $W$ denotes the maximum possible edge weight that can be added to the graph, and $n$ denotes the maximum number of nodes that can be inserted into the graph.
 
-To maintain all the set once a new node is added, we run the Dijkstra's algorithm (Algorithm~\ref{algo:dijkstra_proc})
+To maintain all sets when a new node is added, we run Dijkstra’s algorithm (Algorithm~\ref{algo:dijkstra_proc}) once from the new node. Then, for each value of $r$, we check whether the new node is at distance greater than $r$ from the corresponding set. If it is within distance $r$ of that set, we do not add it to the set. This guarantees that all sets are maximal, i.e., each is a maximal distance-$r$ independent set.
+
+Since each set is maximal for all 
+$r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}$, 
+choosing any such set as the set of centers (not necessarily of size $k$) guarantees that the maximum distance from any non-center node to the set of centers is at most $2r$ (see Definition~\ref{def:distance_set})~\ref{sec:static_algorithms}.
+Therefore, we select the smallest value of $r$ for which the corresponding set contains at most $k$ nodes. 
+Moreover, unlike in the static version, we do not need to perform a separate binary search, as the best feasible set can be determined during the update after inserting the new node.
+
+Unlike the binary search approach, the precision in choosing $r$ does not extend arbitrarily. 
+We can determine the minimum feasible value of $r$ only within a factor of $1+\varepsilon$ of the optimal value. 
+Hence, the resulting algorithm achieves a $(2+\varepsilon)$-approximation, where $\varepsilon > 0$ is a parameter.
+
+Algorithm~\ref{algo:dynamic_mdri_with_new_node} describes the pseudocode of the update procedure when a new node is inserted. 
+The algorithm takes the following arguments:
+
+\begin{itemize}
+    \item $G$: the updated graph (with the new node inserted),
+    \item $k$: the number of centers,
+    \item $\varepsilon$: a positive parameter,
+    \item $new$: the index of the newly inserted node,
+    \item $r_{\max}$: the maximum possible value of $r$ (i.e., $nW$),
+    \item $M$: a map that stores the set of nodes corresponding to each 
+    $r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}$.
+\end{itemize}
+
+
+\begin{algorithm}[ht]
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{\textsc{DynamicMDRIWithNewNode}$(G, k, \varepsilon, new, r_{\max}, M)$}{
+    $d \gets$ array of size $|V|$ with all values $\infty$\;
+    Dijkstra$(G,new,d)$ \tcp{Distances from the new node}
+
+    $C \gets \emptyset$ \tcp{Current best set of centers}
+    $r \gets 1$\;
+    $bestSize \gets 0$\;
+    $selectedR \gets 0$\;
+
+    \While{$r \le r_{\max}$}{
+
+        \If{$r \notin \text{keys}(M)$}{
+            $M[r] \gets \{\}$\;
+        }
+        $S \gets M[r]$ \tcp{MDRI set for radius $r$}
+
+        \If{$|S| = 0$}{
+            $S \gets \emptyset$\;
+            $S \gets S \cup \{\textsc{RandomNode}(V)\}$\;
+        }
+
+        $currentR \gets r$\;
+        $r \gets r \cdot (1+\varepsilon)$\;
+
+        \If{$|S| \le k$}{
+            $toInsert \gets \textbf{true}$\;
+            \tcp{Check whether the new node is within distance $r$ of the set $S$}
+            \ForEach{$u \in S$}{
+                \If{$d[u] \le r$}{
+                    $toInsert \gets \textbf{false}$\;
+                    \textbf{break}\;
+                }
+            }
+            \If{$toInsert$}{
+                $S \gets S \cup \{new\}$\;
+            }
+        }
+
+        $M[currentR] \gets S$\;
+
+        \If{$|S| \le k$}{
+            \If{$|S| > bestSize$}{
+                $C \gets S$\;
+                $bestSize \gets |S|$\;
+                $selectedR \gets currentR$\;
+            }
+        }
+    }
+
+    \Return $C$\;
+}
+\caption{Dynamic MDRI update after inserting a new node}
+\label{algo:dynamic_mdri_with_new_node}
+\end{algorithm}
+
+\subsubsection{Time complexity}
+This algorithm does not require preprocessing if the initial graph contains only one node. 
+If the initial graph contains more than one node, the preprocessing time is equivalent 
+to running $\log_{1+\varepsilon}(nW)$ instances of the static MDRI algorithm (Algorithm~\ref{algo:mdri}), that is,
+\[
+\mathcal{O}\!\left((n \log^2 n + m \log n)\,\log_{1+\varepsilon}(nW)\right).
+\]
+Here, $n$ denotes the maximum possible number of nodes in the graph, 
+and $W$ denotes the maximum possible edge weight.
+
+The time complexity of a single update consists of the time required to run one instance of the single-source shortest path algorithm (i.e., Dijkstra’s algorithm in our case), plus $k \cdot \log_{1+\varepsilon}(nW)$. 
+The second term arises from updating all $\log_{1+\varepsilon}(nW)$ sets whose size is at most $k$. 
+We do not need to consider sets of size greater than $k$, since in the incremental algorithm the size of a set never decreases. 
+Therefore, any set that has already exceeded size $k$ remains infeasible.
+
+Thus, the total update time for Algorithm~\ref{algo:dynamic_mdri_with_new_node} is
+\[
+\mathcal{O}\!\left( |E| + |V|\log |V| + k \log_{1+\varepsilon} W \right).
+\]
+
+This completes the proof of Theorem~\ref{theo:theorem1}.
 
 \end{document}
