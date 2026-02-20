@@ -39,8 +39,16 @@ In this thesis, we present efficient algorithms for the $k$-center problem on sp
 We also implement and compare these algorithms. The $k$-center problem on graphs aims to find $k$ nodes, called \emph{centers}, such that the maximum shortest-path distance from any non-center node to its nearest center is minimized. Moreover, obtaining a $(2-\varepsilon)$-approximation for the $k$-center problem is NP-hard in any metric space, for any $\varepsilon > 0$.
 
 We present the following contributions:
-(i) A deterministic $2$-approximate incremental algorithm with update time $O\!\left( (n + m\log n)\,\log_{1+\varepsilon} W \right)$. Here, $W$ denotes the maximum edge weight.
-(ii) A deterministic $2$-approximate decremental algorithm with update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon} W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. As well as a faster variant with improved update time $O(\log_{1+\varepsilon} W)$.
+(i) A deterministic $2$-approximate incremental algorithm with update time
+\[
+O\!\left( (n + m\log n)\,\log_{1+\varepsilon/2} W \right).
+\]
+Here, $W$ denotes the maximum edge weight.
+(ii) A deterministic $2$-approximate decremental algorithm with update time 
+\[
+O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} W \right).
+\]
+Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. As well as a faster variant with improved update time $O(\log_{1+\varepsilon/2} W)$.
 (iii) A deterministic fully dynamic algorithm.
 
 Also, as a basis for these dynamic algorithms, three static algorithms are used:
@@ -86,14 +94,14 @@ We present and experimentally evaluate two contributions of this thesis. Here, $
 We first consider the incremental setting, where nodes are added together with some incident edges.
 
 \begin{theorem}[Incremental Algorithm]
-    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon} W \right)$.
+    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} W \right)$.
     \label{theo:theorem1}
 \end{theorem}
 
 We next consider the decremental setting, where nodes are deleted together with their incident edges.
 
 \begin{theorem}[Decremental Algorithm]
-    Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon} W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. Moreover, the algorithm has a preprocessing time of $O\!\left( (|E| + |V|\log |V|)\, \log |V| \, \log_{1+\varepsilon} W \right)$.
+    Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center.
 
     \label{theo:theorem2}
 \end{theorem}
@@ -352,7 +360,8 @@ The MDRI approach was also implemented using a heuristic starting point, describ
 \label{algo:mdri_heuristic}
 \end{algorithm}
 
-The maximal distance-$r$ independent set algorithm (see Algorithm~4) runs in time $$\mathcal{O}(n \log^2 n + m \log n),$$ as shown by~\cite{StaticKCenter}. Hence, the total time to find the $k$-centers using binary search is $$\mathcal{O}((m + n \log n) \log n \log(n / \varepsilon)),$$ for a $(2+\epsilon)-approximation$ of the $k$-center problem, where $\epsilon > 0$.
+\subsubsection{Time complexity}
+The maximal distance-$r$ independent set algorithm (see Algorithm~4) runs in time $$\mathcal{O}(n \log^2 n + m \log n),$$ as shown by~\cite{StaticKCenter}. Hence, the total time to find the $k$-centers using binary search is $$\mathcal{O}((m + n \log n) \log n \log(n / \varepsilon)),$$ for a $(2+\varepsilon)-approximation$ of the $k$-center problem, where $\varepsilon > 0$.
 
 This time complexity is based on the the fact (see Lemma 2.1 in ~\cite{StaticKCenter}) that the expected number of times we call Dijkstra is O(log(n)).
 
@@ -431,6 +440,7 @@ The Gonzalez's Algorithm was also implemented using a heuristic starting point, 
 \label{algo:gonzalez_heuristic}
 \end{algorithm}
 
+\subsubsection{Time complexity}
 Gonzalez's algorithm involves running Dijkstra's algorithm $k$ times. Hence, the best theoretical time complexity is $$\mathcal{O}((m + n \log n)k),$$ when using a Fibonacci heap. In our implementation, which uses a standard binary heap, the time complexity becomes $$\mathcal{O}((m \log n)k).$$
 
 
@@ -570,6 +580,7 @@ We also implement the $\alpha$-Approximate Gonzalez's Algorithm with the heurist
 \label{algo:alpha_gonzalez_heuristic}
 \end{algorithm}
 
+\subsubsection{Time complexity}
 The $\alpha$-Approximate Gonzalez's Algorithm has a time complexity of $\mathcal{O}((n \log^2 n + m \log n) \log(nD) / \varepsilon)$ for a $(2 + \varepsilon)$-approximation of the $k$-center problem, as given in~\cite{StaticKCenter}, where $\varepsilon > 0$ and $D$ is the maximum distance (edge weight) in the graph. Additionally, since we use a standard heap instead of a Fibonacci heap, an extra $\log n$ factor is incurred in practice.
 
 \subsection{Implementation Details}
@@ -603,6 +614,27 @@ This section focuses on algorithms for the $k$-center problem on dynamic graphs 
     \item \textbf{Fully dynamic updates:} Nodes can both be added and deleted within the same instance.
 \end{enumerate}
 
+\begin{lemma}[$(2+\varepsilon)$-Approximation in Dynamic Graphs]
+If maximal distance-$r$ independent sets are maintained for all 
+for all
+\[
+r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \}
+\]
+then a $(2+\varepsilon)$-approximation for the $k$-center problem can be obtained by selecting the smallest value of $r$ for which the corresponding set contains at most $k$ nodes.
+\label{lem:approx_dynamic}
+\end{lemma}
+
+Proof for Lemma~\ref{lem:approx_dynamic} is trivial since each set is maximal for all 
+\[
+r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \}
+\] 
+choosing any such set as the set of centers (not necessarily of size $k$) guarantees that the maximum distance from any non-center node to the set of centers is at most $2r$ (see Definition~\ref{def:distance_set})~\cite{StaticKCenter}.
+Therefore, we select the smallest value of $r$ for which the corresponding set contains at most $k$ nodes.
+
+Unlike the binary search approach, the precision in choosing $r$ does not extend arbitrarily.
+We can determine the minimum feasible value of $r$ only within a factor of $1+\varepsilon$ of the optimal value. 
+Hence, the resulting algorithm achieves a $(2+\varepsilon)$-approximation, where $\varepsilon > 0$ is a parameter.
+
 \subsection{Incremental Algorithm}
 In this setting, a node is added in the graph in each update. This new node can have multiple incident edges, which connect to other existing nodes in the graph.
 
@@ -611,21 +643,13 @@ The dynamic incremental algorithm we propose is based on the maximal distance-$r
 For the dynamic version, we do not perform a new binary search to determine the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$. 
 Instead, we maintain the distance-$r$ independent set for all values
 \[
-r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}.
+r \in \left\{ (1+\varepsilon/2)^i \;\middle|\; (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \right\}.
 \]
-Here, $W$ denotes the maximum possible edge weight that can be added to the graph, and $n$ denotes the maximum number of nodes that can be inserted into the graph.
+Here, $W$ denotes the maximum possible edge weight that can be added to the graph, and $n$ denotes the maximum number of nodes that can be inserted into the graph. Since by maintaining these sets a $(2+\varepsilon)$-approximation for the $k$-center problem can be obtained by selecting the smallest value of $r$ for which the corresponding set contains at most $k$ nodes (see Lemma~\ref{lem:approx_dynamic}).
 
 To maintain all sets when a new node is added, we run Dijkstra’s algorithm (Algorithm~\ref{algo:dijkstra_proc}) once from the new node. Then, for each value of $r$, we check whether the new node is at distance greater than $r$ from the corresponding set. If it is within distance $r$ of that set, we do not add it to the set. This guarantees that all sets are maximal, i.e., each is a maximal distance-$r$ independent set.
-
-Since each set is maximal for all 
-$r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}$, 
-choosing any such set as the set of centers (not necessarily of size $k$) guarantees that the maximum distance from any non-center node to the set of centers is at most $2r$ (see Definition~\ref{def:distance_set})~\ref{sec:static_algorithms}.
-Therefore, we select the smallest value of $r$ for which the corresponding set contains at most $k$ nodes. 
+ 
 Moreover, unlike in the static version, we do not need to perform a separate binary search, as the best feasible set can be determined during the update after inserting the new node.
-
-Unlike the binary search approach, the precision in choosing $r$ does not extend arbitrarily. 
-We can determine the minimum feasible value of $r$ only within a factor of $1+\varepsilon$ of the optimal value. 
-Hence, the resulting algorithm achieves a $(2+\varepsilon)$-approximation, where $\varepsilon > 0$ is a parameter.
 
 Algorithm~\ref{algo:dynamic_mdri_with_new_node} describes the pseudocode of the update procedure when a new node is inserted. 
 The algorithm takes the following arguments:
@@ -637,13 +661,15 @@ The algorithm takes the following arguments:
     \item $new$: the index of the newly inserted node,
     \item $r_{\max}$: the maximum possible value of $r$ (i.e., $nW$),
     \item $M$: a map that stores the set of nodes corresponding to each 
-    $r \in \left\{ (1+\varepsilon)^i \;\middle|\; (1+\varepsilon)^i \le nW,\; i \in \mathbb{N}_0 \right\}$.
+\[
+r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \}
+\]
 \end{itemize}
 
 
 \begin{algorithm}[ht]
 \SetKwProg{Proc}{procedure}{}{end procedure}
-\Proc{\textsc{DynamicMDRIWithNewNode}$(G, k, \varepsilon, new, r_{\max}, M)$}{
+\Proc{DynamicMDRIWithNewNode$(G, k, \varepsilon, new, r_{\max}, M)$}{
     $d \gets$ array of size $|V|$ with all values $\infty$\;
     Dijkstra$(G,new,d)$ \tcp{Distances from the new node}
 
@@ -665,7 +691,7 @@ The algorithm takes the following arguments:
         }
 
         $currentR \gets r$\;
-        $r \gets r \cdot (1+\varepsilon)$\;
+        $r \gets r \cdot (1+\varepsilon/2)$\;
 
         \If{$|S| \le k$}{
             $toInsert \gets \textbf{true}$\;
@@ -701,23 +727,302 @@ The algorithm takes the following arguments:
 \subsubsection{Time complexity}
 This algorithm does not require preprocessing if the initial graph contains only one node. 
 If the initial graph contains more than one node, the preprocessing time is equivalent 
-to running $\log_{1+\varepsilon}(nW)$ instances of the static MDRI algorithm (Algorithm~\ref{algo:mdri}), that is,
-\[
-\mathcal{O}\!\left((n \log^2 n + m \log n)\,\log_{1+\varepsilon}(nW)\right).
-\]
-Here, $n$ denotes the maximum possible number of nodes in the graph, 
-and $W$ denotes the maximum possible edge weight.
+to running $\log_{1+\varepsilon/2}(nW)$ instances of the static MDRI algorithm (Algorithm~\ref{algo:mdri}).
 
-The time complexity of a single update consists of the time required to run one instance of the single-source shortest path algorithm (i.e., Dijkstra’s algorithm in our case), plus $k \cdot \log_{1+\varepsilon}(nW)$. 
-The second term arises from updating all $\log_{1+\varepsilon}(nW)$ sets whose size is at most $k$. 
+The time complexity of a single update consists of the time required to run one instance of the single-source shortest path algorithm (i.e., Dijkstra’s algorithm in our case), plus $k \cdot \log_{1+\varepsilon/2}(nW)$. 
+The second term arises from updating all $\log_{1+\varepsilon/2}(nW)$ sets whose size is at most $k$. 
 We do not need to consider sets of size greater than $k$, since in the incremental algorithm the size of a set never decreases. 
 Therefore, any set that has already exceeded size $k$ remains infeasible.
 
 Thus, the total update time for Algorithm~\ref{algo:dynamic_mdri_with_new_node} is
-\[
-\mathcal{O}\!\left( |E| + |V|\log |V| + k \log_{1+\varepsilon} W \right).
-\]
+$\mathcal{O}\!\left( |E| + |V|\log |V| + k \log_{1+\varepsilon/2} W \right).$
 
 This completes the proof of Theorem~\ref{theo:theorem1}.
+
+\clearpage
+\subsection{Decremental Algorithms}
+In this setting, a node along with its incident edges is removed from the graph in each update.
+
+\begin{observation}[Distances from $k$-centers after deletion of a node]
+In our setting, upon the deletion of a node, the optimal value of the $k$-center problem may either increase or decrease. 
+It may increase because certain shortest paths can become longer, thereby increasing the maximum distance to a center. 
+Conversely, it may decrease since the deleted node no longer needs to be covered, reducing the number of nodes that must be served by the $k$ centers.
+
+A decremental algorithm is proposed in~\cite{DynamicKCenter}; however, it cannot be applied in our setting, as the authors consider edge updates. 
+In the edge-deletion model, the optimal value of the $k$-center problem can only increase, and their algorithm relies on this monotonicity property. 
+Therefore, we cannot directly use the algorithm presented in~\cite{DynamicKCenter}.
+\label{obs:decremental_observation}
+\end{observation}
+
+As in the incremental setting, our approach is based on the maximal distance-$r$ independent set (MDRI) algorithm (Algorithm~\ref{algo:mdri}). However, unlike in the incremental version, where we exploit the constructive nature of the static MDRI algorithm, applying the same idea in the decremental setting is not straightforward, as any node may be removed from the graph.
+
+The idea remains to apply Lemma~\ref{lem:approx_dynamic} in order to obtain a $(2+\varepsilon)$-approximation for the $k$-center problem. 
+To this end, we maintain distance-$r$ independent sets for
+\[
+r \in \left\{ (1+\varepsilon/2)^i \;\middle|\; (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \right\},
+\]
+and select the smallest value of $r$ for which the corresponding set contains at most $k$ nodes.
+
+To maintain all distance-$r$ independent sets in the decremental setting, we organize them into clusters. 
+Specifically, for each value of $r$, every node in the corresponding distance-$r$ independent set maintains its own cluster. 
+Let $S$ be a distance-$r$ independent set. 
+If $v \in S$ and $u \notin S$, then $u$ belongs to the cluster of $v$ if and only if $v$ is the closest node to $u$ among all nodes in $S$.
+
+Since we maintain clusters, we do not need to recompute the entire distance-$r$ independent set after a deletion. 
+Instead, it suffices to rerun the MDRI algorithm only for the cluster corresponding to the deleted node.
+
+We show that deleting a node from one cluster does not affect nodes in other clusters.
+
+\begin{proof}
+Consider a distance-$r$ independent set $S$. 
+Suppose there are two distinct clusters with centers $c_1$ and $c_2$. 
+Let $u_1$ and $u_2$ be nodes belonging to the clusters of $c_1$ and $c_2$, respectively, and assume that $u_1$ is deleted.
+
+Since $u_2$ belongs to the cluster of $c_2$, by definition of clustering we have
+\[
+d(c_2,u_2) \le d(c_1,u_2).
+\]
+
+Moreover, if there exists an edge between $u_1$ and $u_2$, then by the triangle inequality,
+\[
+d(c_1,u_2) \le d(c_1,u_1) + w(u_1,u_2),
+\]
+where $w(u_1,u_2)$ denotes the weight of the edge $(u_1,u_2)$. 
+This follows because there exists a path from $c_1$ to $u_2$ that goes through $u_1$, and $d(\cdot,\cdot)$ denotes the shortest-path distance.
+
+After deleting $u_1$, distances between nodes that do not rely on $u_1$ remain unchanged. 
+In particular, the shortest path from $c_2$ to $u_2$ does not depend on $u_1$, since otherwise $u_2$ would not have been assigned to $c_2$ as its closest center.
+
+Therefore, deleting $u_1$ does not cause $u_2$ to switch its closest center from $c_2$ to $c_1$. 
+Hence, the deletion of a node affects only its own cluster and does not impact other clusters.
+\end{proof}
+
+To ensure that only the nodes of the affected cluster are considered, without recreating the graph, we need to redefine the MDRI algorithm and Dijkstra's algorithm with minor modifications.
+
+For the MDRI algorithm we pass the candidate set $T$, the set of uncovered nodes as a parameter. We only pass the nodes of the affected cluster as $T$. In addition, we pass a map $M$ in which each key represents a cluster center and the corresponding value is the set of nodes assigned to that cluster, a map $M_c$ that maps each node to its corresponding center, and a set $S$ that contains the nodes that are already in the distance-$r$ independent set.
+The modified MDRI algorithm, referred to as \textsc{IndSetWithTInitiated}, is described in~\ref{algo:mdri_with_t_initiated}.
+
+We also need to restrict the set of nodes that Dijkstra visits in order to avoid shortest path computations to and through unwanted nodes.
+The new function is called \textsc{RestrictedDijkstra}. 
+\textsc{RestrictedDijkstra} also returns the set of nodes whose distances were updated.
+\textsc{RestrictedDijkstra} is described in~\ref{algo:restricted_dijkstra_proc}.
+
+Using both the Algorithm~\ref{algo:mdri_with_t_initiated} and Algorithm~\ref{algo:restricted_dijkstra_proc} we can describe the $2$-approximation decremental algorithm in Algorithm~\ref{algo:decremental_2_approx_after_deleted_node}. In \textsc{Decremental2ApproxAfterDeletedNode}, $MArr$ is a map that stores a data structure $D$ for each value of $r$, where each $D$ contains a distance-$r$ independent set, a center to nodes map, and a node to center map. The preprocessing phase of the algorithm consists of executing the algorithm once on the full graph.
+
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V,E,w)$, Starting vertex $v^*$, Array of distances $d$, Valid vertices $C$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{RestrictedDijkstra$(G, v^*, d)$}{
+    $d_{v^*} \gets 0$\;
+    $Q \gets$ Priority queue with single pair $(v^*, 0)$\;
+    $U \gets \emptyset$ \tcp*[r]{Set of vertices whose distances are updated}
+    \While{$Q$ is not empty}{
+        $(u, d_u) \gets Q.\texttt{FindMin}()$\;
+        $Q.\texttt{DeleteMin}()$\;
+
+        \ForEach{edge $(u,v) \in E$}{
+            \If{$v \in C$ \textbf{and} $d_v > d_u + w(u,v)$}{ 
+                $d_v \gets d_u + w(u,v)$\;
+                $Q.\texttt{DecreaseKey}((v,d_v))$\;
+                $U \gets U \cup \{v\}$\;
+            }
+        }
+    }
+    \Return $U$\;
+}
+\caption{RestrictedDijkstra$(G, v^*, d, C)$}
+\label{algo:restricted_dijkstra_proc}
+\end{algorithm}
+
+\begin{algorithm}[ht]
+\DontPrintSemicolon
+\KwData{Weighted graph $G = (V, E, w)$, target distance $r$}
+\KwResult{A maximal distance-$r$ independent set $S$}
+\BlankLine
+
+\SetKwProg{Proc}{procedure}{}{end procedure}
+\Proc{$r$-IndSetWithTInitiated$(G, r, T, S, Mc, M)$}{
+    $S \gets \emptyset$ \tcp{Distance-$r$ Independent Set}
+    $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
+
+    \While{$T$ is not empty}{
+        $v \gets$ Random element from $T$\;
+        $T \gets T \setminus \{v\}$\;
+
+        \If{$d_v > r$}{
+            $S \gets S \cup \{v\}$ \tcp{Include $v$ in the independent set}
+            $M[v] \gets$ RestrictedDijkstra$(G, v, d, T)$\;
+        }
+    }
+
+    \Return $S$\;
+}
+\caption{Maximal Distance-$r$ Independent Set Algorithm with T initiated}
+\label{algo:mdri_with_t_initiated}
+\end{algorithm}
+
+\begin{algorithm}[ht]
+\caption{\textsc{Decremental2ApproxAfterDeletedNode}}
+\KwIn{$G, k, \varepsilon, MArr, KCentersMap, r_{\max}, v_{\text{del}}$}
+\label{algo:decremental_2_approx_after_deleted_node}
+\SetKwProg{Proc}{procedure}{}{end procedure}
+
+\Proc{Decremental2ApproxAfterDeletedNode$(G, k, \varepsilon, MArr, KCentersMap, r_{\max}, v_{\text{del}})$}{
+    $K \gets \emptyset$ \tcp{Best set of centers found so far}
+    $r \gets 1$ \;
+    $\textit{maxValidSize} \gets 0$ \;
+
+    \While{$r \le r_{\max}$}{
+        $D \gets MArr[r]$ \tcp{$D$ has fields $\textit{distRIndSet}$, $\textit{centerToNodes}$, $\textit{nodeToCenter}$}
+
+        $D.\textit{distRIndSet} \gets D.\textit{distRIndSet} \setminus \{v_{\text{del}}\}$ \;
+        $c \gets D.\textit{nodeToCenter}[v_{\text{del}}]$ \;
+        $T \gets D.\textit{centerToNodes}[c]$ \tcp{All nodes in the deleted nodes's cluster}
+
+        $T \gets T \setminus \{v_{\text{del}}\}$ \;
+
+        \textsc{Shuffle}$(T)$ \tcp{Randomize processing order}
+
+        \tcp{Restore maximality of the distance-$r$ independent set}
+        \textsc{IndSetWithTInitiated}$(G, r, T, D.\textit{distRIndSet}, D.\textit{nodeToCenter}, D.\textit{centerToNodes})$ \;
+        $D.\textit{centerToNodes}[c] \gets D.\textit{centerToNodes}[c] \setminus \{v_{\text{del}}\}$ \;
+
+        \tcp{Track the largest valid distance-$r$ independent set of size at most $k$}
+        \If{$|D.\textit{distRIndSet}| \le k$ \textbf{and} $|D.\textit{distRIndSet}| > \textit{maxValidSize}$}{
+            $K \gets D.\textit{distRIndSet}$ \;
+            $\textit{maxValidSize} \gets |D.\textit{distRIndSet}|$ \;
+        }
+
+        $r \gets r \cdot (1 + \varepsilon)$ \;
+    }
+    \Return $K$ \;
+}
+\end{algorithm}
+
+\subsubsection{Time complexity}
+Given a weighted, undirected graph $G = (V, E, w)$, the time complexity to update a node deletion in Algorithm~\ref{algo:decremental_2_approx_after_deleted_node} is the same as running the MDRI algorithm for $\log_{1+\varepsilon/2}(nW)$ different values of $r$. However, since we restrict the computation to the affected clusters, the updated time complexity becomes
+
+\[
+O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right).
+\]
+
+Here, $n_{C_{\max}}$ denotes the maximum number of nodes assigned to a single center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes assigned to a single center. Moreover, the algorithm has a preprocessing time of
+
+\[
+O\!\left( (|E| + |V|\log |V|)\, \log |V| \, \log_{1+\varepsilon/2} |E|W \right).
+\]
+
+\subsubsection{Faster Decremental Algorithm}
+We also implement a simplified variant of Algorithm~\ref{algo:decremental_2_approx_after_deleted_node} that does not update the distance-$r$ independent set after a node deletion. For small values of $k$ in the decremental setting, this approach may still yield sufficient solution quality against an oblivious adversary. Since the probability that a deleted node is a center is low, and deletions in well-distributed graphs typically do not significantly alter shortest-path distances, the impact on the solution is often limited. The procedure is described in Algorithm~\ref{algo:decremental_2_approx_after_deleted_node}.
+
+The update time of this algorithm is $O(1)$ per radius value.
+Resulting in a total update time of $\log_{1+\varepsilon/2} (|E|W)$.
+
+The preprocessing time is the same as in Algorithm~\ref{algo:decremental_k_centers_fast}, namely running the MDRI algorithm once on the initial graph. This yields a preprocessing time of
+\[
+O\!\left( (|E| + |V|\log |V|)\, \log |V| \, \log_{1+\varepsilon/2} (|E|W) \right).
+\]
+
+
+\begin{algorithm}[ht]
+\caption{\textsc{DecrementalKCentersFast}}
+\label{algo:decremental_k_centers_fast}
+\SetKwProg{Proc}{procedure}{}{end procedure}
+
+\KwIn{$G_{\text{full}}, G, k, \varepsilon, RDataMap, r_{\max}$}
+\KwOut{Set $K$ of at most $k$ centers}
+
+\Proc{DecrementalKCentersFast$(G_{\text{full}}, G, k, \varepsilon, RDataMap, r_{\max})$}{
+    $v_{\text{del}} \gets |V(G)|$ \tcp{Index of the deleted node}
+    $K \gets \emptyset$ \tcp{Best set of centers found so far}
+    $r \gets 1$ \;
+    $\textit{maxValidSize} \gets 0$ \;
+
+    \While{$r < r_{\max}$}{
+        \eIf{$r \notin RDataMap$}{
+             \tcp{Initialize data for this radius}
+        }{
+            \tcp{Reuse existing data for radius $r$}
+        }
+
+        $D \gets RDataMap[r]$ \tcp{$D$ contains $\textit{distRIndSet}$}
+
+        \tcp{Remove the deleted node from the distance-$r$ independent set}
+        $D.\textit{distRIndSet} \gets D.\textit{distRIndSet} \setminus \{v_{\text{del}}\}$ \;
+
+        \tcp{Track the largest valid set of size at most $k$}
+        \If{$|D.\textit{distRIndSet}| \le k$ \textbf{and} $|D.\textit{distRIndSet}| > \textit{maxValidSize}$}{
+            $K \gets D.\textit{distRIndSet}$ \;
+            $\textit{maxValidSize} \gets |D.\textit{distRIndSet}|$ \;
+        }
+
+        $r \gets r \cdot (1 + \varepsilon)$ \;
+    }
+    \Return $K$ \;
+}
+\end{algorithm}
+
+\clearpage
+\subsection{Fully Dynamic Algorithms}
+In this setting, both incremental and decremental updates can occur within a single problem instance. That is,
+
+(i) Incremental update: a node is added to the graph in an update. This new node may have multiple incident edges connecting it to existing nodes in the graph.
+
+\noindent OR
+
+(ii) Decremental update: a node, together with its incident edges, is removed from the graph in an update.
+
+We use the $2$-approximation algorithm provided in~\cite{DynamicKCenter} for this version. 
+The pseudocode of the algorithm is given in~\ref{algo:fully_dynamic_k_center}. 
+In the algorithm, $D$ denotes a dynamic $(1+\varepsilon)$-single-source shortest path algorithm. 
+However, in our implementation, we replace this dynamic data structure with static shortest path algorithms, namely Dijkstra's algorithm and Breadth-First Search.
+
+\begin{algorithm}[ht]
+\caption{Fully dynamic $2(1+\varepsilon)$-approximation k-center}
+\label{algo:fully_dynamic_k_center}
+\SetKwProg{Fn}{Function}{}{end}
+
+\Fn{SimulateGonzalez$(\mathcal{D}, s, k)$}{
+    $C \gets \emptyset$\;
+
+    \For{$i = 1, \ldots, k$}{
+        $c_i \gets x \in \arg\max_{v \in V} \delta_{G'}(s, v)$
+        \tcp*[r]{$c_1 \gets$ arbitrary $v \in V$}
+
+        \tcp{$s$ is disconnected at $i = 1$; $\delta_{G'}(s,v) = \infty$, $\forall v \in V$; ties broken arbitrarily}
+
+        $\mathcal{D}.\text{insert}(s, c_i)$\;
+        $C \gets C \cup \{c_i\}$\;
+    }
+
+    \For{$i = 1, \ldots, k$}{
+        $\mathcal{D}.\text{delete}(s, c_i)$\;
+    }
+
+    \Return $C$\;
+}
+
+\Fn{Preprocessing$(G, k)$}{
+    $G' \gets (V \cup \{s\}, E)$
+    \tcp*[r]{augment $G$ with super source $s$}
+
+    $\mathcal{D} \gets \textsc{Initialize}(G', s)$
+    \tcp*[r]{$\mathcal{D}$ is fully dynamic $(1+\varepsilon)$-SSSP, with approx.\ distance $\delta_{G'}(s,v)$}
+
+    $C \gets \textsc{SimulateGonzalez}(\mathcal{D}, s, k)$\;
+}
+
+\Fn{Update$(u, v)$}{
+    $\mathcal{D}.\text{update}(u, v)$
+    \tcp*[r]{either insert or delete edge $(u,v)$}
+
+    $C \gets \textsc{SimulateGonzalez}(\mathcal{D}, s, k)$\;
+}
+\end{algorithm}
+
 
 \end{document}
