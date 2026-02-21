@@ -603,7 +603,7 @@ The computations were performed on a machine equipped with an \textbf{AMD Ryzen 
 
 
 \clearpage
-\section{Algorithms for Dynamic Graphs}
+\section{Algorithms and Implementation for Static Graphs}
 \label{sec:algos_dynamic_graphs}
 
 This section focuses on algorithms for the $k$-center problem on dynamic graphs undergoing node updates. There are three variants of this problem:
@@ -979,7 +979,36 @@ In this setting, both incremental and decremental updates can occur within a sin
 We use the $2$-approximation algorithm provided in~\cite{DynamicKCenter} for this version. 
 The pseudocode of the algorithm is given in~\ref{algo:fully_dynamic_k_center}. 
 In the algorithm, $D$ denotes a dynamic $(1+\varepsilon)$-single-source shortest path algorithm. 
-However, in our implementation, we replace this dynamic data structure with static shortest path algorithms, namely Dijkstra's algorithm and Breadth-First Search.
+However, in our implementation, we replace this dynamic data structure with static shortest path algorithms, namely Dijkstra's algorithm and Breadth-First Search (BFS) as the dynamic $(1+\varepsilon)$-single-source shortest path algorithm cited by \cite{DynamicKCenter} works only on edge updates~\cite{9996663}. 
+
+Note that Breadth-First Search was used only to evaluate whether the algorithm runs faster when employing a simpler single-source shortest path routine. However, this approach does not provide any approximation guarantee, since all edges are treated as having equal weight in the BFS algorithm. The pseudocode for the BFS algorithm is provided in~\ref{algo:bfs}.
+
+\begin{algorithm}[ht]
+\caption{\textsc{BreadthFirstSearch}$(G, s, d)$}
+\label{algo:bfs}
+\SetKwProg{Proc}{procedure}{}{end procedure}
+
+\KwIn{Graph $G = (V, E)$, source node $s$, distance array $d$}
+
+\Proc{BreadthFirstSearch$(G, s)$}{
+    $d[s] \gets 0$\;
+    $Q \gets$ empty queue\;
+    $\textsc{Enqueue}(Q, s)$\;
+
+    \While{$Q$ is not empty}{
+        $u \gets \textsc{Dequeue}(Q)$\;
+
+        \ForEach{$(u,v) \in E$}{
+            \If{$d[v] = \infty$}{
+                $d[v] \gets d[u] + 1$\;
+                $\textsc{Enqueue}(Q, v)$\;
+            }
+        }
+    }
+
+    \Return $d$\;
+}
+\end{algorithm}
 
 \begin{algorithm}[ht]
 \caption{Fully dynamic $2(1+\varepsilon)$-approximation k-center}
@@ -1021,6 +1050,87 @@ However, in our implementation, we replace this dynamic data structure with stat
     \tcp*[r]{either insert or delete edge $(u,v)$}
 
     $C \gets \textsc{SimulateGonzalez}(\mathcal{D}, s, k)$\;
+}
+\end{algorithm}
+
+\subsubsection{Time complexity}
+Since we use Dijkstra's algorithm and Breadth-First Search for the single-source shortest path computations, which are invoked $k$ times in each update, the update time and preprocessing complexity become
+
+\[
+O\!\left(k \cdot (m + n \log n)\right)
+\quad \text{for Dijkstra, and} \quad
+O\!\left(k \cdot (n + m)\right)
+\quad \text{for BFS.}
+\]
+
+\subsection{Implementation Details}
+The fully dynamic algorithms were also implemented in C++. The STL \texttt{priority\_queue} was used for Dijkstra’s algorithm.
+All additional maps and sets were implemented using the corresponding C++ STL data structures.
+
+Graph instances were read from preprocessed input files representing real-world road networks with low average degree (around 2.15). All experiments were conducted on a Linux-based system equipped with a modern CPU and sufficient RAM.
+
+For simplicity and to ensure comparability with the static algorithms, the graph is assumed to remain connected in the dynamic setting. Moreover, the datasets used in our experiments are road networks, which are static and not inherently dynamic.
+
+To simulate incremental updates, we start with node $0$ and iteratively add nodes $1,2,\ldots,n-1$ together with their incident edges. For the decremental setting, we proceed in reverse order, starting from node $n-1$ and removing nodes in the order $n-1,n-2,\ldots,1,0$.
+
+Since the graph must remain connected after every update while also preserving a certain degree of randomness, we use \textsc{DynamicConnectedOrdering} to reorder the nodes of the initial road network such that the graph remains connected throughout the entire update sequence. The pseudocode for \textsc{DynamicConnectedOrdering} is given in Algorithm~\ref{algo:dynamic_connected_ordering}. This algorithm takes the original graph as input and returns both the newly ordered graph and the mapping from old to new vertex indices.
+
+\begin{algorithm}[ht]
+\caption{\textsc{DynamicConnectedOrdering}}
+\label{algo:dynamic_connected_ordering}
+\SetKwProg{Proc}{procedure}{}{end procedure}
+
+\KwIn{Weighted, undirected graph $G = (V, E, w)$}
+\KwOut{Reordered graph $G'$, mapping $\pi : V \to \{0,\dots,|V|-1\}$}
+
+\Proc{DynamicConnectedOrdering$(G)$}{
+    \If{$|V| = 0$}{
+        \Return $(G, \emptyset)$\;
+    }
+
+    choose $v_{\text{start}} \in V$ uniformly at random\;
+    \ForEach{$v \in V$}{
+        $\pi[v] \gets -1$\;
+        $\textit{visited}[v] \gets \textbf{false}$\;
+    }
+
+    $Q \gets$ empty queue\;
+    $\textit{visited}[v_{\text{start}}] \gets \textbf{true}$\;
+    $\textsc{Enqueue}(Q, v_{\text{start}})$\;
+    $i \gets 0$\;
+
+    \tcp{Randomized BFS to obtain a connectivity preserving order}
+    \While{$Q$ is not empty}{
+        $u \gets \textsc{Dequeue}(Q)$\;
+        $\pi[u] \gets i$\;
+        $i \gets i + 1$\;
+
+        $L \gets$ empty list\;
+
+        \ForEach{$(u, v) \in E$}{
+            \If{$\textit{visited}[v] = \textbf{false}$}{
+                $\textit{visited}[v] \gets \textbf{true}$\;
+                append $v$ to $L$\;
+            }
+        }
+
+        \textsc{Shuffle}$(L)$ \tcp*[r]{Randomize neighbor processing order}
+
+        \ForEach{$v \in L$}{
+            $\textsc{Enqueue}(Q, v)$\;
+        }
+    }
+
+    \tcp{Construct reordered graph $G'$ using $\pi$}
+    $G' \gets$ graph with vertex set $\{0,\dots,|V|-1\}$ and no edges\;
+
+    \ForEach{$(u, v) \in E$}{
+        $u' \gets \pi[u]$\;
+        $v' \gets \pi[v]$\;
+        insert edge $(u', v', w(u,v))$ into $G'$\;
+    }
+
+    \Return $(G', \pi)$\;
 }
 \end{algorithm}
 

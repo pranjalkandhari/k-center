@@ -140,4 +140,9 @@ Edsger~W. Dijkstra.
 \newblock A note on two problems in connexion with graphs.
 \newblock {\em Numerische Mathematik}, 1:269--271, 1959.
 
+\bibitem{9996663}
+Jan Van~Den Brand, Sebastian Forster, and Yasamin Nazari.
+\newblock Fast deterministic fully dynamic distance approximation.
+\newblock In {\em 2022 IEEE 63rd Annual Symposium on Foundations of Computer Science (FOCS)}, pages 1011--1022, 2022.
+
 \end{thebibliography}
