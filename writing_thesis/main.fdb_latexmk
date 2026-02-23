@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1771798409.4191 "main.aux" "main.bbl" "main" 1771798415.0561 0
+["bibtex main"] 1771868910.32067 "main.aux" "main.bbl" "main" 1771868918.3542 0
   "./references.bib" 1771636094.30831 21846 4d748308ac7f8c9825ec64969c2af3a4 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1292289607 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "main.aux" 1771798414.65249 30335 765bdc630776176d7d9dd1843d43d01c "pdflatex"
+  "main.aux" 1771868917.92623 38194 a3596567d27842dad7c7c3228f32c5d6 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1771798409.52649 "/home/pranjal/Desktop/all/masters/masters_thesis/masters-thesis/writing_thesis/main.tex" "main.pdf" "main" 1771798415.05631 0
+["pdflatex"] 1771868910.43613 "/home/pranjal/Desktop/all/masters/masters_thesis/masters-thesis/writing_thesis/main.tex" "main.pdf" "main" 1771868918.35443 0
   "/etc/texmf/web2c/texmf.cnf" 1747747467.13408 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/pranjal/Desktop/all/masters/masters_thesis/masters-thesis/writing_thesis/main.tex" 1771798403.58026 77026 c97bb2d0d0bb0a49a48c7aee5b3e19a8 ""
+  "/home/pranjal/Desktop/all/masters/masters_thesis/masters-thesis/writing_thesis/main.tex" 1771868886.33119 87487 55e34dd088ae9bae79d5bcdc68c0f921 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ectt1000.tfm" 1136768653 1536 06717a2b50de47d4087ac0e6cd759455 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -320,12 +320,28 @@
   "algotemplate/thesis.cls" 1768836374.9401 10007 0c028edb42d27c926c8a2cfbb8d2870a ""
   "figures/algo_see.pdf" 1768836374.9401 6880 844f12737c3908563758536b9ac040c2 ""
   "figures/unisignet.pdf" 1768836374.94039 159482 3a558c596bd7216ba2dda9b230b49669 ""
-  "main.aux" 1771798414.65249 30335 765bdc630776176d7d9dd1843d43d01c "pdflatex"
-  "main.bbl" 1771798409.51931 6916 5d236b041fb4eb8c1112ec1e561ca83b "bibtex main"
-  "main.brf" 1771798414.68449 2520 0ef6cbc1849925001d4cdfe609f822cc "pdflatex"
-  "main.tex" 1771798403.58026 77026 c97bb2d0d0bb0a49a48c7aee5b3e19a8 ""
-  "main.toc" 1771798414.68549 2961 f9dc3b3778c709d5d60f3a7e3c312501 "pdflatex"
+  "main.aux" 1771868917.92623 38194 a3596567d27842dad7c7c3228f32c5d6 "pdflatex"
+  "main.bbl" 1771868910.4281 6916 5d236b041fb4eb8c1112ec1e561ca83b "bibtex main"
+  "main.brf" 1771868917.96123 2520 0ef6cbc1849925001d4cdfe609f822cc "pdflatex"
+  "main.tex" 1771868886.33119 87487 55e34dd088ae9bae79d5bcdc68c0f921 ""
+  "main.toc" 1771868917.96123 2961 d9f1eb9aac8a80c61ae0433c59f0545e "pdflatex"
   "max_distance_from_centers_vs_V_ALL_k.png" 1765581997.39098 254375 aca82e7501acf28e7b52e81839b85ded ""
+  "plots/all_size_all_files/time_ms_vs_size_decremental_setting.png" 1771860295.42063 342191 cc9ef902146fee295cedec45abc4a84a ""
+  "plots/all_size_all_files/time_ms_vs_size_incremental_setting.png" 1771860276.34036 251478 a81e8a9692dd84c45ff7ff22a371fa49 ""
+  "plots/all_size_big_files/time_ms_vs_size_decremental_setting.png" 1771860838.13492 248587 a6ec19ef8820d598494bccccfe529afa ""
+  "plots/all_size_big_files/time_ms_vs_size_incremental_setting.png" 1771860818.73861 218786 5672b7ffbae9b76c2e6c103e31657fb6 ""
+  "plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png" 1771861414.77534 203894 8f6a8d3b5ce3eed37b54876969f6d6fb ""
+  "plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png" 1771861412.3373 185155 b719db7e9ccdcb8e3e2e65b158d98188 ""
+  "plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png" 1771861413.56432 147956 6742fd017e7becc9eda7b232f806ee20 ""
+  "plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png" 1771861411.23828 136405 2c124c1174bcd55109dd2acea6a4aa96 ""
+  "plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png" 1771861506.01185 151548 6faaa679b4b3901714ac658945cc6d9f ""
+  "plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png" 1771861505.00084 142292 4707ec74d17ac8519341572a264011b3 ""
+  "plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png" 1771861505.50385 139120 5ff82c7147c2dd6b681aa3ab2a5066a1 ""
+  "plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png" 1771861504.52083 128883 9a4f2135a0557582aa64f8d601b1640e ""
+  "plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png" 1771861704.54116 135133 e4d485ceef02d92b409e76fd527f8e7b ""
+  "plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png" 1771861700.8221 138545 9faa50500c6db08d03672d9c1dfff47c ""
+  "plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png" 1771861702.68413 112781 5c97c5b0cc671e50fb188effb5654c57 ""
+  "plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png" 1771861698.97207 113618 899f0bd9b673948377e25371a96806fd ""
   "time_in_ms_vs_V_ALL_k.png" 1765581997.40398 225990 c46d373037aabb4700f1b4b2951e657a ""
   (generated)
   "main.aux"

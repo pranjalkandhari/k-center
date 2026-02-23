@@ -31,5 +31,5 @@
 \contentsline {subsection}{\numberline {6.1}Data and Hardware}{26}{subsection.0.6.1}%
 \contentsline {subsection}{\numberline {6.2}Results and discussion for static algorithms}{26}{subsection.0.6.2}%
 \contentsline {subsection}{\numberline {6.3}Results for dynamic algorithms}{29}{subsection.0.6.3}%
-\contentsline {section}{References}{31}{section*.26}%
+\contentsline {section}{References}{39}{section*.43}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
