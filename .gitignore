@@ -13,6 +13,6 @@
 
 !data_analysis/
 !data_analysis/plots/
-!data_analysis/plots/*.png
+!data_analysis/plots/**/*.png
 
 !requirements.txt

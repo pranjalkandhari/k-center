@@ -7,6 +7,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage{subcaption}
 \SetKwProg{Fn}{Procedure}{:}{}
 
 
@@ -1214,76 +1215,104 @@ In this section, the experimental setup is described and the results are present
 
 The experiments were conducted on road network graphs take from Open Street Maps, with an average degree of approximately $2.15$.
 
-The computations were performed on a machine equipped with an \textbf{AMD Ryzen 7 3700X} 8-Core Processor with a base clock speed of \textbf{3.6\,GHz}, and \textbf{125\,GiB} of RAM.
+The computations for the static algorithms were performed on a machine equipped with an \textbf{AMD Ryzen 7 3700X} 8-Core Processor with a base clock speed of \textbf{3.6\,GHz}, and \textbf{125\,GiB} of RAM.
 
-\subsection{Results}
-\label{sub:Results}
+The computations for the dynamic algorithms were performed on a server at the University of Konstanz equipped with an \textbf{AMD Ryzen Threadripper 3970X} processor featuring \textbf{32 physical cores} and \textbf{64 hardware threads} (maximum clock speed \textbf{3.7\,GHz}) and \textbf{128\,MiB} of L3 cache.
 
-We conducted experiments on sparse road network graphs of varying sizes to evaluate the performance of the three algorithms: MDRI, Gonzalez, and $\alpha$-Gonzalez. Each algorithm was tested with different starting strategies (random vs. chosen), and for MDRI, multiple center expansion strategies were explored (sequential end vs. furthest nodes). The evaluation considered two main metrics: \textbf{maximum distance from centers}, and \textbf{average distance to centers}, both averaged over multiple values of $k$. Execution time was also analyzed.
+The static algorithm used within the fully dynamic algorithm ($\alpha$-approximate Gonzalez's algorithm) was rerun on the other machine to ensure a fair comparison.
+
+\subsection{Results and discussion for static algorithms}
+\label{sub:results_and_discussion_for_static_algorithms}
+
+We conducted experiments on sparse road network graphs of varying sizes to evaluate the performance of the three algorithms: MDRI, Gonzalez, and $\alpha$-Gonzalez. Each algorithm was tested with different starting strategies (random vs.\ chosen), and for MDRI, multiple center expansion strategies were explored (sequential end vs.\ furthest nodes). The evaluation focused on the primary objective of the $k$-center problem, namely minimizing the \textbf{maximum distance from centers}, averaged over multiple values of $k$. In addition, execution time was analyzed.
 
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.45\textwidth]{max_distance_from_centers_vs_V_ALL_k.png}
-	\caption{Maximum distance from centers vs. number of nodes $V$ (averaged over all $k$)}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{max_distance_from_centers_vs_V_ALL_k.png}
+		\caption{Maximum distance vs.\ number of nodes $V$ (averaged over all $k$).}
+		\label{fig:maxdist_vs_V}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{ALL_k_max_distance_from_centers.png}
+		\caption{Maximum distance (averaged over all $k$) for each configuration.}
+		\label{fig:maxdist_configs}
+	\end{subfigure}
+	\caption{Maximum distance from centers for varying graph sizes and algorithm configurations.}
+	\label{fig:maxdist_all}
 \end{figure}
 
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.45\textwidth]{ALL_k_max_distance_from_centers.png}
-	\caption{Maximum distance (averaged over all $k$) for each algorithm configuration}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{time_in_ms_vs_V_ALL_k.png}
+		\caption{Running time (ms) vs.\ number of nodes $V$ (averaged over all $k$).}
+		\label{fig:time_vs_V}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{ALL_k_time_in_ms.png}
+		\caption{Running time (ms, averaged over all $k$) for each configuration.}
+		\label{fig:time_configs}
+	\end{subfigure}
+	\caption{Running time for varying graph sizes and algorithm configurations.}
+	\label{fig:time_all}
 \end{figure}
+
+The experimental results show the trade-offs between solution quality and runtime efficiency among the evaluated algorithms.
+
+\begin{itemize}
+	\item \textbf{Solution Quality:} The lowest maximum and average distances are consistently achieved by $\alpha$-Gonzalez and Gonzalez algorithms, with the best performance from $\alpha$-Gonzalez with a chosen start node. MDRI yields significantly higher distances, especially with chosen start and furthest-node expansion.
+	
+	\item \textbf{Running Time:} MDRI is substantially slower than the other algorithms, especially as the graph size increases. In contrast, Gonzalez and $\alpha$-Gonzalez scale better and maintain low runtime.
+	
+	\item \textbf{Start Node Heuristics:} Using a chosen start (based on min-max distance) slightly improves accuracy in all cases. However, the improvement is modest for Gonzalez and $\alpha$-Gonzalez, indicating that the random start is often sufficient for these simpler heuristics.
+\end{itemize}
+
+In conclusion, while the MDRI algorithm offers theoretical guarantees and parameterized accuracy, it is not practical for large graphs due to high runtime. \textbf{$\alpha$-Gonzalez stands out as the best-performing method in practice, offering best speed and approximation quality.}
+
+Additionally, a few visualizations of the $k$-center outputs are included below. By visual inspection, the selected centers appear to be reasonably well placed.
 
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.45\textwidth]{average_distance_vs_V_ALL_k.png}
-	\caption{Average distance to centers vs. number of nodes $V$ (averaged over all $k$)}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{SS_1_k50_alpha_gon.png}
+		\caption{$\alpha$-Gonzalez with $k = 50$ ($V = 2000$, $E = 2190$).}
+		\label{fig:ss1_alpha_gon}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{SS_2_k_10_MDRI.png}
+		\caption{MDRI with $k = 10$ ($V = 1000$, $E = 1084$).}
+		\label{fig:ss2_mdri}
+	\end{subfigure}
+
+	\vspace{0.5em}
+
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{SS_3_k100_Gon.png}
+		\caption{Gonzalez with $k = 100$ ($V = 10000$, $E = 10749$).}
+		\label{fig:ss3_gon}
+	\end{subfigure}
+	\caption{Example center placements for different algorithms and values of $k$. Red dots indicate selected centers.}
+	\label{fig:vis_centers}
 \end{figure}
 
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.45\textwidth]{ALL_k_average_distance.png}
-	\caption{Average distance to centers (averaged over all $k$) for each configuration}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.45\textwidth]{time_in_ms_vs_V_ALL_k.png}
-	\caption{Running time (ms) vs. number of nodes $V$ (averaged over all $k$)}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.45\textwidth]{ALL_k_time_in_ms.png}
-	\caption{Running time (ms, averaged over all $k$) for each configuration}
-\end{figure}
-
-Additionally, a few visualizations of the $k$ centers outputs are included below. By visual inspection, the selected centers appear to be reasonably well placed.
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=\linewidth]{SS_1_k50_alpha_gon.png}
-	\caption{Visualization of $\alpha$-Gonzalez algorithm with $k = 50$ on a road network ($V = 2000$, $E = 2190$). Red dots denote selected centers.}
-	\label{fig:ss1_alpha_gon}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=\linewidth]{SS_2_k_10_MDRI.png}
-	\caption{Visualization of MDRI algorithm with $k = 10$ on a road network ($V = 1000$, $E = 1084$). Red dots indicate the computed centers.}
-	\label{fig:ss2_mdri}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=\linewidth]{SS_3_k100_Gon.png}
-	\caption{Visualization of Gonzalez algorithm with $k = 100$ on a larger road network ($V = 10000$, $E = 10749$). Red dots show the selected centers.}
-	\label{fig:ss3_gon}
-\end{figure}
+\clearpage
+\subsection{Results for dynamic algorithms}
 
 
+% \subsubsection{Tools Used}
 
-\subsection*{Tools Used}
+% Python libraries \textbf{matplotlib} and \textbf{pandas} were used to produced the plots and processing data.
 
-Python libraries \textbf{matplotlib} and \textbf{pandas} were used to produced the plots and processing data.
 
 \end{document}
