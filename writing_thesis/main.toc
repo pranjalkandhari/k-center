@@ -32,5 +32,14 @@
 \contentsline {subsection}{\numberline {6.2}Results and discussion for static algorithms}{27}{subsection.0.6.2}%
 \contentsline {subsection}{\numberline {6.3}Results for dynamic algorithms}{28}{subsection.0.6.3}%
 \contentsline {section}{\numberline {7}Conclusions and Future Work}{40}{section.0.7}%
+\contentsline {subsection}{\numberline {7.1}Solution Quality Analysis}{40}{subsection.0.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}Incremental algorithms}{40}{subsubsection.0.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}Decremental algorithms}{40}{subsubsection.0.7.1.2}%
+\contentsline {subsubsection}{\numberline {7.1.3}Fully dynamic algorithms}{40}{subsubsection.0.7.1.3}%
+\contentsline {subsection}{\numberline {7.2}Running Time Analysis}{40}{subsection.0.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Incremental algorithms}{40}{subsubsection.0.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Decremental algorithms}{40}{subsubsection.0.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Fully dynamic algorithms}{40}{subsubsection.0.7.2.3}%
+\contentsline {subsection}{\numberline {7.3}Future work}{40}{subsection.0.7.3}%
 \contentsline {section}{References}{41}{section*.43}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
