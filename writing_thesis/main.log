@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  24 FEB 2026 03:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.5.20)  24 FEB 2026 17:48
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1306,12 +1306,12 @@ Package pdftex.def Info: figures/algo_see.pdf  used on input line 596.
 ]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 733.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 725.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [15] [16]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 783.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 775.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [17
 
@@ -1321,184 +1321,182 @@ Underfull \vbox (badness 3612) has occurred while \output is active []
  [18]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 958.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 911.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [19] [20]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1060.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 952.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [21
+ [21] [22
 
-] [22]
+]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1141.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1069.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
  [23] [24]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1208.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1200.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [25]
-<max_distance_from_centers_vs_V_ALL_k.png, id=788, 462.528pt x 346.896pt>
+ [25] [26]
+<max_distance_from_centers_vs_V_ALL_k.png, id=792, 462.528pt x 346.896pt>
 File: max_distance_from_centers_vs_V_ALL_k.png Graphic file (type png)
 <use max_distance_from_centers_vs_V_ALL_k.png>
-Package pdftex.def Info: max_distance_from_centers_vs_V_ALL_k.png  used on input line 1232.
+Package pdftex.def Info: max_distance_from_centers_vs_V_ALL_k.png  used on input line 1224.
 (pdftex.def)             Requested size: 218.51524pt x 163.88805pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 1233.
-<ALL_k_max_distance_from_centers.png, id=790, 462.528pt x 346.896pt>
+(Font)              <9> on input line 1225.
+<ALL_k_max_distance_from_centers.png, id=794, 462.528pt x 346.896pt>
 File: ALL_k_max_distance_from_centers.png Graphic file (type png)
 <use ALL_k_max_distance_from_centers.png>
-Package pdftex.def Info: ALL_k_max_distance_from_centers.png  used on input line 1239.
+Package pdftex.def Info: ALL_k_max_distance_from_centers.png  used on input line 1231.
 (pdftex.def)             Requested size: 218.51524pt x 163.88805pt.
-<time_in_ms_vs_V_ALL_k.png, id=791, 462.528pt x 346.896pt>
+<time_in_ms_vs_V_ALL_k.png, id=795, 462.528pt x 346.896pt>
 File: time_in_ms_vs_V_ALL_k.png Graphic file (type png)
 <use time_in_ms_vs_V_ALL_k.png>
-Package pdftex.def Info: time_in_ms_vs_V_ALL_k.png  used on input line 1251.
+Package pdftex.def Info: time_in_ms_vs_V_ALL_k.png  used on input line 1243.
 (pdftex.def)             Requested size: 218.51524pt x 163.88805pt.
-<ALL_k_time_in_ms.png, id=792, 462.528pt x 346.896pt>
+<ALL_k_time_in_ms.png, id=796, 462.528pt x 346.896pt>
 File: ALL_k_time_in_ms.png Graphic file (type png)
 <use ALL_k_time_in_ms.png>
-Package pdftex.def Info: ALL_k_time_in_ms.png  used on input line 1258.
+Package pdftex.def Info: ALL_k_time_in_ms.png  used on input line 1250.
 (pdftex.def)             Requested size: 218.51524pt x 163.88805pt.
- [26
+File: figures/algo_see.pdf Graphic file (type pdf)
+<use figures/algo_see.pdf>
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1259.
+(pdftex.def)             Requested size: 60.0pt x 38.20995pt.
+ [27
 
  <./max_distance_from_centers_vs_V_ALL_k.png> <./ALL_k_max_distance_from_centers.png>]
-<SS_1_k50_alpha_gon.png, id=802, 1430.34375pt x 1084.05pt>
+<SS_1_k50_alpha_gon.png, id=806, 1430.34375pt x 1084.05pt>
 File: SS_1_k50_alpha_gon.png Graphic file (type png)
 <use SS_1_k50_alpha_gon.png>
-Package pdftex.def Info: SS_1_k50_alpha_gon.png  used on input line 1284.
+Package pdftex.def Info: SS_1_k50_alpha_gon.png  used on input line 1276.
 (pdftex.def)             Requested size: 218.51524pt x 165.611pt.
-<SS_2_k_10_MDRI.png, id=803, 1430.34375pt x 1084.05pt>
+<SS_2_k_10_MDRI.png, id=807, 1430.34375pt x 1084.05pt>
 File: SS_2_k_10_MDRI.png Graphic file (type png)
 <use SS_2_k_10_MDRI.png>
-Package pdftex.def Info: SS_2_k_10_MDRI.png  used on input line 1291.
+Package pdftex.def Info: SS_2_k_10_MDRI.png  used on input line 1283.
 (pdftex.def)             Requested size: 218.51524pt x 165.611pt.
-<SS_3_k100_Gon.png, id=804, 1453.43pt x 1265.72874pt>
+<SS_3_k100_Gon.png, id=808, 1453.43pt x 1265.72874pt>
 File: SS_3_k100_Gon.png Graphic file (type png)
 <use SS_3_k100_Gon.png>
-Package pdftex.def Info: SS_3_k100_Gon.png  used on input line 1300.
+Package pdftex.def Info: SS_3_k100_Gon.png  used on input line 1292.
 (pdftex.def)             Requested size: 218.51524pt x 190.29532pt.
+ [28 <./time_in_ms_vs_V_ALL_k.png> <./ALL_k_time_in_ms.png>]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1312.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1310.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [27 <./time_in_ms_vs_V_ALL_k.png> <./ALL_k_time_in_ms.png>] [28 <./SS_1_k50_alpha_gon.png> <./SS_2_k_10_MDRI.png> <./SS_3_k100_Gon.png>]
-<plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png, id=839, 578.16pt x 361.35pt>
-File: plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png Graphic file (type png)
-<use plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png>
-Package pdftex.def Info: plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png  used on input line 1356.
-(pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png, id=840, 578.16pt x 361.35pt>
+ [29 <./SS_1_k50_alpha_gon.png> <./SS_2_k_10_MDRI.png> <./SS_3_k100_Gon.png>]
+<plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png, id=843, 578.16pt x 361.35pt>
 File: plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png Graphic file (type png)
 <use plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png>
-Package pdftex.def Info: plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png  used on input line 1366.
+Package pdftex.def Info: plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png  used on input line 1349.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png, id=841, 578.16pt x 361.35pt>
-File: plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png Graphic file (type png)
-<use plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png>
-Package pdftex.def Info: plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png  used on input line 1376.
+<plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png, id=844, 578.16pt x 361.35pt>
+File: plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png Graphic file (type png)
+<use plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png>
+Package pdftex.def Info: plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png  used on input line 1359.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png, id=842, 578.16pt x 361.35pt>
+<plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png, id=845, 578.16pt x 361.35pt>
 File: plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png Graphic file (type png)
 <use plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png>
-Package pdftex.def Info: plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png  used on input line 1386.
+Package pdftex.def Info: plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png  used on input line 1369.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png, id=843, 578.16pt x 361.35pt>
-File: plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png Graphic file (type png)
-<use plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png>
-Package pdftex.def Info: plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png  used on input line 1396.
+<plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png, id=846, 578.16pt x 361.35pt>
+File: plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png Graphic file (type png)
+<use plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png>
+Package pdftex.def Info: plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png  used on input line 1379.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png, id=844, 578.16pt x 361.35pt>
+<plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png, id=847, 578.16pt x 361.35pt>
 File: plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png Graphic file (type png)
 <use plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png>
-Package pdftex.def Info: plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png  used on input line 1406.
+Package pdftex.def Info: plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png  used on input line 1390.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png, id=845, 578.16pt x 361.35pt>
-File: plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png Graphic file (type png)
-<use plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png>
-Package pdftex.def Info: plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png  used on input line 1416.
+<plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png, id=848, 578.16pt x 361.35pt>
+File: plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png Graphic file (type png)
+<use plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png>
+Package pdftex.def Info: plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png  used on input line 1400.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png, id=846, 578.16pt x 361.35pt>
+<plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png, id=849, 578.16pt x 361.35pt>
 File: plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png Graphic file (type png)
 <use plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png>
-Package pdftex.def Info: plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png  used on input line 1426.
+Package pdftex.def Info: plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png  used on input line 1411.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png, id=847, 578.16pt x 361.35pt>
-File: plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png Graphic file (type png)
-<use plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png>
-Package pdftex.def Info: plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png  used on input line 1436.
+<plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png, id=850, 578.16pt x 361.35pt>
+File: plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png Graphic file (type png)
+<use plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png>
+Package pdftex.def Info: plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png  used on input line 1421.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png, id=848, 578.16pt x 361.35pt>
+<plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png, id=851, 578.16pt x 361.35pt>
 File: plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png Graphic file (type png)
 <use plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png>
-Package pdftex.def Info: plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png  used on input line 1446.
+Package pdftex.def Info: plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png  used on input line 1431.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png, id=849, 578.16pt x 361.35pt>
-File: plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png Graphic file (type png)
-<use plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png>
-Package pdftex.def Info: plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png  used on input line 1456.
+<plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png, id=852, 578.16pt x 361.35pt>
+File: plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png Graphic file (type png)
+<use plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png>
+Package pdftex.def Info: plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png  used on input line 1441.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png, id=850, 578.16pt x 361.35pt>
+<plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png, id=853, 578.16pt x 361.35pt>
 File: plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png Graphic file (type png)
 <use plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png>
-Package pdftex.def Info: plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png  used on input line 1466.
+Package pdftex.def Info: plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png  used on input line 1452.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/all_size_all_files/time_ms_vs_size_decremental_setting.png, id=851, 578.16pt x 361.35pt>
-File: plots/all_size_all_files/time_ms_vs_size_decremental_setting.png Graphic file (type png)
-<use plots/all_size_all_files/time_ms_vs_size_decremental_setting.png>
-Package pdftex.def Info: plots/all_size_all_files/time_ms_vs_size_decremental_setting.png  used on input line 1476.
+<plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png, id=854, 578.16pt x 361.35pt>
+File: plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png Graphic file (type png)
+<use plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png>
+Package pdftex.def Info: plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png  used on input line 1462.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/all_size_all_files/time_ms_vs_size_incremental_setting.png, id=852, 578.16pt x 361.35pt>
+<plots/all_size_all_files/time_ms_vs_size_incremental_setting.png, id=855, 578.16pt x 361.35pt>
 File: plots/all_size_all_files/time_ms_vs_size_incremental_setting.png Graphic file (type png)
 <use plots/all_size_all_files/time_ms_vs_size_incremental_setting.png>
-Package pdftex.def Info: plots/all_size_all_files/time_ms_vs_size_incremental_setting.png  used on input line 1486.
+Package pdftex.def Info: plots/all_size_all_files/time_ms_vs_size_incremental_setting.png  used on input line 1473.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/all_size_big_files/time_ms_vs_size_decremental_setting.png, id=853, 578.16pt x 361.35pt>
-File: plots/all_size_big_files/time_ms_vs_size_decremental_setting.png Graphic file (type png)
-<use plots/all_size_big_files/time_ms_vs_size_decremental_setting.png>
-Package pdftex.def Info: plots/all_size_big_files/time_ms_vs_size_decremental_setting.png  used on input line 1496.
+<plots/all_size_all_files/time_ms_vs_size_decremental_setting.png, id=856, 578.16pt x 361.35pt>
+File: plots/all_size_all_files/time_ms_vs_size_decremental_setting.png Graphic file (type png)
+<use plots/all_size_all_files/time_ms_vs_size_decremental_setting.png>
+Package pdftex.def Info: plots/all_size_all_files/time_ms_vs_size_decremental_setting.png  used on input line 1483.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
-<plots/all_size_big_files/time_ms_vs_size_incremental_setting.png, id=854, 578.16pt x 361.35pt>
+<plots/all_size_big_files/time_ms_vs_size_incremental_setting.png, id=857, 578.16pt x 361.35pt>
 File: plots/all_size_big_files/time_ms_vs_size_incremental_setting.png Graphic file (type png)
 <use plots/all_size_big_files/time_ms_vs_size_incremental_setting.png>
-Package pdftex.def Info: plots/all_size_big_files/time_ms_vs_size_incremental_setting.png  used on input line 1506.
+Package pdftex.def Info: plots/all_size_big_files/time_ms_vs_size_incremental_setting.png  used on input line 1494.
 (pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
+<plots/all_size_big_files/time_ms_vs_size_decremental_setting.png, id=858, 578.16pt x 361.35pt>
+File: plots/all_size_big_files/time_ms_vs_size_decremental_setting.png Graphic file (type png)
+<use plots/all_size_big_files/time_ms_vs_size_decremental_setting.png>
+Package pdftex.def Info: plots/all_size_big_files/time_ms_vs_size_decremental_setting.png  used on input line 1504.
+(pdftex.def)             Requested size: 409.71696pt x 256.06956pt.
+ [30]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1552.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1550.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [29] [30 <./plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png> <./plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png>]
+ [31 <./plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png> <./plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png>] [32 <./plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png> <./plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png>]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1552.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1550.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [31 <./plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png> <./plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png>] [32 <./plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png> <./plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png>]
+ [33 <./plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png> <./plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png>] [34 <./plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png> <./plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png>]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1552.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1550.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [33 <./plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png> <./plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png>] [34 <./plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png> <./plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png>]
+ [35 <./plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png> <./plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png>] [36 <./plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png> <./plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png>]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1552.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1550.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [35 <./plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png> <./plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png>] [36 <./plots/all_size_all_files/time_ms_vs_size_decremental_setting.png> <./plots/all_size_all_files/time_ms_vs_size_incremental_setting.png>]
+ [37 <./plots/all_size_all_files/time_ms_vs_size_incremental_setting.png> <./plots/all_size_all_files/time_ms_vs_size_decremental_setting.png>] [38 <./plots/all_size_big_files/time_ms_vs_size_incremental_setting.png> <./plots/all_size_big_files/time_ms_vs_size_decremental_setting.png>]
 File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1552.
+Package pdftex.def Info: figures/algo_see.pdf  used on input line 1550.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [37 <./plots/all_size_big_files/time_ms_vs_size_decremental_setting.png> <./plots/all_size_big_files/time_ms_vs_size_incremental_setting.png>] [38]
-File: figures/algo_see.pdf Graphic file (type pdf)
-<use figures/algo_see.pdf>
-Package pdftex.def Info: figures/algo_see.pdf  used on input line 1557.
-(pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [39
-
-] [40
-
+ [39] [40
 
 ] (./main.bbl (./main.brf)
 \tf@brf=\write5
@@ -1508,7 +1506,10 @@ File: figures/algo_see.pdf Graphic file (type pdf)
 <use figures/algo_see.pdf>
 Package pdftex.def Info: figures/algo_see.pdf  used on input line 87.
 (pdftex.def)             Requested size: 60.0pt x 38.20995pt.
- [41]) [42] (./main.aux
+ [41
+
+
+]) [42] (./main.aux
 Package cleveref Info: loaded `english' language definitions on input line 10.
 Package cleveref Info: loaded `english' language definitions on input line 11.
 )
@@ -1517,18 +1518,18 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: E8248765E0F38B5ADAD745CD8F3C308A;2609.
+(rerunfilecheck)             Checksum: 7C489886C55E690D90CC0B7984C058B7;2609.
  ) 
 Here is how much of TeX's memory you used:
- 41283 strings out of 474222
- 835095 string characters out of 5748733
+ 41284 strings out of 474222
+ 835111 string characters out of 5748733
  1953975 words of memory out of 5000000
- 62337 multiletter control sequences out of 15000+600000
+ 62338 multiletter control sequences out of 15000+600000
  654025 words of font info for 102 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  129i,25n,129p,10979b,991s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri7.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy5.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (48 pages, 8402772 bytes).
+Output written on main.pdf (48 pages, 8405321 bytes).
 PDF statistics:
  1310 PDF objects out of 1440 (max. 8388607)
  1118 compressed objects within 12 object streams

@@ -95,14 +95,14 @@ We present and experimentally evaluate two contributions of this thesis. Here, $
 We first consider the incremental setting, where nodes are added together with some incident edges.
 
 \begin{theorem}[Incremental Algorithm]
-    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} W \right)$.
+    Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} nW \right)$ where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph.
     \label{theo:theorem1}
 \end{theorem}
 
 We next consider the decremental setting, where nodes are deleted together with their incident edges.
 
 \begin{theorem}[Decremental Algorithm]
-    Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center.
+    Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. Also, $W$ denotes the maximum edge weight in $E$.
 
     \label{theo:theorem2}
 \end{theorem}
@@ -606,10 +606,11 @@ This section focuses on algorithms for the $k$-center problem on dynamic graphs 
 \end{enumerate}
 
 \begin{lemma}[$(2+\varepsilon)$-Approximation in Dynamic Graphs]
-If maximal distance-$r$ independent sets are maintained for all 
-for all
+For a weighted graph $G$, let $n$ denote the maximum number of nodes that may appear in the graph, 
+$W$ the maximum possible edge weight, and $\varepsilon > 0$ a fixed accuracy parameter. 
+If maximal distance-$r$ independent sets are maintained for all
 \[
-r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \}
+r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \},
 \]
 then a $(2+\varepsilon)$-approximation for the $k$-center problem can be obtained by selecting the smallest value of $r$ for which the corresponding set contains at most $k$ nodes.
 \label{lem:approx_dynamic}
@@ -642,20 +643,11 @@ To maintain all sets when a new node is added, we run Dijkstra’s algorithm (Al
  
 Moreover, unlike in the static version, we do not need to perform a separate binary search, as the best feasible set can be determined during the update after inserting the new node.
 
-Algorithm~\ref{algo:dynamic_mdri_with_new_node} describes the pseudocode of the update procedure when a new node is inserted. 
-The algorithm takes the following arguments:
-
-\begin{itemize}
-    \item $G$: the updated graph (with the new node inserted),
-    \item $k$: the number of centers,
-    \item $\varepsilon$: a positive parameter,
-    \item $new$: the index of the newly inserted node,
-    \item $r_{\max}$: the maximum possible value of $r$ (i.e., $nW$),
-    \item $M$: a map that stores the set of nodes corresponding to each 
+Algorithm~\ref{algo:dynamic_mdri_with_new_node} describes the pseudocode of the update procedure when a new node is inserted. The algorithm takes as input the updated graph $G$, the number of centers $k$, a positive parameter $\varepsilon$, the index $new$ of the newly inserted node, the maximum possible value $r_{\max}$ (i.e., $nW$), and a map $M$ that stores, for each 
 \[
-r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \}
+r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \},
 \]
-\end{itemize}
+the corresponding set of nodes.
 
 
 \begin{algorithm}[ht]
@@ -718,10 +710,10 @@ r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}
 \subsubsection{Time complexity}
 This algorithm does not require preprocessing if the initial graph contains only one node. 
 If the initial graph contains more than one node, the preprocessing time is equivalent 
-to running $\log_{1+\varepsilon/2}(nW)$ instances of the static MDRI algorithm (Algorithm~\ref{algo:mdri}).
+to running $\log_{1+\varepsilon/2}(nW)$ instances of the static MDRI algorithm (Algorithm~\ref{algo:mdri}) where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph.
 
 The time complexity of a single update consists of the time required to run one instance of the single-source shortest path algorithm (i.e., Dijkstra’s algorithm in our case), plus $k \cdot \log_{1+\varepsilon/2}(nW)$. 
-The second term arises from updating all $\log_{1+\varepsilon/2}(nW)$ sets whose size is at most $k$. 
+The second term arises from updating all $\log_{1+\varepsilon/2}(nW)$ sets whose size is at most $k$, where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph. 
 We do not need to consider sets of size greater than $k$, since in the incremental algorithm the size of a set never decreases. 
 Therefore, any set that has already exceeded size $k$ remains infeasible.
 
@@ -901,7 +893,7 @@ Given a weighted, undirected graph $G = (V, E, w)$, the time complexity to updat
 O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right).
 \]
 
-Here, $n_{C_{\max}}$ denotes the maximum number of nodes assigned to a single center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes assigned to a single center. Moreover, the algorithm has a preprocessing time of
+Here, $n_{C_{\max}}$ denotes the maximum number of nodes assigned to a single center, $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes assigned to a single center, $W$ denotes the maximum possible edge weight, and $n$ denotes the maximum number of nodes that can be inserted into the graph. Moreover, the algorithm has a preprocessing time of
 
 \[
 O\!\left( (|E| + |V|\log |V|)\, \log |V| \, \log_{1+\varepsilon/2} |E|W \right).
@@ -911,7 +903,7 @@ O\!\left( (|E| + |V|\log |V|)\, \log |V| \, \log_{1+\varepsilon/2} |E|W \right).
 We also implement a simplified variant of Algorithm~\ref{algo:decremental_2_approx_after_deleted_node} that does not update the distance-$r$ independent set after a node deletion. For small values of $k$ in the decremental setting, this approach may still yield sufficient solution quality against an oblivious adversary. Since the probability that a deleted node is a center is low, and deletions in well-distributed graphs typically do not significantly alter shortest-path distances, the impact on the solution is often limited. The procedure is described in Algorithm~\ref{algo:decremental_2_approx_after_deleted_node}.
 
 The update time of this algorithm is $O(1)$ per radius value.
-Resulting in a total update time of $\log_{1+\varepsilon/2} (|E|W)$.
+Resulting in a total update time of $\log_{1+\varepsilon/2} (|E|W)$, where $W$ is the maximum possible weight in the graph.
 
 The preprocessing time is the same as in Algorithm~\ref{algo:decremental_k_centers_fast}, namely running the MDRI algorithm once on the initial graph. This yields a preprocessing time of
 \[
@@ -1218,7 +1210,7 @@ The computations for the static algorithms were performed on a machine equipped 
 
 The computations for the dynamic algorithms were performed on a server at the University of Konstanz equipped with an \textbf{AMD Ryzen Threadripper 3970X} processor featuring \textbf{32 physical cores} and \textbf{64 hardware threads} (maximum clock speed \textbf{3.7\,GHz}) and \textbf{128\,MiB} of L3 cache.
 
-The static algorithm used within the fully dynamic algorithm ($\alpha$-approximate Gonzalez's algorithm) was rerun on the other machine to ensure a fair comparison.
+The static algorithm used within the fully dynamic algorithm ($\alpha$-approximate Gonzalez's algorithm and MDRI) was rerun on the other machine to ensure a fair comparison.
 
 \subsection{Results and discussion for static algorithms}
 \label{sub:results_and_discussion_for_static_algorithms}
@@ -1312,7 +1304,7 @@ This substantially increases the overall computational cost and renders experime
 
 We use two static algorithms as baseline dynamic algorithms without additional heuristics for benchmarking purposes. The MDRI algorithm (Algorithm~\ref{algo:mdri}) is included because it provides the best solution quality among the evaluated methods. The $\alpha$-approximate Gonzalez algorithm (Algorithm~\ref{algo:alpha_gonzalez}) is included because it achieves the fastest running time. The standard Gonzalez algorithm is neither superior in solution quality nor in runtime performance and is therefore omitted from the dynamic evaluation.
 
-We conduct the experiments in two settings: an incremental setting and a decremental setting. In the incremental setting, we start with a graph consisting of a single node and iteratively add nodes until the maximum size of the road network graph is reached. In the decremental setting, we start with the full graph provided in the dataset and remove one node per update until the graph size is reduced to one. The addition and removal of nodes are performed according to Algorithm~\ref{algo:dynamic_connected_ordering}.
+We conduct the experiments in two settings: an incremental setting and a decremental setting. In the incremental setting, we start with a graph consisting of a single node and iteratively add nodes until the maximum size of the road network graph is reached. In the decremental setting, we start with the full graph provided in the dataset and remove one node per update until the graph size is reduced to one.
 
 Below, we list the dynamic algorithms evaluated in our experiments. The same terminology is used consistently in the plots.
 
@@ -1347,16 +1339,7 @@ The following plots illustrate the experimental results. Running time is measure
 
 We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the algorithms based on their average maximum distance and runtime.
 
-
-% ================== max_size_all_files / max_dist_vs_max_size_decremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png}
-    \caption{max size all files - max dist vs max size decremental setting}
-    \label{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting}
-\end{figure}
+A detailed discussion of the results is provided in the next section (see Section~\ref{sec:discussion_conclusion}).
 
 % ================== max_size_all_files / max_dist_vs_max_size_incremental_setting.png ==================
 % TODO: Write about Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_incremental_setting} here.
@@ -1364,18 +1347,18 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/max_dist_vs_max_size_incremental_setting.png}
-    \caption{max size all files - max dist vs max size incremental setting}
+    \caption{Maximum distance vs maximum graph size (incremental setting) for all files.}
     \label{fig:max_size_all_files:max_dist_vs_max_size_incremental_setting}
 \end{figure}
 
-% ================== max_size_all_files / time_ms_vs_max_size_decremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_all_files:time_ms_vs_max_size_decremental_setting} here.
+% ================== max_size_all_files / max_dist_vs_max_size_decremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting} here.
 % (Explain what this specific plot shows and the key takeaway.)
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png}
-    \caption{max size all files - time ms vs max size decremental setting}
-    \label{fig:max_size_all_files:time_ms_vs_max_size_decremental_setting}
+    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/max_dist_vs_max_size_decremental_setting.png}
+    \caption{Maximum distance vs maximum graph size (decremental setting) for all files.}
+    \label{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting}
 \end{figure}
 
 % ================== max_size_all_files / time_ms_vs_max_size_incremental_setting.png ==================
@@ -1384,8 +1367,29 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/time_ms_vs_max_size_incremental_setting.png}
-    \caption{max size all files - time ms vs max size incremental setting}
+    \caption{Runtime (ms) vs maximum graph size (incremental setting) for all files.}
     \label{fig:max_size_all_files:time_ms_vs_max_size_incremental_setting}
+\end{figure}
+
+% ================== max_size_all_files / time_ms_vs_max_size_decremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_all_files:time_ms_vs_max_size_decremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files/time_ms_vs_max_size_decremental_setting.png}
+    \caption{Runtime (ms) vs maximum graph size (decremental setting) for all files.}
+    \label{fig:max_size_all_files:time_ms_vs_max_size_decremental_setting}
+\end{figure}
+
+
+% ================== max_size_all_files_K500 / max_dist_vs_max_size_incremental_setting_K_500.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_all_files_K500:max_dist_vs_max_size_incremental_setting_K_500} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png}
+    \caption{Maximum distance vs maximum graph size (incremental setting, $k=500$) for all files.}
+    \label{fig:max_size_all_files_K500:max_dist_vs_max_size_incremental_setting_K_500}
 \end{figure}
 
 % ================== max_size_all_files_K500 / max_dist_vs_max_size_decremental_setting_K_500.png ==================
@@ -1394,18 +1398,19 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/max_dist_vs_max_size_decremental_setting_K_500.png}
-    \caption{max size all files K500 - max dist vs max size decremental setting K 500}
+    \caption{Maximum distance vs maximum graph size (decremental setting, $k=500$) for all files.}
     \label{fig:max_size_all_files_K500:max_dist_vs_max_size_decremental_setting_K_500}
 \end{figure}
 
-% ================== max_size_all_files_K500 / max_dist_vs_max_size_incremental_setting_K_500.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_all_files_K500:max_dist_vs_max_size_incremental_setting_K_500} here.
+
+% ================== max_size_all_files_K500 / time_ms_vs_max_size_incremental_setting_K_500.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_incremental_setting_K_500} here.
 % (Explain what this specific plot shows and the key takeaway.)
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/max_dist_vs_max_size_incremental_setting_K_500.png}
-    \caption{max size all files K500 - max dist vs max size incremental setting K 500}
-    \label{fig:max_size_all_files_K500:max_dist_vs_max_size_incremental_setting_K_500}
+    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png}
+    \caption{Runtime (ms) vs maximum graph size (incremental setting, $k=500$) for all files.}
+    \label{fig:max_size_all_files_K500:time_ms_vs_max_size_incremental_setting_K_500}
 \end{figure}
 
 % ================== max_size_all_files_K500 / time_ms_vs_max_size_decremental_setting_K_500.png ==================
@@ -1414,28 +1419,8 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/time_ms_vs_max_size_decremental_setting_K_500.png}
-    \caption{max size all files K500 - time ms vs max size decremental setting K 500}
+    \caption{Runtime (ms) vs maximum graph size (decremental setting, $k=500$) for all files.}
     \label{fig:max_size_all_files_K500:time_ms_vs_max_size_decremental_setting_K_500}
-\end{figure}
-
-% ================== max_size_all_files_K500 / time_ms_vs_max_size_incremental_setting_K_500.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_incremental_setting_K_500} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_all_files_K500/time_ms_vs_max_size_incremental_setting_K_500.png}
-    \caption{max size all files K500 - time ms vs max size incremental setting K 500}
-    \label{fig:max_size_all_files_K500:time_ms_vs_max_size_incremental_setting_K_500}
-\end{figure}
-
-% ================== max_size_big_files / max_dist_vs_max_size_decremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png}
-    \caption{max size big files - max dist vs max size decremental setting}
-    \label{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting}
 \end{figure}
 
 % ================== max_size_big_files / max_dist_vs_max_size_incremental_setting.png ==================
@@ -1444,8 +1429,29 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/max_dist_vs_max_size_incremental_setting.png}
-    \caption{max size big files - max dist vs max size incremental setting}
+    \caption{Maximum distance vs maximum graph size (incremental setting), including large graphs for faster algorithms.}
     \label{fig:max_size_big_files:max_dist_vs_max_size_incremental_setting}
+\end{figure}
+
+% ================== max_size_big_files / max_dist_vs_max_size_decremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/max_dist_vs_max_size_decremental_setting.png}
+    \caption{Maximum distance vs maximum graph size (decremental setting), including large graphs for faster algorithms.}
+    \label{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting}
+\end{figure}
+
+
+% ================== max_size_big_files / time_ms_vs_max_size_incremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png}
+    \caption{Runtime (ms) vs maximum graph size (incremental setting), including large graphs for faster algorithms.}
+    \label{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting}
 \end{figure}
 
 % ================== max_size_big_files / time_ms_vs_max_size_decremental_setting.png ==================
@@ -1454,18 +1460,19 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/time_ms_vs_max_size_decremental_setting.png}
-    \caption{max size big files - time ms vs max size decremental setting}
+    \caption{Runtime (ms) vs maximum graph size (decremental setting), including large graphs for faster algorithms.}
     \label{fig:max_size_big_files:time_ms_vs_max_size_decremental_setting}
 \end{figure}
 
-% ================== max_size_big_files / time_ms_vs_max_size_incremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting} here.
+
+% ================== all_size_all_files / time_ms_vs_size_incremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting} here.
 % (Explain what this specific plot shows and the key takeaway.)
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{plots/max_size_big_files/time_ms_vs_max_size_incremental_setting.png}
-    \caption{max size big files - time ms vs max size incremental setting}
-    \label{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting}
+    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_incremental_setting.png}
+    \caption{Runtime (ms) vs graph size (incremental setting).}
+    \label{fig:all_size_all_files:time_ms_vs_size_incremental_setting}
 \end{figure}
 
 % ================== all_size_all_files / time_ms_vs_size_decremental_setting.png ==================
@@ -1474,18 +1481,19 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_decremental_setting.png}
-    \caption{all size all files - time ms vs size decremental setting}
+    \caption{Runtime (ms) vs graph size (decremental setting).}
     \label{fig:all_size_all_files:time_ms_vs_size_decremental_setting}
 \end{figure}
 
-% ================== all_size_all_files / time_ms_vs_size_incremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting} here.
+
+% ================== all_size_big_files / time_ms_vs_size_incremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting} here.
 % (Explain what this specific plot shows and the key takeaway.)
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_incremental_setting.png}
-    \caption{all size all files - time ms vs size incremental setting}
-    \label{fig:all_size_all_files:time_ms_vs_size_incremental_setting}
+    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_incremental_setting.png}
+    \caption{Runtime (ms) vs graph size (incremental setting), including larger graphs for faster algorithms.}
+    \label{fig:all_size_big_files:time_ms_vs_size_incremental_setting}
 \end{figure}
 
 % ================== all_size_big_files / time_ms_vs_size_decremental_setting.png ==================
@@ -1494,18 +1502,8 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_decremental_setting.png}
-    \caption{all size big files - time ms vs size decremental setting}
+    \caption{Runtime (ms) vs graph size (decremental setting), including larger graphs for faster algorithms.}
     \label{fig:all_size_big_files:time_ms_vs_size_decremental_setting}
-\end{figure}
-
-% ================== all_size_big_files / time_ms_vs_size_incremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_incremental_setting.png}
-    \caption{all size big files - time ms vs size incremental setting}
-    \label{fig:all_size_big_files:time_ms_vs_size_incremental_setting}
 \end{figure}
 
 \begin{table}[ht]
@@ -1520,12 +1518,12 @@ We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the alg
 \toprule
 Algorithm & Average max distance & Average time (ms) \\
 \midrule
-mdri & 1265.28 & 38.10 \\
-dynamic mdri & 1384.95 & 1.06 \\
-alpha approximate gonzalez algorithm & 1516.90 & 4.62 \\
-dynamic alpha gon & 1543.89 & 1.84 \\
-fully dynamic & 1560.47 & 129.55 \\
-fully dynamic bfs & 1852.10 & 96.58 \\
+MDRI & 1265.28 & 38.10 \\
+$\alpha$-Approximate Gonzalez & 1516.90 & 4.62 \\
+Dynamic MDRI & 1384.95 & 1.06 \\
+Fully Dynamic & 1560.47 & 129.55 \\
+Fully Dynamic BFS & 1852.10 & 96.58 \\
+Fully Dynamic Heuristic & 1543.89 & 1.84 \\
 \bottomrule
 \end{tabular}
 
@@ -1537,13 +1535,13 @@ fully dynamic bfs & 1852.10 & 96.58 \\
 \toprule
 Algorithm & Average max distance & Average time (ms) \\
 \midrule
-mdri & 1272.34 & 37.83 \\
-alpha approximate gonzalez algorithm & 1516.53 & 4.63 \\
-dynamic alpha gon & 1557.26 & 3.04 \\
-fully dynamic & 1560.26 & 130.15 \\
-decremental algorithm & 1770.04 & 0.51 \\
-fully dynamic bfs & 1851.38 & 97.28 \\
-decremental 2 approx & 1947.47 & 59.85 \\
+MDRI & 1272.34 & 37.83 \\
+$\alpha$-Approximate Gonzalez & 1516.53 & 4.63 \\
+Decremental & 1947.47 & 59.85 \\
+Decremental Heuristic & 1770.04 & 0.51 \\
+Fully Dynamic & 1560.26 & 130.15 \\
+Fully Dynamic BFS & 1851.38 & 97.28 \\
+Fully Dynamic Heuristic & 1557.26 & 3.04 \\
 \bottomrule
 \end{tabular}
 
