@@ -149,43 +149,44 @@ def metric_vs_all_sizes(
 if __name__ == "__main__":
     df = load_results()
     print(df["filename"].unique())
-    df = df[df["filename"].isin(FILES_TO_CONSIDER)]
-    if (FILERS_ALGORITHMS):
-        df = df[df["algorithm"].isin(ALGORITHMS_TO_CONSIDER)]
-    metrics = [
-        ("time_ms", "Time (ms)", "time vs graph size"),
-        ("max_dist", "Maximum dist", "max dist vs graph size"),
-        # ("avg_dist", "Average avg dist", "avg dist vs max file size per algorithm"),
-    ]
-    for setting in ("incremental_setting", "decremental_setting"):
-        for metric_col, y_label, stem in metrics:
-            avg = None
-            if USE_ALL_SIZE:
-                avg = metric_vs_all_sizes(
-                    df,
-                    metric_col,
-                    dynamic_setting=setting,
-                    k_value=K_VALUE,
-                )
-            else:
-                avg = average_metric_per_file_at_max_size(
-                    df,
-                    metric_col,
-                    dynamic_setting=setting,
-                    k_value=K_VALUE,
-                )
+    print(df["k"].unique())
+    # df = df[df["filename"].isin(FILES_TO_CONSIDER)]
+    # if (FILERS_ALGORITHMS):
+    #     df = df[df["algorithm"].isin(ALGORITHMS_TO_CONSIDER)]
+    # metrics = [
+    #     ("time_ms", "Time (ms)", "time vs graph size"),
+    #     ("max_dist", "Maximum dist", "max dist vs graph size"),
+    #     # ("avg_dist", "Average avg dist", "avg dist vs max file size per algorithm"),
+    # ]
+    # for setting in ("incremental_setting", "decremental_setting"):
+    #     for metric_col, y_label, stem in metrics:
+    #         avg = None
+    #         if USE_ALL_SIZE:
+    #             avg = metric_vs_all_sizes(
+    #                 df,
+    #                 metric_col,
+    #                 dynamic_setting=setting,
+    #                 k_value=K_VALUE,
+    #             )
+    #         else:
+    #             avg = average_metric_per_file_at_max_size(
+    #                 df,
+    #                 metric_col,
+    #                 dynamic_setting=setting,
+    #                 k_value=K_VALUE,
+    #             )
             
-            if avg.empty:
-                print(f"No data for setting '{setting}' and metric '{metric_col}', skipping.")
-                continue
-            filename = f"{metric_col}_vs_max_size_{setting}.png"
-            if K_VALUE is not None:
-                filename = f"{metric_col}_vs_max_size_{setting}_K_{K_VALUE}.png"
-            output_file = plot_metric_vs_size(
-                avg,
-                y_col=metric_col,
-                y_label=y_label,
-                save_path=PLOTS_DIR / filename,
-                title=f"{stem} ({setting})",
-            )
-            print(f"Saved plot to {output_file}")
+    #         if avg.empty:
+    #             print(f"No data for setting '{setting}' and metric '{metric_col}', skipping.")
+    #             continue
+    #         filename = f"{metric_col}_vs_max_size_{setting}.png"
+    #         if K_VALUE is not None:
+    #             filename = f"{metric_col}_vs_max_size_{setting}_K_{K_VALUE}.png"
+    #         output_file = plot_metric_vs_size(
+    #             avg,
+    #             y_col=metric_col,
+    #             y_label=y_label,
+    #             save_path=PLOTS_DIR / filename,
+    #             title=f"{stem} ({setting})",
+    #         )
+    #         print(f"Saved plot to {output_file}")

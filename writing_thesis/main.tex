@@ -319,7 +319,6 @@ The algorithm continues until every node is either contained in the set or has d
             Dijkstra$(G, v, d)$\;
         }
     }
-
     \Return $S$\;
 }
 \caption{Maximal Distance-$r$ Independent Set Algorithm}
@@ -1306,53 +1305,48 @@ Additionally, a few visualizations of the $k$-center outputs are included below.
 	\label{fig:vis_centers}
 \end{figure}
 
-\clearpage
 \subsection{Results for dynamic algorithms}
+We conducted the experiments on the same road network datasets that were used for evaluating the static algorithms. In contrast to the static setting, the dynamic algorithms are executed for graph sizes $1, 2, \dots, n$ in the incremental scenario and $n, n-1, \dots, 1$ in the decremental scenario so each algorithm is executed $n$ times more often than in the static case.
 
+This substantially increases the overall computational cost and renders experiments on very large graphs infeasible. Therefore, we restrict the graph size to $n = 10^4$ for the slower algorithms (which already corresponds to approximately $10^8$ operations for a linear-time algorithm) and to $5 \times 10^4$ for the faster algorithms.
 
-% \subsubsection{Tools Used}
+We use two static algorithms as baseline dynamic algorithms without additional heuristics for benchmarking purposes. The MDRI algorithm (Algorithm~\ref{algo:mdri}) is included because it provides the best solution quality among the evaluated methods. The $\alpha$-approximate Gonzalez algorithm (Algorithm~\ref{algo:alpha_gonzalez}) is included because it achieves the fastest running time. The standard Gonzalez algorithm is neither superior in solution quality nor in runtime performance and is therefore omitted from the dynamic evaluation.
 
-% Python libraries \textbf{matplotlib} and \textbf{pandas} were used to produced the plots and processing data.
+We conduct the experiments in two settings: an incremental setting and a decremental setting. In the incremental setting, we start with a graph consisting of a single node and iteratively add nodes until the maximum size of the road network graph is reached. In the decremental setting, we start with the full graph provided in the dataset and remove one node per update until the graph size is reduced to one. The addition and removal of nodes are performed according to Algorithm~\ref{algo:dynamic_connected_ordering}.
 
-% ================== all_size_all_files / time_ms_vs_size_decremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_decremental_setting.png}
-    \caption{all size all files - time ms vs size decremental setting}
-    \label{fig:all_size_all_files:time_ms_vs_size_decremental_setting}
-\end{figure}
+Below, we list the dynamic algorithms evaluated in our experiments. The same terminology is used consistently in the plots.
 
-% ================== all_size_all_files / time_ms_vs_size_incremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_incremental_setting.png}
-    \caption{all size all files - time ms vs size incremental setting}
-    \label{fig:all_size_all_files:time_ms_vs_size_incremental_setting}
-\end{figure}
+\begin{itemize}
+    \item \textbf{Incremental Setting}
+    \begin{enumerate}
+        \item Dynamic MDRI (Algorithm~\ref{algo:dynamic_mdri_with_new_node}): maintains a maximal distance-$r$ independent set under node insertions with a single Dijkstra (Algorithm~\ref{algo:dijkstra_proc}) run.
+    \end{enumerate}
+    
+    \item \textbf{Decremental Setting}
+    \begin{enumerate}
+        \item Decremental: Decremental 2-Approximation Algorithm (Algorithm~\ref{algo:decremental_2_approx_after_deleted_node}): recomputes affected clusters for all $\log_{\varepsilon/2}(nW)$ distance-$r$ independent sets after a node deletion while preserving the 2-approximation guarantee.
+        \item Decremental with Heuristic (Algorithm~\ref{algo:decremental_k_centers_fast}): Upon a node deletion, no recomputation is carried out; the algorithm proceeds using the previously maintained $\log_{\varepsilon/2}(nW)$ distance-$r$ independent sets without modification.
+    \end{enumerate}
+    
+    \item \textbf{Fully Dynamic Setting}
+    \begin{enumerate}
+        \item Fully Dynamic Algorithm: Algorithm~\ref{algo:fully_dynamic_k_center} as provided by~\cite{DynamicKCenter} but using Dijkstra.
+        \item Fully Dynamic BFS: Algorithm~\ref{algo:fully_dynamic_k_center} as provided by~\cite{DynamicKCenter} using BFS (Algorithm~\ref{algo:bfs}).
+        \item Fully Dynamic with Heuristic — $\alpha$-Approximate Gonzalez algorithm that performs updates only when the maximum distance changes, using Algorithm~\ref{algo:super_node_heuristic}.
+    \end{enumerate}
+\end{itemize}
 
-% ================== all_size_big_files / time_ms_vs_size_decremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_decremental_setting.png}
-    \caption{all size big files - time ms vs size decremental setting}
-    \label{fig:all_size_big_files:time_ms_vs_size_decremental_setting}
-\end{figure}
+To clearly illustrate the observed trends, we average the maximum distance to the $k$-centers (i.e., the objective value of the optimization problem) and plot it against the graph size, where the final point corresponds to the maximum size of the road network graph provided in the dataset. To observe more fine-grained trends, we plot the running time against all graph sizes in Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting}, Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, 
+and Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting}.
 
-% ================== all_size_big_files / time_ms_vs_size_incremental_setting.png ==================
-% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting} here.
-% (Explain what this specific plot shows and the key takeaway.)
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_incremental_setting.png}
-    \caption{all size big files - time ms vs size incremental setting}
-    \label{fig:all_size_big_files:time_ms_vs_size_incremental_setting}
-\end{figure}
+In our experiments, we observed that the following algorithms were significantly faster and scaled to larger graphs: the $\alpha$-Approximate Gonzalez algorithm, Dynamic MDRI (Incremental), Decremental with Heuristic, and Fully Dynamic with Heuristic. Therefore, these algorithms were additionally evaluated and compared on larger graphs beyond those used in the full experimental study.
+
+The following values of $k$ were considered in the implementation: $k \in \{5, 10, 15, 20, 25, 30, 200, 500\}$. Since certain trends—such as the Decremental algorithm outperforming the Fully Dynamic algorithm (see Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_decremental_setting_K_500}) are observable only for larger values of $k$, we additionally present separate plots for $k = 500$.
+
+The following plots illustrate the experimental results. Running time is measured in milliseconds. Distances correspond to edge weights; while treated as unitless in the implementation, they represent distances in meters in the underlying road network.
+
+We also provide Table~\ref{tab:algorithm_summary_both}, which summarizes the algorithms based on their average maximum distance and runtime.
+
 
 % ================== max_size_all_files / max_dist_vs_max_size_decremental_setting.png ==================
 % TODO: Write about Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting} here.
@@ -1474,6 +1468,46 @@ Additionally, a few visualizations of the $k$-center outputs are included below.
     \label{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting}
 \end{figure}
 
+% ================== all_size_all_files / time_ms_vs_size_decremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_decremental_setting.png}
+    \caption{all size all files - time ms vs size decremental setting}
+    \label{fig:all_size_all_files:time_ms_vs_size_decremental_setting}
+\end{figure}
+
+% ================== all_size_all_files / time_ms_vs_size_incremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/all_size_all_files/time_ms_vs_size_incremental_setting.png}
+    \caption{all size all files - time ms vs size incremental setting}
+    \label{fig:all_size_all_files:time_ms_vs_size_incremental_setting}
+\end{figure}
+
+% ================== all_size_big_files / time_ms_vs_size_decremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_decremental_setting.png}
+    \caption{all size big files - time ms vs size decremental setting}
+    \label{fig:all_size_big_files:time_ms_vs_size_decremental_setting}
+\end{figure}
+
+% ================== all_size_big_files / time_ms_vs_size_incremental_setting.png ==================
+% TODO: Write about Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting} here.
+% (Explain what this specific plot shows and the key takeaway.)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/all_size_big_files/time_ms_vs_size_incremental_setting.png}
+    \caption{all size big files - time ms vs size incremental setting}
+    \label{fig:all_size_big_files:time_ms_vs_size_incremental_setting}
+\end{figure}
+
 \begin{table}[ht]
 \centering
 
@@ -1514,5 +1548,10 @@ decremental 2 approx & 1947.47 & 59.85 \\
 \end{tabular}
 
 \end{table}
+
+\clearpage
+\section{Conclusions and Future Work}
+\label{sec:discussion_conclusion}
+
 
 \end{document}
