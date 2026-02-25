@@ -95,16 +95,15 @@ We present and experimentally evaluate two contributions of this thesis. Here, $
 We first consider the incremental setting, where nodes are added together with some incident edges.
 
 \begin{theorem}[Incremental Algorithm]
+\label{theo:theorem1}
     Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} nW \right)$ where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph.
-    \label{theo:theorem1}
 \end{theorem}
 
 We next consider the decremental setting, where nodes are deleted together with their incident edges.
 
 \begin{theorem}[Decremental Algorithm]
+\label{theo:theorem2}
     Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. Also, $W$ denotes the maximum edge weight in $E$.
-
-    \label{theo:theorem2}
 \end{theorem}
 
 It is also worth noting that the dynamic algorithms presented in~\cite{DynamicKCenter} operate under edge updates, whereas this thesis focuses on node updates. Neither model is a strict subset of the other. In the dynamic edge setting, new nodes cannot be added and existing nodes cannot be removed; in particular, if all edges incident to a node are deleted, that node must necessarily become a center. Whereas, in the dynamic node setting, edges cannot be added or removed independently: edges are added only when a new node is inserted and are removed only when a node is deleted.
@@ -606,6 +605,7 @@ This section focuses on algorithms for the $k$-center problem on dynamic graphs 
 \end{enumerate}
 
 \begin{lemma}[$(2+\varepsilon)$-Approximation in Dynamic Graphs]
+\label{lem:approx_dynamic}
 For a weighted graph $G$, let $n$ denote the maximum number of nodes that may appear in the graph, 
 $W$ the maximum possible edge weight, and $\varepsilon > 0$ a fixed accuracy parameter. 
 If maximal distance-$r$ independent sets are maintained for all
@@ -613,7 +613,6 @@ If maximal distance-$r$ independent sets are maintained for all
 r \in \{ (1+\varepsilon/2)^i \mid (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \},
 \]
 then a $(2+\varepsilon)$-approximation for the $k$-center problem can be obtained by selecting the smallest value of $r$ for which the corresponding set contains at most $k$ nodes.
-\label{lem:approx_dynamic}
 \end{lemma}
 
 Proof for Lemma~\ref{lem:approx_dynamic} is trivial since each set is maximal for all 
@@ -727,6 +726,7 @@ This completes the proof of Theorem~\ref{theo:theorem1}.
 In this setting, a node along with its incident edges is removed from the graph in each update.
 
 \begin{observation}[Distances from $k$-centers after deletion of a node]
+\label{obs:decremental_observation}
 In our setting, upon the deletion of a node, the optimal value of the $k$-center problem may either increase or decrease. 
 It may increase because certain shortest paths can become longer, thereby increasing the maximum distance to a center. 
 Conversely, it may decrease since the deleted node no longer needs to be covered, reducing the number of nodes that must be served by the $k$ centers.
@@ -734,7 +734,6 @@ Conversely, it may decrease since the deleted node no longer needs to be covered
 A decremental algorithm is proposed in~\cite{DynamicKCenter}; however, it cannot be applied in our setting, as the authors consider edge updates. 
 In the edge-deletion model, the optimal value of the $k$-center problem can only increase, and their algorithm relies on this monotonicity property. 
 Therefore, we cannot directly use the algorithm presented in~\cite{DynamicKCenter}.
-\label{obs:decremental_observation}
 \end{observation}
 
 As in the incremental setting, our approach is based on the maximal distance-$r$ independent set (MDRI) algorithm (Algorithm~\ref{algo:mdri}). However, unlike in the incremental version, where we exploit the constructive nature of the static MDRI algorithm, applying the same idea in the decremental setting is not straightforward, as any node may be removed from the graph.
@@ -1553,45 +1552,121 @@ Fully Dynamic Heuristic & 1557.26 & 3.04 \\
 \label{sec:discussion_conclusion}
 
 In this section we summarise the main findings of our dynamic experiments.  We first discuss
-the solution suality of the algorithms in terms of the objective value (i.e., the
+the solution quality of the algorithms in terms of the objective value (i.e., the
 maximum distance from any node to its nearest centre).  We then analyse the running
 times and highlight how the incremental, decremental and fully dynamic algorithms
 compare in terms of update costs and scalability.
+
+Furthermore, fully dynamic algorithms are capable of handling both incremental and decremental updates within the same problem instance. However, since the experiments were conducted only in two separate settings:incremental and decremental, the results for the fully dynamic algorithms have been discussed alongside these respective settings and summarized in the final remarks~\ref{subsec:final_remarks}.
 
 \subsection{Solution Quality Analysis}
 \label{subsec:solution_quality}
 
 The plots in Figures~\ref{fig:max_size_all_files:max_dist_vs_max_size_incremental_setting}--\ref{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting}
-report the maximum distance to the centres averaged over all values of~$k$ and over all
-input graphs.  These curves reveal clear differences between the incremental, decremental
+report the maximum distance to the centres averaged over all values of~$k$ and updates. These curves reveal clear differences between the incremental, decremental
 and fully dynamic algorithms.
 
 \subsubsection{Incremental algorithms}
+Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_incremental_setting} shows that MDRI, followed by Dynamic MDRI, provides the best solution quality. This was expected, as the MDRI algorithm performs best in terms of quality compared to the other algorithms. In contrast, the Fully Dynamic BFS algorithm performs the worst in terms of solution quality. This is also expected, since it does not consider edge weights.
 
+Figure~\ref{fig:max_size_all_files_K500:max_dist_vs_max_size_incremental_setting_K_500} ($k = 500$) shows the same trend. The Fully Dynamic BFS algorithm performs even worse in this setting, since the clusters are smaller for $k = 500$. As a result, BFS has fewer edges over which the effect of ignoring edge weights can average out, which further degrades its solution quality.
+
+Figure~\ref{fig:max_size_big_files:max_dist_vs_max_size_incremental_setting} considers larger graphs; however, these instances were evaluated only with the faster algorithms. The results show that the Dynamic MDRI algorithm achieves the best solution quality among the scalable algorithms, although the margin of improvement is relatively small.
 
 \subsubsection{Decremental algorithms}
+Figure~\ref{fig:max_size_all_files:max_dist_vs_max_size_decremental_setting} shows that the Decremental algorithm (with the $2$-approximation guarantee) yields the lowest solution quality. This is likely due to the fact that the clusters do not take into account the closeness of centers from other clusters; rather, they simply run the MDRI algorithm independently within each cluster. 
 
+However, the average solution quality is only about $25$--$30\%$ worse than that of the best-performing algorithm (MDRI). Therefore, the experimental results do not contradict the theoretical $2$-approximation guarantee of the algorithm.
 
-\subsubsection{Fully dynamic algorithms}
+Figure~\ref{fig:max_size_all_files_K500:max_dist_vs_max_size_decremental_setting_K_500} ($k = 500$) shows that the Fully Dynamic BFS algorithm by far yields the lowest solution quality. Apart from this, all other algorithms perform almost identically in terms of solution quality.
+
+Figure~\ref{fig:max_size_big_files:max_dist_vs_max_size_decremental_setting}, which considers larger graphs and only the faster algorithms, shows that the algorithms perform similarly in terms of solution quality. Although the decremental heuristic algorithm performs slightly worse, it still works surprisingly well against an oblivious adversary, despite its simplicity.
 
 
 \subsection{Running Time Analysis}
 \label{subsec:time}
 The plots in Figures~\ref{fig:max_size_all_files:time_ms_vs_max_size_incremental_setting}--\ref{fig:max_size_big_files:time_ms_vs_max_size_decremental_setting}
-display the running time of each algorithm as a function of the maximum size of the graph and 
+display the running time of each algorithm averaged over all values of~$k$ and updates as a function of the maximum size of the graph and 
 the plots in Figures~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}--\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}
-display the running time of each algorithm as a function of the size of the graph.
+display the running time of each algorithm averaged over all values of~$k$ as a function of the size of the graph. In these experiments, incremental, decremental, and fully dynamic algorithms were compared.
 
 \subsubsection{Incremental algorithms}
+Figure~\ref{fig:max_size_all_files:time_ms_vs_max_size_incremental_setting} and Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_incremental_setting_K_500} ($k = 500$) show a very similar picture in terms of update time. Both figures indicate that the Fully Dynamic algorithm is the slowest, even slower than the static algorithms, followed by the Fully Dynamic BFS variant.
 
+The following algorithms exhibit fast update times: Dynamic MDRI, $\alpha$-approximate Gonzalez, and the Fully Dynamic heuristic.
+
+These faster algorithms were therefore evaluated on larger graphs. The corresponding results are shown in Figure~\ref{fig:max_size_big_files:time_ms_vs_max_size_incremental_setting}, which demonstrates that the Dynamic MDRI algorithm is the fastest, followed by the Fully Dynamic heuristic algorithm. The $\alpha$-approximate Gonzalez algorithm, which is a static algorithm, comes next in terms of runtime.
+
+Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting} and Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting} plot the runtime per update as a function of the graph size after each update. From Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, we observe that the Dynamic MDRI algorithm consistently achieves low update times.
+
+In Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting}, we observe noticeable spikes in the runtime of the Fully Dynamic Heuristic algorithm. These spikes occur because the algorithm invokes the $\alpha$-approximate Gonzalez algorithm whenever the maximum distance changes. If the maximum distance does not change, the $k$-centers are not recomputed. However, checking whether the maximum distance has changed requires running Dijkstra’s algorithm. This additional computation explains why the spikes are even higher than the runtime of the $\alpha$-approximate Gonzalez algorithm itself.
 
 \subsubsection{Decremental algorithms}
+Figure~\ref{fig:max_size_all_files:time_ms_vs_max_size_decremental_setting} and Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_decremental_setting_K_500} ($k = 500$) show a very similar picture in terms of update time. Both figures indicate that the Fully Dynamic algorithm is the slowest, even slower than the static algorithms, followed by the Fully Dynamic BFS variant.
+
+One important distinction appears in Figure~\ref{fig:max_size_all_files_K500:time_ms_vs_max_size_decremental_setting_K_500} for $k = 500$. In this setting, the Decremental algorithm (with the $2$-approximation guarantee) comes much closer to the MDRI algorithm in terms of update speed.
+
+This behavior can be explained by the fact that the number of clusters updated in each step is 
+\[
+\log_{1+\varepsilon/2}(nW),
+\]
+where $n$ denotes the number of nodes in the initial graph and $W$ denotes the maximum edge weight in the initial graph. Notably, this quantity is independent of $k$. Therefore, as $k$ increases, the relative overhead associated with maintaining $k$ centers grows for the other algorithms, which gives a relative advantage to the decremental algorithm.
+
+The fastest algorithms in the decremental setting were the Decremental heuristic, the Fully Dynamic heuristic algorithm, and the $\alpha$-approximate Gonzalez algorithm (in ascending order of update time), as shown in Figure~\ref{fig:max_size_big_files:time_ms_vs_max_size_decremental_setting}. This is in line with our expectations, as the Decremental heuristic algorithm has an update time of 
+\[
+O\!\left(\log_{1+\varepsilon/2}(nW)\right),
+\]
+making it the fastest among the evaluated algorithms. Here, $n$ denotes the number of nodes in the initial graph and $W$ denotes the maximum edge weight in the initial graph.
+
+Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting} and Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting} plot the runtime per update as a function of the graph size after each update in the decremental setting. 
+
+Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting} shows that the Decremental heuristic algorithm is consistently faster than the other algorithms. We can also observe spikes in the Decremental ($2$-approximate) algorithm. These spikes occur exactly at the graph sizes present in the data set.
+
+This behavior can be explained as follows: during the first update, the cluster size is $n$, and the MDRI algorithm is executed for all 
+\[
+\log_{1+\varepsilon/2}(nW)
+\]
+independent sets, where $n$ denotes the number of nodes in the initial graph and $W$ denotes the maximum edge weight in the initial graph. This initial overhead results in the observed spikes.
+
+In Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, we again observe spikes in the Decremental Heuristic algorithm exactly at the graph sizes present in the data set. This occurs because, during the first update, it is necessary to construct all 
+\[
+\log_{1+\varepsilon/2}(nW)
+\]
+independent sets using the MDRI algorithm, which leads to a higher initial computational overhead.
 
 
-\subsubsection{Fully dynamic algorithms}
+\subsection{Final remarks}
+\label{subsec:final_remarks}
+This thesis presented a comprehensive study of the $k$-center problem on sparse dynamic graphs under node insertions and deletions. In addition to implementing static algorithms: MDRI, the classical Gonzalez farthest-point heuristic, and its $\alpha$-approximate variant, we developed new deterministic incremental and decremental algorithms for the node-update model.
 
+The static algorithms experiments revealed that the greedy algorithms provide good solutions with very low runtimes across a range of road network graphs. The $\alpha$-approximate Gonzalez algorithm consistently achieved the lowest running time among the static algorithms and the MDRI algorithm provided the best solution quality on static graphs. Therefore, these algorithms were chosen as baselines for the dynamic graph experiments.
+
+The dynamic experiments focused on incremental, decremental and fully dynamic
+algorithms and compared their solution quality and update times.
+
+We summarize the key takeaways for each update setting as follows:
+
+\begin{enumerate}
+    \item \textbf{Incremental setting:}  
+    The Dynamic MDRI (Algorithm~\ref{algo:dynamic_mdri_with_new_node}) algorithm was the fastest algorithm and a very close runner-up in solution quality compared to MDRI, while the speed difference between the two was substantial. For most practical use cases, the Dynamic MDRI algorithm would therefore be the preferred choice. Moreover, it provides an approximation guarantee and is faster than all implemented static algorithms.
+
+    \item \textbf{Decremental setting:}  
+    The Decremental Heuristic algorithm (Algorithm~\ref{algo:decremental_k_centers_fast}) was the fastest algorithm in this setting; however, it does not provide any approximation guarantee. Although it performs well on average against an oblivious adversary, making it a practical choice when speed is the primary concern, it may not be suitable in scenarios where theoretical guarantees are required. If an approximation guarantee is necessary, the fastest algorithm with such a guarantee is the static $\alpha$-approximate Gonzalez algorithm (Algorithm~\ref{algo:alpha_gonzalez}).
+
+    \item \textbf{Fully dynamic setting:}  
+    The Fully Dynamic Heuristic algorithm (using heuristic Algorithm~\ref{algo:super_node_heuristic}) was the fastest fully dynamic algorithm. Similar to the Decremental Heuristic algorithm, it does not provide an approximation guarantee but performs well in practice. If an approximation guarantee is required, the fastest algorithm with such a guarantee remains the static $\alpha$-approximate Gonzalez algorithm (Algorithm~\ref{algo:alpha_gonzalez}).
+\end{enumerate}
+
+Table~\ref{tab:algorithm_summary_both} provides a numerical summary of the results. We observe that the values reported in the table are consistent with our interpretations derived from the plots.
 
 \subsection{Future work}
-\label{subsec:future-work}
+\label{subsec:future_work}
+
+A natural extension of this work is the development of faster decremental and fully dynamic algorithms for the $k$-center problem on graphs undergoing node updates, while maintaining strong approximation guarantees and practical efficiency. In particular, handling node deletions remains challenging, as the removal of a single vertex can substantially alter the structure of the graph and affect the clustering solution.
+
+From a practical perspective, further algorithm engineering could also be explored. This includes improved data structures for maintaining distance-$r$ independent sets, more refined center replacement heuristics after deletions, and parallelization of update procedures. Such improvements may significantly reduce running times in fully dynamic scenarios.
+
+Finally, extending the model beyond node updates to include edge insertions and deletions would provide a more general dynamic framework. Although this setting is more complex, it would increase applicability to real-world systems where both vertices and connections may change over time.
 
 \end{document}
+
