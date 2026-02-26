@@ -288,7 +288,7 @@ We implemented the following three algorithms for approximating the $k$-center p
 \subsection{Maximal Distance-\texorpdfstring{$r$}{r} Independent Set (MDRI)}
 This algorithm is based on computing a distance-$r$ independent set, where the value of $r$ is found using binary search. A set is considered distance-$r$ independent if all pairs of nodes in the set are more than distance $r$ apart. A set is considered a maximal distance-$r$ independent set if no additional node can be added without violating the distance-$r$ independence property.
 
-By definition, if we consider a maximal distance-$r$ independent set as our set of $k$ centers, we can ensure that the maximum distance from any node to its nearest center is at most $r$ (since maximality ensures that no node is at a distance greater than $r$ from the set). Therefore, the goal is to find the largest feasible value of $r$ such that the corresponding maximal distance-$r$ independent set has size at most $k$. This can be achieved using binary search (see Algorithm~\ref{algo:binary_search}).
+By definition, if we consider a maximal distance-$r$ independent set as our set of $k$ centers, we can ensure that the maximum distance from any node to its nearest center is at most $r$ (since maximality ensures that no node is at a distance greater than $r$ from the set). Therefore, the goal is to find the smallest feasible value of $r$ such that the corresponding maximal distance-$r$ independent set has size at most $k$. This can be achieved using binary search (see Algorithm~\ref{algo:binary_search}).
 
 The following Algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ independent set is based on the method described in~\cite{StaticKCenter}.
 
@@ -362,7 +362,7 @@ The MDRI approach was also implemented using a heuristic starting point, describ
 \subsubsection{Time complexity}
 The maximal distance-$r$ independent set algorithm (see Algorithm~4) runs in time $$\mathcal{O}(n \log^2 n + m \log n),$$ as shown by~\cite{StaticKCenter}. Hence, the total time to find the $k$-centers using binary search is $$\mathcal{O}((m + n \log n) \log n \log(n / \varepsilon)),$$ for a $(2+\varepsilon)-approximation$ of the $k$-center problem, where $\varepsilon > 0$.
 
-This time complexity is based on the the fact (see Lemma 2.1 in ~\cite{StaticKCenter}) that the expected number of times we call Dijkstra is O(log(n)).
+This time complexity is based on the fact (see Lemma 2.1 in ~\cite{StaticKCenter}) that the expected number of times we call Dijkstra is O(log(n)).
 
 Note that this complexity analysis assumes that the \texttt{DecreaseKey} operation in Dijkstra's algorithm runs in $\mathcal{O}(1)$ time, which holds when using a Fibonacci heap. However, since standard binary heaps are often faster in practice, we used a standard heap implementation. This adds a $\log n$ factor to our time complexity, matching the complexity given by~\cite{Tho05}.
 
@@ -385,11 +385,12 @@ This is a classic 2-approximation algorithm for the $k$-center problem. It start
 
     \While{$|S| < k$}{
         $S \gets S \cup \{v\}$\;
+        Dijkstra$(G, v, d)$\;
         $maxDistance \gets -1$\;
         $furthestNode \gets -1$\;
 
         \ForEach{$u \in V$}{
-            \If{$d[v] > maxDistance$}{
+            \If{$d[u] > maxDistance$}{
                 $maxDistance \gets d[u]$\;
                 $furthestNode \gets u$\;
             }
@@ -420,11 +421,12 @@ The Gonzalez's Algorithm was also implemented using a heuristic starting point, 
 
     \While{$|S| < k$}{
         $S \gets S \cup \{v\}$\;
+        Dijkstra$(G, v, d)$\;
         $maxDistance \gets -1$\;
         $furthestNode \gets -1$\;
 
         \ForEach{$u \in V$}{
-            \If{$d[v] > maxDistance$}{
+            \If{$d[u] > maxDistance$}{
                 $maxDistance \gets d[u]$\;
                 $furthestNode \gets u$\;
             }
@@ -793,7 +795,7 @@ where $w(u_1,u_2)$ denotes the weight of the edge $(u_1,u_2)$.
 This follows because there exists a path from $c_1$ to $u_2$ that goes through $u_1$, and $d(\cdot,\cdot)$ denotes the shortest-path distance.
 
 After deleting $u_1$, distances between nodes that do not rely on $u_1$ remain unchanged. 
-In particular, the shortest path from $c_2$ to $u_2$ does not depend on $u_1$, since otherwise $u_2$ would not have been assigned to $c_2$ as its closest center.
+In particular, the shortest path from $c_2$ to $u_2$ does not depend on $u_1$, since otherwise $u_2$ would not have been assigned to $c_2$ as its closest center (assuming consistent tie-breaking).
 
 Therefore, deleting $u_1$ does not cause $u_2$ to switch its closest center from $c_2$ to $c_1$. 
 Hence, the deletion of a node affects only its own cluster and does not impact other clusters.
@@ -1347,7 +1349,7 @@ Below, we list the dynamic algorithms evaluated in our experiments. The same ter
     \end{enumerate}
 \end{itemize}
 
-To clearly illustrate the observed trends, we average the maximum distance to the $k$-centers (i.e., the objective value of the optimization problem) and plot it against the graph size, where the final point corresponds to the maximum size of the road network graph provided in the dataset. To observe more fine-grained trends, we plot the running time against all graph sizes for selected representative algorithms in Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting}, Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, 
+To clearly illustrate the observed trends, we average the maximum distance to the $k$-centers (i.e., the objective value of the optimization problem) and plot it against the graph size, where the final point corresponds to the maximum size of the road network graph provided in the dataset. To observe more fine-grained trends, we plot the running time against all graph sizes in Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting}, Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, 
 and Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting}.
 
 In our experiments, we observed that the following algorithms were significantly faster and scaled to larger graphs: the $\alpha$-Approximate Gonzalez algorithm, Dynamic MDRI (Incremental), Decremental with Heuristic, and Fully Dynamic with Heuristic. Therefore, these algorithms were additionally evaluated and compared on larger graphs beyond those used in the full experimental study.
