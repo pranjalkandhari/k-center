@@ -77,7 +77,7 @@ In this thesis, we focus on the $k$-center problem on graphs. Given a weighted, 
 \]
 where $d_G$ denotes the shortest-path distance in $G$. The shortest-path metric induced by the graph allows the problem to be viewed as a special case of metric $k$-center. A straightforward approach is to compute all-pairs shortest-path distances and then apply a generic metric $k$-center algorithm. However, this approach is often impractical, especially for large sparse graphs, due to its high computational cost.
 
-The $k$-center problem is known to be NP-hard to approximate within a factor of $(2 - \varepsilon)$ for any $\varepsilon > 0$~\cite{HN79}. As a result, research has focused on algorithms achieving the optimal approximation factor of~$2$. In the static graph setting, several efficient approximation algorithms are known. A classical example is Gonzalez's greedy farthest-point algorithm~\cite{Gon85}, which computes a $2$-approximation by iteratively selecting the vertex farthest from the current set of centers. Another important approach is based on distance-$r$ independent sets~\cite{HS86}, which leads to $2$-approximation algorithms via binary search on the radius parameter. For sparse graphs, these techniques can be implemented efficiently and form the basis of many practical solutions~\cite{Tho05}.
+The $k$-center problem is known to be NP-hard to approximate within a factor of $(2 - \varepsilon)$ for any $\varepsilon > 0$~\cite{HN79}. As a result, research has focused on algorithms achieving the optimal approximation factor of~$2$. In the static graph setting, several efficient approximation algorithms are known. A classical example is Gonzalez's greedy farthest-point Algorithm~\cite{Gon85}, which computes a $2$-approximation by iteratively selecting the vertex farthest from the current set of centers. Another important approach is based on distance-$r$ independent sets~\cite{HS86}, which leads to $2$-approximation algorithms via binary search on the radius parameter. For sparse graphs, these techniques can be implemented efficiently and form the basis of many practical solutions~\cite{Tho05}.
 
 While the static $k$-center problem on graphs is well understood, many real-world graphs are inherently dynamic. Graphs modeling road networks, infrastructure systems, or communication networks evolve over time as vertices are added or removed. This motivates the study of \emph{dynamic} $k$-center algorithms, where the input graph is subject to updates and the solution must be maintained efficiently.
 
@@ -290,7 +290,7 @@ This algorithm is based on computing a distance-$r$ independent set, where the v
 
 By definition, if we consider a maximal distance-$r$ independent set as our set of $k$ centers, we can ensure that the maximum distance from any node to its nearest center is at most $r$ (since maximality ensures that no node is at a distance greater than $r$ from the set). Therefore, the goal is to find the largest feasible value of $r$ such that the corresponding maximal distance-$r$ independent set has size at most $k$. This can be achieved using binary search (see Algorithm~\ref{algo:binary_search}).
 
-The following algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ independent set is based on the method described in~\cite{StaticKCenter}.
+The following Algorithm~\ref{algo:mdri} for computing a maximal distance-$r$ independent set is based on the method described in~\cite{StaticKCenter}.
 
 The main idea behind computing a maximal distance-$r$ independent set is as follows. 
 We begin by adding an arbitrary node to the set and running Dijkstra’s algorithm (see Algorithm~\ref{algo:dijkstra_proc}) from the current set. Then, we consider another node (chosen arbitrarily) and check whether its distance to the set is at least $r$. If its distance is less than $r$, it is skipped; otherwise, it is added to the set, and Dijkstra’s algorithm is executed again from the updated set.
@@ -324,7 +324,7 @@ The algorithm continues until every node is either contained in the set or has d
 \label{algo:mdri}
 \end{algorithm}
 
-The MDRI approach was also implemented using a heuristic starting point, described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in algorithm~\ref{algo:mdri_heuristic}.
+The MDRI approach was also implemented using a heuristic starting point, described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in Algorithm~\ref{algo:mdri_heuristic}.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -333,7 +333,7 @@ The MDRI approach was also implemented using a heuristic starting point, describ
 \BlankLine
 
 \SetKwProg{Proc}{procedure}{}{end procedure}
-\Proc{$r$-IndSetHueristic$(G, r)$}{
+\Proc{$r$-IndSetHeuristic$(G, r)$}{
     $S \gets \emptyset$ \tcp{Distance-$r$ Independent Set}
     $T \gets V$ \tcp{Candidate Set}
     $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
@@ -369,7 +369,7 @@ Note that this complexity analysis assumes that the \texttt{DecreaseKey} operati
 Despite this, our algorithm is simpler to implement and is likely to be faster in practice due to its simplicity—although we did not implement the algorithm from~\cite{Tho05}, so this cannot be confirmed with certainty.
 
 \subsection{Gonzalez's Algorithm}
-This is a classic 2-approximation algorithm for the $k$-center problem. It starts from an initial center and iteratively selects the node that is farthest from the current set of centers. This greedy approach ensures that the selected centers are well spread out, leading to a worst-case 2-approximation as shown in~\cite{StaticKCenter}. The procedure is detailed is algorithm~\ref{algo:gonzalez}.
+This is a classic 2-approximation algorithm for the $k$-center problem. It starts from an initial center and iteratively selects the node that is farthest from the current set of centers. This greedy approach ensures that the selected centers are well spread out, leading to a worst-case 2-approximation as shown in~\cite{StaticKCenter}. The procedure is detailed is Algorithm~\ref{algo:gonzalez}.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -404,7 +404,7 @@ This is a classic 2-approximation algorithm for the $k$-center problem. It start
 \label{algo:gonzalez}
 \end{algorithm}
 
-The Gonzalez's Algorithm was also implemented using a heuristic starting point, which is computed by the \textsc{FindGoodStartingNode} method described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in algorithm~\ref{algo:gonzalez_heuristic}.
+The Gonzalez's Algorithm was also implemented using a heuristic starting point, which is computed by the \textsc{FindGoodStartingNode} method described in Algorithm~\ref{algo:find_good_start}. The corresponding procedure is presented in Algorithm~\ref{algo:gonzalez_heuristic}.
 
 \begin{algorithm}[ht]
 \DontPrintSemicolon
@@ -413,7 +413,7 @@ The Gonzalez's Algorithm was also implemented using a heuristic starting point, 
 \BlankLine
 
 \SetKwProg{Proc}{procedure}{}{end procedure}
-\Proc{GonzalezAlgorithmHueristic$(G, k)$}{
+\Proc{GonzalezAlgorithmHeuristic$(G, k)$}{
     $S \gets \emptyset$ \tcp{$k$-centers set}
     $d \gets$ array of size $|V|$ with all values set to $\infty$ \tcp{Distance array}
     $v \gets$ FindGoodStartingNode$(G)$\;
@@ -506,7 +506,7 @@ Additionally, to maintain the buckets while running Dijkstra's algorithm, a modi
 \label{algo:augmented_dijkstra}
 \end{algorithm}
 
-We describe the $\alpha$-Approximate Gonzalez's Algorithm as given in~\cite{StaticKCenter} in algorithm~\ref{algo:alpha_gonzalez}.
+We describe the $\alpha$-Approximate Gonzalez's Algorithm as given in~\cite{StaticKCenter} in Algorithm~\ref{algo:alpha_gonzalez}.
 \begin{algorithm}[ht]
 \DontPrintSemicolon
 \KwData{Weighted graph $G = (V, E, w)$ with weights in $(1, D]$}
@@ -628,10 +628,26 @@ Hence, the resulting algorithm achieves a $(2+\varepsilon)$-approximation, where
 
 \subsection{Incremental Algorithm}
 In this setting, a node is added in the graph in each update. This new node can have multiple incident edges, which connect to other existing nodes in the graph.
+In this section, we prove Theorem~\ref{theo:theorem1}.
+For convenience, we restate it below.
+
+\noindent \textbf{Theorem \ref{theo:theorem1} (Incremental Algorithm).} 
+\textit{Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} nW \right)$ where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph.}
+
+% \begin{tcolorbox}[
+%     colback=white, 
+%     colframe=kn_seeblau, 
+%     coltitle=white, 
+%     fonttitle=\bfseries, 
+%     title={Theorem 1: Incremental Algorithm},
+%     sharp corners=all % If your template uses sharp corners, otherwise remove
+% ]
+%     Given a weighted, undirected graph $G = (V, E, w)$ subject to node addition, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists an incremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( (|E| + |V|\log |V|)\,+ k \log_{1+\varepsilon/2} nW \right)$ where $W$ denotes the maximum possible edge weight and $n$ denotes the maximum number of nodes that can be inserted into the graph.
+% \end{tcolorbox}
 
 The dynamic incremental algorithm we propose is based on the maximal distance-$r$ independent set algorithm (Algorithm~\ref{algo:mdri}), also called MDRI algorithm, which works on static graphs. In the static version, the $k$-centers are determined by applying a binary search (Algorithm~\ref{algo:binary_search}) to identify the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$ \cite{StaticKCenter}. The \textsc{IsFeasible} function returns \texttt{true} if the size of the set is at most $k$, and \texttt{false} otherwise.
 
-For the dynamic version, we do not perform a new binary search to determine the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$. 
+For the dynamic version, we do not perform a new binary search to determine the minimum value of $r$ that yields a distance-$r$ independent set of size at most $k$.
 Instead, we maintain the distance-$r$ independent set for all values
 \[
 r \in \left\{ (1+\varepsilon/2)^i \;\middle|\; (1+\varepsilon/2)^i \le nW,\; i \in \mathbb{N}_0 \right\}.
@@ -639,8 +655,7 @@ r \in \left\{ (1+\varepsilon/2)^i \;\middle|\; (1+\varepsilon/2)^i \le nW,\; i \
 Here, $W$ denotes the maximum possible edge weight that can be added to the graph, and $n$ denotes the maximum number of nodes that can be inserted into the graph. Since by maintaining these sets a $(2+\varepsilon)$-approximation for the $k$-center problem can be obtained by selecting the smallest value of $r$ for which the corresponding set contains at most $k$ nodes (see Lemma~\ref{lem:approx_dynamic}).
 
 To maintain all sets when a new node is added, we run Dijkstra’s algorithm (Algorithm~\ref{algo:dijkstra_proc}) once from the new node. Then, for each value of $r$, we check whether the new node is at distance greater than $r$ from the corresponding set. If it is within distance $r$ of that set, we do not add it to the set. This guarantees that all sets are maximal, i.e., each is a maximal distance-$r$ independent set.
- 
-Moreover, unlike in the static version, we do not need to perform a separate binary search, as the best feasible set can be determined during the update after inserting the new node.
+Moreover, the best feasible set can be determined during the update after inserting the new node.
 
 Algorithm~\ref{algo:dynamic_mdri_with_new_node} describes the pseudocode of the update procedure when a new node is inserted. The algorithm takes as input the updated graph $G$, the number of centers $k$, a positive parameter $\varepsilon$, the index $new$ of the newly inserted node, the maximum possible value $r_{\max}$ (i.e., $nW$), and a map $M$ that stores, for each 
 \[
@@ -724,6 +739,11 @@ This completes the proof of Theorem~\ref{theo:theorem1}.
 \clearpage
 \subsection{Decremental Algorithms}
 In this setting, a node along with its incident edges is removed from the graph in each update.
+In this section, we prove Theorem~\ref{theo:theorem2}.
+For convenience, we restate it below.
+
+\noindent \textbf{Theorem \ref{theo:theorem2} (Decremental Algorithm).} 
+\textit{Given a weighted, undirected graph $G = (V, E, w)$ subject to node deletion, an integer parameter $k \geq 1$, and a positive parameter $\varepsilon$, there exists a decremental algorithm for the $k$-center problem on graphs that maintains a $(2+\varepsilon)$-approximation with worst-case update time $O\!\left( \bigl( m_{C_{\max}} + n_{C_{\max}} \log(n_{C_{\max}}) \bigr)\, \log(n_{C_{\max}})\, \log_{1+\varepsilon/2} |E|W \right)$. Here, $n_{C_{\max}}$ denotes the maximum number of nodes corresponding to a center, and $m_{C_{\max}}$ denotes the maximum number of edges incident to nodes corresponding to a center. Also, $W$ denotes the maximum edge weight in $E$.}
 
 \begin{observation}[Distances from $k$-centers after deletion of a node]
 \label{obs:decremental_observation}
@@ -1327,7 +1347,7 @@ Below, we list the dynamic algorithms evaluated in our experiments. The same ter
     \end{enumerate}
 \end{itemize}
 
-To clearly illustrate the observed trends, we average the maximum distance to the $k$-centers (i.e., the objective value of the optimization problem) and plot it against the graph size, where the final point corresponds to the maximum size of the road network graph provided in the dataset. To observe more fine-grained trends, we plot the running time against all graph sizes in Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting}, Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, 
+To clearly illustrate the observed trends, we average the maximum distance to the $k$-centers (i.e., the objective value of the optimization problem) and plot it against the graph size, where the final point corresponds to the maximum size of the road network graph provided in the dataset. To observe more fine-grained trends, we plot the running time against all graph sizes for selected representative algorithms in Figure~\ref{fig:all_size_all_files:time_ms_vs_size_decremental_setting}, Figure~\ref{fig:all_size_all_files:time_ms_vs_size_incremental_setting}, Figure~\ref{fig:all_size_big_files:time_ms_vs_size_decremental_setting}, 
 and Figure~\ref{fig:all_size_big_files:time_ms_vs_size_incremental_setting}.
 
 In our experiments, we observed that the following algorithms were significantly faster and scaled to larger graphs: the $\alpha$-Approximate Gonzalez algorithm, Dynamic MDRI (Incremental), Decremental with Heuristic, and Fully Dynamic with Heuristic. Therefore, these algorithms were additionally evaluated and compared on larger graphs beyond those used in the full experimental study.

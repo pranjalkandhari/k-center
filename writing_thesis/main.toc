@@ -21,7 +21,7 @@
 \contentsline {subsection}{\numberline {5.1}Incremental Algorithm}{14}{subsection.0.5.1}%
 \contentsline {subsubsection}{\numberline {5.1.1}Time complexity}{15}{subsubsection.0.5.1.1}%
 \contentsline {subsection}{\numberline {5.2}Decremental Algorithms}{17}{subsection.0.5.2}%
-\contentsline {subsubsection}{\numberline {5.2.1}Time complexity}{19}{subsubsection.0.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.1}Time complexity}{18}{subsubsection.0.5.2.1}%
 \contentsline {subsubsection}{\numberline {5.2.2}Faster Decremental Algorithm}{19}{subsubsection.0.5.2.2}%
 \contentsline {subsection}{\numberline {5.3}Fully Dynamic Algorithms}{22}{subsection.0.5.3}%
 \contentsline {subsubsection}{\numberline {5.3.1}Time complexity}{22}{subsubsection.0.5.3.1}%
